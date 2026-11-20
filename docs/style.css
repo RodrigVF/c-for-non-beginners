@@ -410,3 +410,4 @@ code, pre, kbd { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Me
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .sumario button:focus-visible {
   outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 6px;
 }
+.tabela td:first-child code { white-space: nowrap; }

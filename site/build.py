@@ -44,6 +44,8 @@ def carregar():
     codigos = {}
     for rel in arquivos():
         ext = os.path.splitext(rel)[1]
+        if ext != ".md" and ext not in EXT_CODIGO and os.path.basename(rel) != "Makefile":
+            continue
         texto = open(os.path.join(RAIZ, rel), encoding="utf-8").read()
         if ext == ".md":
             paginas[rel] = texto
@@ -163,7 +165,9 @@ def nav_piscine(pre, pags):
             {"id": pre + "/02-exercicios/" + m,
              "titulo": tit(pre + "/02-exercicios/" + m).split(" — ")[0]}
             for m in mods] + [
-            {"id": pre + "/02-exercicios/exames", "titulo": "Simulações de exame"}] + [
+            {"id": pre + "/02-exercicios/exames", "titulo": "Simulações de exame"}] + (
+            [{"id": pre + "/02-exercicios/exames/man", "titulo": "Comandos man para a prova"}]
+            if pre + "/02-exercicios/exames/man" in pags else []) + [
             {"id": p, "titulo": "Exame " + p[-2:]} for p in exames]},
     ]
     for mod in mods + ["exames"]:

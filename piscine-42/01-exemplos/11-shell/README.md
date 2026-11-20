@@ -164,6 +164,8 @@ Por que o número importa? Porque há nomes repetidos: `man printf` mostra o **c
 
 Dentro do `man`: `/palavra` busca, `n` vai para a próxima ocorrência, `q` sai.
 
+Uma lista das páginas mais úteis para a prova de C está em [comandos `man` úteis na prova](../../02-exercicios/exames/man.md).
+
 > No Ubuntu/WSL, as seções 2 e 3 vêm no pacote `manpages-dev`. Se `man 2 write` disser que não existe, instale com `sudo apt install manpages-dev`.
 
 ## Scripts de shell

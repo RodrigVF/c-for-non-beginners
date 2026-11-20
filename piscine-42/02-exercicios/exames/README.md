@@ -2,6 +2,8 @@
 
 > ⚠️ Os exercícios e o formato daqui são **recriações**. O funcionamento real dos exames da Piscine (duração, sistema usado, como os exercícios são sorteados, se há níveis, o que é permitido levar, se há acesso a internet ou ao `man`) **pode variar por campus e edição. Confirme com a 42SP.**
 
+> 📖 Antes de simular, veja os [comandos `man` úteis na prova](man.md).
+
 ## Como simular
 
 1. Escolha uma simulação e marque o tempo sugerido num cronômetro.
