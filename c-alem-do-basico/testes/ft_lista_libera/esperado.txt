@@ -1,0 +1,5 @@
+antes: 1 -> 2 -> 3 -> 4 -> 5 -> NULL
+depois: lista = NULL
+um no: lista = NULL
+lista vazia: nao quebrou
+ponteiro NULL: nao quebrou

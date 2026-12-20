@@ -135,13 +135,13 @@ def cartoes_de_revisao(pid, texto, titulo):
             for q, a in zip(perguntas, respostas)]
 
 
-def nav_trilha_completa(pre, pags):
+def nav_trilha_completa(pre, pags, inicio="Visão geral"):
     """Menu de uma trilha com aulas, exercícios, simulados e respostas."""
     def tit(pid):
         return pags[pid]["titulo"]
 
     def curto(pid):
-        t = re.sub(r"^Aula \d+ — ", "", tit(pid))
+        t = re.sub(r"^(Aula )?\d+ — ", "", tit(pid))
         return re.sub(r"^Resposta — ", "", t)
 
     def nome_modulo(m):
@@ -154,23 +154,25 @@ def nav_trilha_completa(pre, pags):
     simulados = sorted(p for p in pags if re.match(r"^" + pre + r"/02-exercicios/simulados/simulado-\d+$", p))
     extras = [{"id": pre + "/02-exercicios/comandos-man", "titulo": "Comandos man para C"}] \
         if pre + "/02-exercicios/comandos-man" in pags else []
+    comeco = [{"id": pre, "titulo": inicio}]
+    if pre + "/testes" in pags:
+        comeco.append({"id": pre + "/testes", "titulo": "Como os testes funcionam"})
+    if pre + "/03-respostas" in pags:
+        comeco.append({"id": pre + "/03-respostas", "titulo": "Índice das respostas"})
+    sim = [{"id": pre + "/02-exercicios/simulados", "titulo": "Simulados cronometrados"}] + [
+        {"id": p, "titulo": "Simulado " + p[-2:]} for p in simulados] \
+        if pre + "/02-exercicios/simulados" in pags else []
     nav = [
-        {"grupo": "Começo", "itens": [
-            {"id": pre, "titulo": "Visão geral e plano de 7 dias"},
-            {"id": pre + "/testes", "titulo": "Como os testes funcionam"},
-            {"id": pre + "/03-respostas", "titulo": "Índice das respostas"},
-        ]},
+        {"grupo": "Começo", "itens": comeco},
         {"grupo": "Aulas", "itens": [
             {"id": pre + "/01-exemplos", "titulo": "Índice das aulas"}] + [
             {"id": p, "titulo": "%s · %s" % (p.split("/")[2][:2], curto(p))}
             for p in aulas]},
         {"grupo": "Exercícios", "itens": [
             {"id": pre + "/02-exercicios", "titulo": "Como fazer"}] + [
-            {"id": pre + "/02-exercicios/" + m, "titulo": nome_modulo(m)} for m in mods] + [
-            {"id": pre + "/02-exercicios/simulados", "titulo": "Simulados cronometrados"}] + [
-            {"id": p, "titulo": "Simulado " + p[-2:]} for p in simulados] + extras},
+            {"id": pre + "/02-exercicios/" + m, "titulo": nome_modulo(m)} for m in mods] + sim + extras},
     ]
-    for mod in mods + ["simulados"]:
+    for mod in mods + (["simulados"] if sim else []):
         ids = sorted(p for p in pags if p.startswith(pre + "/03-respostas/%s/" % mod))
         rotulo = "Simulados" if mod == "simulados" else nome_modulo(mod)
         nav.append({"grupo": "Respostas · " + rotulo, "fechado": True,
@@ -242,7 +244,7 @@ def main():
             if saida[pid]["trilha"] == t["id"]:
                 t["revisao"] += cartoes_de_revisao(pid, saida[pid]["md"], saida[pid]["titulo"])
         if os.path.isdir(os.path.join(RAIZ, t["id"], "01-exemplos")):
-            t["nav"] = nav_trilha_completa(t["id"], saida)
+            t["nav"] = nav_trilha_completa(t["id"], saida, t.get("inicio", "Visão geral"))
         else:
             t["nav"] = nav_generica(t["id"], saida)
         if t["revisao"]:

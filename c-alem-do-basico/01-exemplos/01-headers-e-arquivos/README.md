@@ -73,7 +73,7 @@ undefined reference to `ft_putnbr'
 undefined reference to `ft_putchar'
 ```
 
-É o mesmo erro da [aula 13 de Fundamentos de C](../../fundamentos/01-exemplos/13-erros/): prometeu e não entregou.
+É o mesmo erro da [aula 13 de Fundamentos de C](../../../fundamentos/01-exemplos/13-erros/): prometeu e não entregou.
 
 ## Funções que só o arquivo vê: `static`
 

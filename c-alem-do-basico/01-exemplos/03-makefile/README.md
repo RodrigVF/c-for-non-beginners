@@ -12,7 +12,7 @@ O `make` resolve as duas coisas. Ele lê um arquivo chamado `Makefile` com **rec
 
 ## Compilar em duas etapas: `.c` → `.o` → programa
 
-Lembra das etapas da [aula 02 de Fundamentos de C](../../fundamentos/01-exemplos/02-compilacao/)? O `make` usa isso:
+Lembra das etapas da [aula 02 de Fundamentos de C](../../../fundamentos/01-exemplos/02-compilacao/)? O `make` usa isso:
 
 ```
 main.c ──cc -c──> main.o ──┐

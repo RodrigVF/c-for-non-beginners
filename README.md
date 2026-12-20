@@ -12,8 +12,8 @@ O conteúdo é organizado em **trilhas**. Cada trilha é uma pasta na raiz do re
 
 | Trilha | Pasta | Conteúdo |
 |---|---|---|
-| Fundamentos de C | [`fundamentos/`](fundamentos/) | 14 aulas, exercícios de funções e de programas, 4 simulados, respostas comentadas e testes automáticos (`run.sh`) |
-| C além do básico | [`c-alem-do-basico/`](c-alem-do-basico/) | seus próprios headers e vários arquivos, `struct` e `typedef`, `Makefile` |
+| Fundamentos de C | [`fundamentos/`](fundamentos/) | 15 aulas, exercícios de funções e de programas, 4 simulados, respostas comentadas e testes automáticos (`run.sh`) |
+| C além do básico | [`c-alem-do-basico/`](c-alem-do-basico/) | headers e vários arquivos, `struct` e `typedef`, `Makefile`, listas ligadas e árvores binárias (com exercícios testados) |
 
 ## Estrutura
 

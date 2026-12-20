@@ -1,0 +1,4 @@
+ft_lista_novo(42): valor = 42, prox = NULL
+ft_lista_novo(-7): valor = -7, prox = NULL
+ft_lista_novo(0): valor = 0, prox = NULL
+ft_lista_novo(2147483647): valor = 2147483647, prox = NULL

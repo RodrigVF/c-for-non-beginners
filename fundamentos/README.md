@@ -8,7 +8,7 @@ Trilha de estudo para quem **já programa** em outra linguagem e **nunca escreve
 fundamentos/
 ├── README.md            ← você está aqui (plano de 7 dias no fim)
 ├── run.sh               ← compila e testa um exercício pelo nome
-├── 01-exemplos/         ← 14 aulas curtas, cada uma com código que roda
+├── 01-exemplos/         ← 15 aulas curtas, cada uma com código que roda
 ├── 02-exercicios/       ← enunciados dos exercícios (sem resposta)
 ├── 03-respostas/        ← soluções + explicação detalhada
 ├── testes/              ← main.c e saída esperada de cada exercício
@@ -91,7 +91,7 @@ Ritmo pensado para **3 a 5 horas por dia**. Se um dia atrasar, não pule: as aul
 - Extra: monte o repositório de treino da aula 12 e guarde nele os exercícios do básico, em `ex00/`, `ex01/`...
 
 ### Dia 3 — Strings e erros
-- Aulas: [07 Arrays e strings](01-exemplos/07-arrays-strings/), [13 Erros](01-exemplos/13-erros/), [10 Recursão](01-exemplos/10-recursao/) (curta; o `ft_putnbr` precisa dela)
+- Aulas: [07 Arrays e strings](01-exemplos/07-arrays-strings/), [13 Erros](01-exemplos/13-erros/), [10 Recursão](01-exemplos/10-recursao/) (curta; o `ft_putnbr` precisa dela), [15 gdb](01-exemplos/15-gdb/) (o exemplo 1 já dá para fazer; o 2 usa `argv`, da aula 14)
 - Exercícios: básico ex06 (`ft_putnbr`, com INT_MIN) · strings ex00 (`ft_strcpy`), ex03 (`ft_str_is_numeric`)
 - Meta: entender por que toda função de string é "anda até o `'\0'`".
 

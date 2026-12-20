@@ -1,0 +1,8 @@
+NULL
+  tamanho = 0
+7 -> NULL
+  tamanho = 1
+1 -> 2 -> 3 -> 4 -> 5 -> NULL
+  tamanho = 5
+0 -> 0 -> 0 -> NULL
+  tamanho = 3

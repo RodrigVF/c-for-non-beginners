@@ -1,0 +1,5 @@
+lista vazia, depois de 1: 1 -> NULL
+depois de 2, 3 e 4: 1 -> 2 -> 3 -> 4 -> NULL
+o inicio nao mudou: sim
+depois de NULL (nada muda): 1 -> 2 -> 3 -> 4 -> NULL
+lista NULL: nao quebrou

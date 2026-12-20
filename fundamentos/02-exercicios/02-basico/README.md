@@ -8,6 +8,7 @@ Regras gerais (valem para todos os módulos de C):
 - **Não escreva `main`.** Seu arquivo contém só a(s) função(ões).
 - Use apenas as *funções permitidas*. Nada de `printf`.
 - Teste com `./run.sh <nome_da_funcao>`.
+- Travou, e o resultado sai errado sem você entender por quê? Escreva um `main` de teste **separado** (fora de `minha-versao/`), compile com `-g` e siga a função linha por linha no `gdb -tui`: veja a [aula 15](../../01-exemplos/15-gdb/).
 
 ---
 

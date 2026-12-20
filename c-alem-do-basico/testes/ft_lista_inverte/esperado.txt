@@ -1,0 +1,9 @@
+antes:  1 -> 2 -> 3 -> 4 -> 5 -> NULL
+depois: 5 -> 4 -> 3 -> 2 -> 1 -> NULL
+antes:  10 -> 20 -> NULL
+depois: 20 -> 10 -> NULL
+antes:  42 -> NULL
+depois: 42 -> NULL
+antes:  NULL
+depois: NULL
+ponteiro NULL: nao quebrou

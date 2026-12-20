@@ -48,7 +48,9 @@
     ["/c02-strings", "/04-strings"], ["/c03-memoria", "/05-memoria"], ["/c04-recursao", "/06-recursao"],
     ["/c05-programas", "/07-programas"], ["/c06-desafios", "/08-desafios"],
     ["/02-exercicios/exames/man", "/02-exercicios/comandos-man"],
-    ["/exames/exame-0", "/simulados/simulado-0"], ["/exames", "/simulados"]
+    ["/exames/exame-0", "/simulados/simulado-0"], ["/exames", "/simulados"],
+    ["/01-headers-e-arquivos", "/01-exemplos/01-headers-e-arquivos"],
+    ["/02-struct-typedef", "/01-exemplos/02-struct-typedef"], ["/03-makefile", "/01-exemplos/03-makefile"]
   ];
   function renomear(rota) {
     var s = "/" + rota;
@@ -395,9 +397,12 @@
     var estudadas = total.filter(function (id) { return feitos[id]; }).length;
     var proxima = t.aulas.filter(function (id) { return !feitos[id]; })[0];
     var p = t.id + "/";
+    var temSimulados = !!C.paginas[p + "02-exercicios/simulados"];
     var botao = proxima
       ? '<a class="botao primario" href="#/' + esc(proxima) + '">' + (feitas ? "Continuar: " : "Começar: ") + esc(tituloNav(proxima)) + " →</a>"
-      : '<a class="botao primario" href="#/' + p + '02-exercicios/simulados">Todas as aulas feitas! Ir para os simulados →</a>';
+      : temSimulados
+        ? '<a class="botao primario" href="#/' + p + '02-exercicios/simulados">Todas as aulas feitas! Ir para os simulados →</a>'
+        : '<a class="botao primario" href="#/' + p + '02-exercicios">Todas as aulas feitas! Ir para os exercícios →</a>';
     return '<div class="hero"><div class="caminho">' + esc(t.emoji ? t.emoji + " " : "") + "Trilha</div>" +
       "<h1>" + esc(t.titulo) + "</h1><p>" + esc(t.descricao || "") + "</p></div>" +
       '<div class="painel"><div class="linha"><span>Aulas estudadas</span><strong>' + feitas + " de " + t.aulas.length + "</strong></div>" +
@@ -405,9 +410,9 @@
       botao + (t.revisao && t.revisao.length ? '<a class="botao revisar" href="#/revisao/' + esc(t.id) + '">🧠 Revisão rápida · ' + t.revisao.length + " perguntas</a>" : "") +
       '<div class="linha" style="margin:10px 0 0"><span>Páginas marcadas nesta trilha</span><span>' + estudadas + " de " + total.length + "</span></div></div>" +
       '<div class="cartoes">' +
-      cartao("#/" + p + "01-exemplos", "📘", "Aulas", t.aulas.length + " aulas de 5 a 10 min") +
+      cartao("#/" + p + "01-exemplos", "📘", "Aulas", t.aulas.length + " aulas curtas") +
       cartao("#/" + p + "02-exercicios", "🛠️", "Exercícios", "Módulos com testes automáticos") +
-      cartao("#/" + p + "02-exercicios/simulados", "⏱️", "Simulados", "Treinos cronometrados") +
+      (temSimulados ? cartao("#/" + p + "02-exercicios/simulados", "⏱️", "Simulados", "Treinos cronometrados") : "") +
       cartao("#/" + p + "03-respostas", "✅", "Respostas", "Soluções explicadas") +
       "</div>";
   }

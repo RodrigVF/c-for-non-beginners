@@ -3,5 +3,5 @@
   "titulo": "C além do básico",
   "curto": "Além do básico",
   "emoji": "🧱",
-  "descricao": "Seus próprios headers e vários arquivos, struct e typedef, e Makefile: o que vem depois das primeiras semanas."
+  "descricao": "Headers e vários arquivos, struct, Makefile, listas ligadas e árvores binárias, com 14 exercícios testados."
 }

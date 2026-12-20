@@ -56,7 +56,7 @@ Agora dá para declarar `t_ponto	a;`. O `typedef` não cria nada na memória: s�
 
 ## Structs são passadas por valor (cópia inteira)
 
-Lembra da [aula 06 de Fundamentos de C](../../fundamentos/01-exemplos/06-funcoes/)? Com struct é igual: a função recebe uma **cópia** da struct inteira. Para alterar o original, passe o endereço.
+Lembra da [aula 06 de Fundamentos de C](../../../fundamentos/01-exemplos/06-funcoes/)? Com struct é igual: a função recebe uma **cópia** da struct inteira. Para alterar o original, passe o endereço.
 
 ```c
 void	ft_move_copia(t_ponto p, int dx, int dy)   /* mexe na cópia */

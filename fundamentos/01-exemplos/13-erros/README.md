@@ -183,3 +183,5 @@ Mini-exercício:
 | `null.c` | não passar `NULL`; ou proteger a função com `if (str == NULL) return (0);` no início |
 
 </details>
+
+Próximo passo: a [aula 15](../15-gdb/) mostra como usar o `gdb` para achar a linha exata de um segfault e seguir o programa linha por linha.

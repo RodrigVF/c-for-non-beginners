@@ -1,0 +1,12 @@
+arvore: 50(30(20 40) 70(60 80))
+ft_arvore_contem(50) = 1
+ft_arvore_contem(20) = 1
+ft_arvore_contem(40) = 1
+ft_arvore_contem(80) = 1
+ft_arvore_contem(60) = 1
+ft_arvore_contem(45) = 0
+ft_arvore_contem(10) = 0
+ft_arvore_contem(90) = 0
+ft_arvore_contem(55) = 0
+ft_arvore_contem(-1) = 0
+arvore vazia, 5: 0
