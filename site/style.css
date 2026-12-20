@@ -742,3 +742,17 @@ body { line-height: 1.68; }
 .ico { display: inline-block; margin-right: 8px; font-size: 0.95em; font-weight: 400; }
 .conteudo details:not(.sumario) > summary .ico { margin-right: 0; }
 .conteudo details.resposta > summary > span { display: inline; }
+
+/* abas das trilhas na barra do topo (computador) */
+.abas-topo { display: none; }
+@media (min-width: 1000px) {
+  .abas-topo { display: flex; align-self: stretch; gap: 26px; margin-left: 36px; flex: 1; min-width: 0; }
+  .abas-topo .aba { min-height: 0; height: 100%; padding: 0; display: inline-flex; align-items: center; font-size: 14.5px;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .abas-topo .aba.ativa { border-bottom-color: var(--destaque); }
+  .titulo-topo { display: none; }
+  #abas { display: none; }
+  .topo { padding-left: 14px; padding-right: 10px; }
+  .conteudo { padding-top: 36px; }
+}
+@media (min-width: 1000px) { #arvore > details.grupo:first-child:not(:only-child) { display: none; } }

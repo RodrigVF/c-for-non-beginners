@@ -119,6 +119,7 @@
         (x.emoji ? '<span aria-hidden="true">' + esc(x.emoji) + "</span> " : "") + esc(x.curto || x.titulo) + "</a>";
     });
     el("abas").innerHTML = html;
+    el("abas-topo").innerHTML = html;
     var ativa = el("abas").querySelector(".ativa");
     if (ativa) el("abas").scrollLeft = Math.max(0, ativa.offsetLeft - 18);
   }
