@@ -1,0 +1,39 @@
+# 02 — Exercícios
+
+Exercícios curtos, em ordem de dificuldade, cada um com teste automático e resposta comentada. Os nomes de algumas funções (como `ft_putchar` e `ft_strlen`) são clássicos de C; os textos e exemplos foram escritos para este repositório.
+
+## Módulos (em ordem)
+
+| Módulo | Tema | Exercícios |
+|---|---|---|
+| [01-shell](01-shell/) | permissões, scripts, `grep`, pipes | 5 |
+| [02-basico](02-basico/) | `write`, laços, `char`, `ft_putnbr` | 7 |
+| [03-ponteiros](03-ponteiros/) | `ft_swap`, `ft_div_mod` | 3 |
+| [04-strings](04-strings/) | cópia, comparação, inversão | 5 |
+| [05-memoria](05-memoria/) | `malloc` | 3 |
+| [06-recursao](06-recursao/) | fatorial, potência | 2 |
+| [07-programas](07-programas/) | programas com `argc`/`argv` | 4 |
+| [08-desafios](08-desafios/) | `ft_strncmp`, `ft_putnbr_base`, `ft_split` (extra, mais difícil) | 3 |
+| [simulados](simulados/) | 4 simulados cronometrados | — |
+
+E uma página de apoio: [comandos `man` úteis para C](comandos-man.md).
+
+## Como fazer cada exercício
+
+1. Leia o enunciado **inteiro**, duas vezes. Muita gente erra por não ler um detalhe.
+2. Crie o arquivo dentro de `minha-versao/`, com uma pasta por exercício:
+   ```
+   fundamentos/minha-versao/02-basico/ex00/ft_putchar.c
+   ```
+3. Teste:
+   ```bash
+   ./run.sh ft_putchar
+   ```
+   O script compila com `cc -Wall -Wextra -Werror` junto com `testes/ft_putchar/main.c`, compara a saída e roda o `valgrind` (se houver `malloc`).
+4. Só depois de passar (ou de travar por uns 20 minutos), abra a resposta em `03-respostas/`.
+
+## Legenda
+
+- **Dificuldade**: 🟢 fácil · 🟡 médio · 🔴 difícil
+- **Funções permitidas**: só essas funções externas podem ser usadas. Usar outra (como `printf` ou `strlen`) tira o sentido do exercício, que é escrever a função você mesmo.
+- As dicas ficam escondidas em blocos "Dica". Tente sem elas primeiro.

@@ -1,8 +1,6 @@
 # C além do básico
 
-> ⚠️ Material **não oficial**, sem vínculo com a 42. Gratuito e [open-source](../README.md#licença).
-
-Esta trilha continua de onde a [Preparação Piscine 42](../piscine-42/) para. São três aulas curtas sobre como **organizar** um programa em C de verdade:
+Esta trilha continua de onde a trilha [Fundamentos de C](../fundamentos/) para. São três aulas curtas sobre como **organizar** um programa em C de verdade:
 
 | # | Aula | Ideia |
 |---|---|---|
@@ -10,9 +8,9 @@ Esta trilha continua de onde a [Preparação Piscine 42](../piscine-42/) para. S
 | 02 | [`struct` e `typedef`](02-struct-typedef/) | agrupar dados e criar seus próprios tipos |
 | 03 | [`Makefile`](03-makefile/) | compilar tudo com um comando, sem recompilar à toa |
 
-**Pré-requisitos:** as aulas de [compilação](../piscine-42/01-exemplos/02-compilacao/) e de [ponteiros](../piscine-42/01-exemplos/08-ponteiros/) da trilha da Piscine.
+**Pré-requisitos:** as aulas de [compilação](../fundamentos/01-exemplos/02-compilacao/) e de [ponteiros](../fundamentos/01-exemplos/08-ponteiros/) da trilha Fundamentos de C.
 
-Na Piscine, esses assuntos costumam aparecer mais para o fim (o momento exato, confirme com a 42SP). Nos projetos depois dela, eles aparecem o tempo todo.
+Esses assuntos aparecem o tempo todo em projetos de C de verdade.
 
 ## Como rodar os exemplos
 
@@ -24,4 +22,4 @@ cc -Wall -Wextra -Werror main.c ponto.c
 ./a.out
 ```
 
-Todo o código segue a Norma da 42 e passa na `norminette`.
+Todo o código segue a mesma convenção de estilo da trilha Fundamentos de C.

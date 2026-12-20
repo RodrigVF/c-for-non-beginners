@@ -12,7 +12,7 @@ O `make` resolve as duas coisas. Ele lê um arquivo chamado `Makefile` com **rec
 
 ## Compilar em duas etapas: `.c` → `.o` → programa
 
-Lembra das etapas da [aula 02 da Piscine](../../piscine-42/01-exemplos/02-compilacao/)? O `make` usa isso:
+Lembra das etapas da [aula 02 de Fundamentos de C](../../fundamentos/01-exemplos/02-compilacao/)? O `make` usa isso:
 
 ```
 main.c ──cc -c──> main.o ──┐
@@ -60,7 +60,7 @@ Lendo por partes:
 
 > ⚠️ A linha do comando começa com **tab**, nunca com espaços. Com espaços, o erro é `missing separator`. É o erro de `Makefile` mais comum.
 
-## As regras de costume na 42
+## As regras de costume
 
 | Regra | Faz |
 |---|---|
@@ -69,7 +69,7 @@ Lendo por partes:
 | `fclean` | `clean` + apaga o programa |
 | `re` | `fclean` + `all`: recompila do zero |
 
-Projetos da 42 costumam exigir essas regras e proibir que o `make` recompile sem necessidade (o chamado *relink*). Os detalhes vêm no subject de cada projeto: confirme lá.
+É comum que projetos exijam essas regras e que o `make` não recompile nada sem necessidade (recompilar à toa é chamado de *relink*).
 
 ## Vendo funcionar
 

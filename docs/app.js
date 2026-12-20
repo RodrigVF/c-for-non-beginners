@@ -41,17 +41,36 @@
     return porId[String(id).split("/")[0]] || null;
   }
 
-  /* procura uma página antiga (sem o prefixo da trilha) dentro das trilhas */
+  /* endereços antigos que mudaram de nome */
+  var RENOMES = [
+    ["/piscine-42", "/fundamentos"],
+    ["/shell00", "/01-shell"], ["/c00-basico", "/02-basico"], ["/c01-ponteiros", "/03-ponteiros"],
+    ["/c02-strings", "/04-strings"], ["/c03-memoria", "/05-memoria"], ["/c04-recursao", "/06-recursao"],
+    ["/c05-programas", "/07-programas"], ["/c06-desafios", "/08-desafios"],
+    ["/02-exercicios/exames/man", "/02-exercicios/comandos-man"],
+    ["/exames/exame-0", "/simulados/simulado-0"], ["/exames", "/simulados"]
+  ];
+  function renomear(rota) {
+    var s = "/" + rota;
+    RENOMES.forEach(function (r) { s = s.split(r[0]).join(r[1]); });
+    return s.slice(1);
+  }
+
+  /* procura uma página antiga (renomeada ou sem o prefixo da trilha) */
   function acharEmTrilha(rotaAntiga) {
+    var nova = renomear(rotaAntiga);
+    if (C.paginas[nova]) return nova;
     for (var i = 0; i < trilhas.length; i++) {
-      var id = trilhas[i].id + "/" + rotaAntiga;
+      var id = trilhas[i].id + "/" + nova;
       if (C.paginas[id]) return id;
     }
     return null;
   }
   function acharArquivoEmTrilha(caminho) {
+    var novo = renomear(caminho);
+    if (C.arquivos[novo]) return novo;
     for (var i = 0; i < trilhas.length; i++) {
-      var c = trilhas[i].id + "/" + caminho;
+      var c = trilhas[i].id + "/" + novo;
       if (C.arquivos[c]) return c;
     }
     return null;
@@ -198,8 +217,8 @@
           var pronto = function () { b.textContent = "copiado!"; setTimeout(function () { b.textContent = "copiar"; }, 1500); };
           if (navigator.clipboard) navigator.clipboard.writeText(code.innerText).then(pronto, function () {});
         });
-      } else if (/^(Exercise \d|Assignment name)/.test(pre.textContent)) {
-        w.classList.add("subject");
+      } else if (/^Exercício\s*(\d|:)/.test(pre.textContent)) {
+        w.classList.add("enunciado");
       } else {
         w.classList.add("diagrama");
       }
@@ -341,7 +360,6 @@
     var f = el("rodape");
     if (!f) return;
     var partes = [
-      '<span title="' + esc(CFG.aviso || "") + '">Não oficial<span class="so-largo">, sem vínculo com a 42</span></span>',
       '<a href="' + esc(C.repo) + '" target="_blank" rel="noopener" title="' + esc(CFG.licenca || "") + '">Open-source<span class="so-largo"> (MIT · CC BY 4.0)</span></a>',
     ];
     if (APOIO.link) partes.push('<a class="apoiar" href="' + esc(APOIO.link) + '" target="_blank" rel="noopener">💙 ' + esc(APOIO.rotulo_link || "Apoie o projeto") + "</a>");
@@ -357,7 +375,7 @@
     var html = '<div class="hero"><div class="caminho">C4NonBeginners</div>' +
       "<h1>C para quem já programa</h1>" +
       "<p>O que é específico de C — sintaxe, memória e ponteiros — explicado para quem já sabe programar em outra linguagem.</p>" +
-      '<div class="selos"><span class="chip">🆓 Gratuito</span><a class="chip" href="' + esc(C.repo) + '" target="_blank" rel="noopener">🔓 Open-source</a><span class="chip">⚠️ Não oficial</span></div></div>' +
+      '<div class="selos"><span class="chip">🆓 Gratuito</span><a class="chip" href="' + esc(C.repo) + '" target="_blank" rel="noopener">🔓 Open-source</a></div></div>' +
       '<h2 class="titulo-secao">Trilhas</h2><div class="trilhas">';
     trilhas.forEach(function (t) {
       var total = t.ordem.length;
@@ -379,7 +397,7 @@
     var p = t.id + "/";
     var botao = proxima
       ? '<a class="botao primario" href="#/' + esc(proxima) + '">' + (feitas ? "Continuar: " : "Começar: ") + esc(tituloNav(proxima)) + " →</a>"
-      : '<a class="botao primario" href="#/' + p + '02-exercicios/exames">Todas as aulas feitas! Ir para os exames →</a>';
+      : '<a class="botao primario" href="#/' + p + '02-exercicios/simulados">Todas as aulas feitas! Ir para os simulados →</a>';
     return '<div class="hero"><div class="caminho">' + esc(t.emoji ? t.emoji + " " : "") + "Trilha</div>" +
       "<h1>" + esc(t.titulo) + "</h1><p>" + esc(t.descricao || "") + "</p></div>" +
       '<div class="painel"><div class="linha"><span>Aulas estudadas</span><strong>' + feitas + " de " + t.aulas.length + "</strong></div>" +
@@ -388,8 +406,8 @@
       '<div class="linha" style="margin:10px 0 0"><span>Páginas marcadas nesta trilha</span><span>' + estudadas + " de " + total.length + "</span></div></div>" +
       '<div class="cartoes">' +
       cartao("#/" + p + "01-exemplos", "📘", "Aulas", t.aulas.length + " aulas de 5 a 10 min") +
-      cartao("#/" + p + "02-exercicios", "🛠️", "Exercícios", "Módulos no estilo subject") +
-      cartao("#/" + p + "02-exercicios/exames", "⏱️", "Exames", "Simulados cronometrados") +
+      cartao("#/" + p + "02-exercicios", "🛠️", "Exercícios", "Módulos com testes automáticos") +
+      cartao("#/" + p + "02-exercicios/simulados", "⏱️", "Simulados", "Treinos cronometrados") +
       cartao("#/" + p + "03-respostas", "✅", "Respostas", "Soluções explicadas") +
       "</div>";
   }
@@ -520,6 +538,10 @@
   }
 
   function naoAchou(rotaPedida) {
+    if (rotaPedida.indexOf("revisao/") === 0) {
+      var tr = renomear(rotaPedida);
+      if (tr !== rotaPedida && porId[tr.slice(8)]) { location.replace("#/" + tr); return; }
+    }
     var achado = rotaPedida.indexOf("arquivo/") === 0
       ? acharArquivoEmTrilha(rotaPedida.slice(8))
       : acharEmTrilha(rotaPedida);
@@ -543,7 +565,7 @@
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     abrirMenu(false);
     if (h.indexOf("arquivo/") === 0) mostrarArquivo(h.slice(8));
-    else if (h.indexOf("revisao/") === 0) mostrarRevisao(porId[h.slice(8).replace(/\/$/, "")]);
+    else if (h.indexOf("revisao/") === 0) (porId[h.slice(8).replace(/\/$/, "")] ? mostrarRevisao(porId[h.slice(8).replace(/\/$/, "")]) : naoAchou(h));
     else mostrarPagina(h.replace(/\/$/, ""));
     window.scrollTo(0, 0);
     atualizarProgresso();

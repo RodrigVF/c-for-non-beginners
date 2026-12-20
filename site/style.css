@@ -267,8 +267,8 @@ code, pre, kbd { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Me
 .conteudo pre code { background: none; padding: 0; font-size: inherit; white-space: pre; color: var(--texto); }
 .bloco.diagrama { background: var(--diagrama-fundo); border-style: dashed; }
 .bloco.diagrama pre { font-size: 12.5px; line-height: 1.45; color: var(--texto-2); }
-.bloco.subject { border-left: 4px solid var(--destaque); }
-.bloco.subject pre { font-weight: 600; }
+.bloco.enunciado { border-left: 4px solid var(--destaque); }
+.bloco.enunciado pre { font-weight: 600; }
 @media (max-width: 480px) {
   .conteudo pre { font-size: 12.8px; padding: 12px 14px; }
   .bloco.diagrama pre { font-size: 11.5px; }

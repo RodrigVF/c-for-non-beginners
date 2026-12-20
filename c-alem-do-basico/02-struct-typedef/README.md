@@ -40,9 +40,9 @@ typedef struct s_ponto
 
 Agora dá para declarar `t_ponto	a;`. O `typedef` não cria nada na memória: só dá um nome novo a um tipo que já existe.
 
-**Na Norma da 42:**
+**Na convenção deste material:**
 - O nome da `struct` começa com `s_` e o do `typedef` com `t_`.
-- A `norminette` não aceita `typedef` em arquivos `.c` (erro `FORBIDDEN_TYPEDEF`). Por isso a struct e o `typedef` ficam num header, como o [`ponto.h`](exemplo/ponto.h) do exemplo.
+- A struct e o `typedef` ficam num header, como o [`ponto.h`](exemplo/ponto.h) do exemplo: assim, todo `.c` que usa o tipo só precisa incluir o header.
 - Repare no tab entre `}` e `t_ponto`.
 
 ## Acessando os campos: `.` e `->`
@@ -56,7 +56,7 @@ Agora dá para declarar `t_ponto	a;`. O `typedef` não cria nada na memória: s�
 
 ## Structs são passadas por valor (cópia inteira)
 
-Lembra da [aula 06 da Piscine](../../piscine-42/01-exemplos/06-funcoes/)? Com struct é igual: a função recebe uma **cópia** da struct inteira. Para alterar o original, passe o endereço.
+Lembra da [aula 06 de Fundamentos de C](../../fundamentos/01-exemplos/06-funcoes/)? Com struct é igual: a função recebe uma **cópia** da struct inteira. Para alterar o original, passe o endereço.
 
 ```c
 void	ft_move_copia(t_ponto p, int dx, int dy)   /* mexe na cópia */
@@ -120,7 +120,7 @@ Crie `t_retangulo` (campos `largura` e `altura`), a função `int	ft_area(t_reta
 2. Quando usar `.` e quando usar `->`?
 3. Uma função recebe `t_ponto p` e altera `p.x`. O original muda?
 4. Depois de `b = a;`, alterar `a.x` muda `b.x`?
-5. Onde a struct com `typedef` precisa ficar para passar na `norminette`?
+5. Por que a struct com `typedef` fica num header?
 
 <details>
 <summary>Respostas</summary>
@@ -129,7 +129,7 @@ Crie `t_retangulo` (campos `largura` e `altura`), a função `int	ft_area(t_reta
 2. `.` quando você tem a struct; `->` quando você tem um ponteiro para ela.
 3. Não. A função recebeu uma cópia.
 4. Não. `b = a;` copia a struct inteira; elas são independentes (a não ser que tenham ponteiros dentro, que continuam apontando para o mesmo lugar).
-5. Num header (`.h`): a `norminette` recusa `typedef` em arquivos `.c` (`FORBIDDEN_TYPEDEF`).
+5. Para que todos os `.c` que usam o tipo vejam a mesma definição: cada um só inclui o header.
 
 Mini-exercício:
 

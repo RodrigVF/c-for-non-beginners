@@ -1,7 +1,7 @@
-const CACHE = "cfnb-6c377251eb";
+const CACHE = "cfnb-68bf8f461b";
 const BASE = [
-  "./", "index.html", "style.css?v=6c377251eb", "app.js?v=6c377251eb",
-  "conteudo.js?v=6c377251eb", "icon.svg", "manifest.webmanifest",
+  "./", "index.html", "style.css?v=68bf8f461b", "app.js?v=68bf8f461b",
+  "conteudo.js?v=68bf8f461b", "icon.svg", "manifest.webmanifest",
   "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
 ];

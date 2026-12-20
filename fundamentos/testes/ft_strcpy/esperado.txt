@@ -1,0 +1,3 @@
+[Ola] retorno_ok=1
+[] retorno_ok=1
+[Programando em C] retorno_ok=1

@@ -1,0 +1,6 @@
+[Ola, mundo C!]
+[]
+[a]
+[com	tab e espaco]
+[quebra
+de linha]

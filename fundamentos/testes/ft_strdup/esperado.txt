@@ -1,0 +1,3 @@
+"Ola" copia_nova=1
+"" copia_nova=1
+"Programando em C" copia_nova=1

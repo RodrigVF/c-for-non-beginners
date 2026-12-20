@@ -4,16 +4,16 @@ Este projeto é **open-source** e aceita contribuições: correções de texto, 
 
 ## Antes de abrir um pull request
 
-1. **Código C** segue a Norma da 42 e compila com `cc -Wall -Wextra -Werror`. Se a `norminette` estiver instalada, rode-a nos arquivos que mudou.
-2. **Exercícios da trilha `piscine-42/`** precisam de teste em `piscine-42/testes/<nome>/`. Confira com:
+1. **Código C** segue a convenção deste material e compila com `cc -Wall -Wextra -Werror`.
+2. **Exercícios da trilha `fundamentos/`** precisam de teste em `fundamentos/testes/<nome>/`. Confira com:
    ```bash
-   cd piscine-42 && ./testes/rodar_todos.sh --resposta
+   cd fundamentos && ./testes/rodar_todos.sh --resposta
    ```
 3. **Site:** gere de novo e inclua a pasta `docs/` no commit:
    ```bash
    python3 site/build.py
    ```
-4. **Nada de conteúdo oficial da 42.** Não copie subjects, exames ou materiais da 42: escreva exercícios próprios, no estilo da Piscine, e marque como recriação.
+4. **Conteúdo próprio.** Escreva exercícios e textos seus; não copie material de cursos ou livros sem permissão.
 
 ## Licença das contribuições
 

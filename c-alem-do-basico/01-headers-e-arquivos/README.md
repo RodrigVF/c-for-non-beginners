@@ -36,7 +36,7 @@ void	ft_putnbr(int nb);
 
 - **Só declarações**: protótipos, `typedef`, `#define`. Nada de corpo de função.
 - **Include guard** (`#ifndef / # define / #endif`): se o header for incluído duas vezes no mesmo arquivo, a segunda vez é ignorada. O nome (`FT_H`) é o nome do arquivo em maiúsculas.
-- Na Norma, o `#` das linhas dentro do `#ifndef` leva um espaço depois: `# define`.
+- Na convenção, o `#` das linhas dentro do `#ifndef` leva um espaço depois: `# define`.
 
 ## `"aspas"` ou `<sinais>`?
 
@@ -73,7 +73,7 @@ undefined reference to `ft_putnbr'
 undefined reference to `ft_putchar'
 ```
 
-É o mesmo erro da [aula 13 da Piscine](../../piscine-42/01-exemplos/13-erros/): prometeu e não entregou.
+É o mesmo erro da [aula 13 de Fundamentos de C](../../fundamentos/01-exemplos/13-erros/): prometeu e não entregou.
 
 ## Funções que só o arquivo vê: `static`
 
@@ -100,7 +100,7 @@ Em Python ou JavaScript, um `import` traz o código junto. Em C, o `#include` tr
 
 ## Mini-exercício
 
-Separe o `ft_strlen` em dois arquivos (`ft_str.h` com o protótipo e `ft_str.c` com a função) e use-o num `main.c` que imprime o tamanho de `"Piscine"`.
+Separe o `ft_strlen` em dois arquivos (`ft_str.h` com o protótipo e `ft_str.c` com a função) e use-o num `main.c` que imprime o tamanho de `"Memoria"`.
 
 ## Perguntas de fixação
 
@@ -155,7 +155,7 @@ int	main(void)
 {
 	char	c;
 
-	c = ft_strlen("Piscine") + '0';
+	c = ft_strlen("Memoria") + '0';
 	write(1, &c, 1);
 	write(1, "\n", 1);
 	return (0);

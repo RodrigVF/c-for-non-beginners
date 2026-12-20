@@ -67,8 +67,8 @@ def achar_trilhas():
     return sorted(trilhas, key=lambda t: (t.get("ordem", 99), t["id"]))
 
 
-def extras_da_piscine(local, pasta_local, prefixo, paginas, codigos):
-    """Links extras nas paginas que seguem o formato aulas/exercicios/respostas."""
+def extras_da_trilha(local, pasta_local, prefixo, paginas, codigos):
+    """Links extras nas páginas que seguem o formato aulas/exercícios/respostas."""
     extras = []
     p = prefixo + "/"
     if pasta_local.startswith("01-exemplos/") and pasta_local.count("/") == 1:
@@ -77,7 +77,7 @@ def extras_da_piscine(local, pasta_local, prefixo, paginas, codigos):
             extras.append("\n\n---\n\n## Arquivos desta aula\n")
             extras += ["- [`%s`](#/arquivo/%s)" % (c[len(p + pasta_local) + 1:], c)
                        for c in fs]
-    if pasta_local.startswith("02-exercicios/") and pasta_local != "02-exercicios/exames":
+    if pasta_local.startswith("02-exercicios/") and pasta_local != "02-exercicios/simulados":
         mod = pasta_local.split("/")[1]
         resp = sorted(x for x in paginas
                       if x.startswith(p + "03-respostas/%s/" % mod))
@@ -135,7 +135,8 @@ def cartoes_de_revisao(pid, texto, titulo):
             for q, a in zip(perguntas, respostas)]
 
 
-def nav_piscine(pre, pags):
+def nav_trilha_completa(pre, pags):
+    """Menu de uma trilha com aulas, exercícios, simulados e respostas."""
     def tit(pid):
         return pags[pid]["titulo"]
 
@@ -143,16 +144,19 @@ def nav_piscine(pre, pags):
         t = re.sub(r"^Aula \d+ — ", "", tit(pid))
         return re.sub(r"^Resposta — ", "", t)
 
+    def nome_modulo(m):
+        pid = pre + "/02-exercicios/" + m
+        return tit(pid).split(" — ")[0] if pid in pags else m
+
     aulas = sorted(p for p in pags if re.match(r"^" + pre + r"/01-exemplos/\d\d-", p))
     mods = sorted(p.split("/")[2] for p in pags
-                  if re.match(r"^" + pre + r"/02-exercicios/[^/]+$", p)
-                  and not p.endswith("/exames"))
-    mods = [m for m in mods if m.startswith("shell")] + [m for m in mods if not m.startswith("shell")]
-    exames = sorted(p for p in pags if re.match(r"^" + pre + r"/02-exercicios/exames/exame-\d+$", p))
+                  if re.match(r"^" + pre + r"/02-exercicios/\d\d-[^/]+$", p))
+    simulados = sorted(p for p in pags if re.match(r"^" + pre + r"/02-exercicios/simulados/simulado-\d+$", p))
+    extras = [{"id": pre + "/02-exercicios/comandos-man", "titulo": "Comandos man para C"}] \
+        if pre + "/02-exercicios/comandos-man" in pags else []
     nav = [
         {"grupo": "Começo", "itens": [
             {"id": pre, "titulo": "Visão geral e plano de 7 dias"},
-            {"id": pre + "/ferramentas", "titulo": "Ferramentas"},
             {"id": pre + "/testes", "titulo": "Como os testes funcionam"},
             {"id": pre + "/03-respostas", "titulo": "Índice das respostas"},
         ]},
@@ -162,17 +166,14 @@ def nav_piscine(pre, pags):
             for p in aulas]},
         {"grupo": "Exercícios", "itens": [
             {"id": pre + "/02-exercicios", "titulo": "Como fazer"}] + [
-            {"id": pre + "/02-exercicios/" + m,
-             "titulo": tit(pre + "/02-exercicios/" + m).split(" — ")[0]}
-            for m in mods] + [
-            {"id": pre + "/02-exercicios/exames", "titulo": "Simulações de exame"}] + (
-            [{"id": pre + "/02-exercicios/exames/man", "titulo": "Comandos man para a prova"}]
-            if pre + "/02-exercicios/exames/man" in pags else []) + [
-            {"id": p, "titulo": "Exame " + p[-2:]} for p in exames]},
+            {"id": pre + "/02-exercicios/" + m, "titulo": nome_modulo(m)} for m in mods] + [
+            {"id": pre + "/02-exercicios/simulados", "titulo": "Simulados cronometrados"}] + [
+            {"id": p, "titulo": "Simulado " + p[-2:]} for p in simulados] + extras},
     ]
-    for mod in mods + ["exames"]:
+    for mod in mods + ["simulados"]:
         ids = sorted(p for p in pags if p.startswith(pre + "/03-respostas/%s/" % mod))
-        nav.append({"grupo": "Respostas · " + mod, "fechado": True,
+        rotulo = "Simulados" if mod == "simulados" else nome_modulo(mod)
+        nav.append({"grupo": "Respostas · " + rotulo, "fechado": True,
                     "itens": [{"id": p, "titulo": curto(p).split(": ")[-1]}
                               for p in ids]})
     return nav
@@ -227,7 +228,7 @@ def main():
         pasta_local = ""
         if trilha:
             pasta_local = os.path.dirname(rel)[len(trilha) + 1:]
-            extras = extras_da_piscine(rel, pasta_local, trilha, paginas, codigos)
+            extras = extras_da_trilha(rel, pasta_local, trilha, paginas, codigos)
         saida[pid] = {
             "titulo": titulo_md(texto, pid),
             "md": texto_links + "\n".join(extras),
@@ -241,7 +242,7 @@ def main():
             if saida[pid]["trilha"] == t["id"]:
                 t["revisao"] += cartoes_de_revisao(pid, saida[pid]["md"], saida[pid]["titulo"])
         if os.path.isdir(os.path.join(RAIZ, t["id"], "01-exemplos")):
-            t["nav"] = nav_piscine(t["id"], saida)
+            t["nav"] = nav_trilha_completa(t["id"], saida)
         else:
             t["nav"] = nav_generica(t["id"], saida)
         if t["revisao"]:
