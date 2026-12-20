@@ -77,7 +77,7 @@ def extras_da_trilha(local, pasta_local, prefixo, paginas, codigos):
             extras.append("\n\n---\n\n## Arquivos desta aula\n")
             extras += ["- [`%s`](#/arquivo/%s)" % (c[len(p + pasta_local) + 1:], c)
                        for c in fs]
-    if pasta_local.startswith("02-exercicios/") and pasta_local != "02-exercicios/simulados":
+    if pasta_local.startswith("02-exercicios/") and pasta_local != "02-exercicios/simulados" and False:
         mod = pasta_local.split("/")[1]
         resp = sorted(x for x in paginas
                       if x.startswith(p + "03-respostas/%s/" % mod))
@@ -181,6 +181,104 @@ def nav_trilha_completa(pre, pags, inicio="Visão geral"):
     return nav
 
 
+RE_EXERCICIO = re.compile(r"^## Exercício (\d\d): (\S+)", re.M)
+
+
+def aula_id(pre, num, pags):
+    """'08' -> 'fundamentos/01-exemplos/08-ponteiros'."""
+    for pid in sorted(pags):
+        if re.match(r"^" + re.escape(pre) + r"/01-exemplos/" + num + r"-[^/]+$", pid):
+            return pid
+    return None
+
+
+def nav_por_etapas(t, pags):
+    """Menu por assunto: em cada grupo, as aulas e logo depois os exercícios delas."""
+    pre = t["id"]
+    comeco = [{"id": pre, "titulo": t.get("inicio", "Visão geral")}]
+    for g in t.get("guia", []):
+        if pre + "/" + g in pags:
+            comeco.append({"id": pre + "/" + g, "titulo": pags[pre + "/" + g]["titulo"]})
+    for sufixo, titulo in (("/02-exercicios", "Como fazer os exercícios"),
+                           ("/testes", "Como os testes funcionam")):
+        if pre + sufixo in pags:
+            comeco.append({"id": pre + sufixo, "titulo": titulo})
+    nav = [{"grupo": "Guia da trilha", "itens": comeco}]
+    usadas = set()
+    for et in t["etapas"]:
+        itens = []
+        for num in et.get("aulas", []):
+            pid = aula_id(pre, num, pags)
+            if pid:
+                usadas.add(pid)
+                itens.append({"id": pid, "titulo": "%s · %s" % (num, re.sub(r"^(Aula )?\d+ — ", "", pags[pid]["titulo"]))})
+        for mod in et.get("exercicios", []):
+            pid = pre + "/02-exercicios/" + mod
+            if pid in pags:
+                usadas.add(pid)
+                n = len(RE_EXERCICIO.findall(pags[pid]["md"]))
+                itens.append({"id": pid, "titulo": "🛠️ Exercícios (%d)" % n})
+        nav.append({"grupo": et["titulo"], "fechado": True, "itens": itens})
+    soltas = [p for p in sorted(pags) if re.match(r"^" + re.escape(pre) + r"/(01-exemplos/\d\d|02-exercicios/\d\d)-[^/]+$", p)
+              and p not in usadas]
+    if soltas:
+        print("  aviso: fora das etapas de %s: %s" % (pre, ", ".join(soltas)))
+    sim = sorted(p for p in pags if re.match(r"^" + re.escape(pre) + r"/02-exercicios/simulados/simulado-\d+$", p))
+    if pre + "/02-exercicios/simulados" in pags:
+        itens = [{"id": pre + "/02-exercicios/simulados", "titulo": "Como funcionam"}] + [
+            {"id": p, "titulo": "Simulado " + p[-2:]} for p in sim]
+        if pre + "/02-exercicios/comandos-man" in pags:
+            itens.append({"id": pre + "/02-exercicios/comandos-man", "titulo": "Comandos man para C"})
+        nav.append({"grupo": "Simulados", "fechado": True, "itens": itens})
+    return nav
+
+
+def respostas_embutidas(rel, texto, paginas, resolve):
+    """Põe a resposta comentada de cada exercício logo abaixo do enunciado."""
+    base = os.path.dirname(rel).replace("/02-exercicios/", "/03-respostas/")
+    partes = re.split(r"(?=^## )", texto, flags=re.M)
+    saida = []
+    for parte in partes:
+        m = RE_EXERCICIO.match(parte)
+        resp_rel = base + "/ex%s/README.md" % m.group(1) if m else None
+        if not m or resp_rel not in paginas:
+            saida.append(parte)
+            continue
+        r = paginas[resp_rel]
+        r = re.sub(r"^# .*\n", "", r, count=1)
+        r = re.sub(r"\]\(([^)\s]+)\)", lambda x: "](" + resolve(resp_rel, x.group(1)) + ")", r)
+        r = re.sub(r"^(#{2,4}) ", lambda x: "#" * (len(x.group(1)) + 2) + " ", r, flags=re.M)
+        corpo, sep, resto = parte.partition("\n---")
+        bloco = ("\n\n<details class=\"resposta\">\n<summary><span>Ver a resposta comentada<small>Tente antes de abrir</small></span></summary>\n\n"
+                 + r.strip() + "\n\n</details>\n")
+        saida.append(corpo.rstrip("\n") + bloco + sep + resto)
+    return "".join(saida)
+
+
+def pratique(t, pid, pags):
+    """Fim de cada aula: o resto do assunto e os exercícios dele, na mesma página."""
+    pre = t["id"]
+    for et in t.get("etapas", []):
+        ids = [aula_id(pre, n, pags) for n in et.get("aulas", [])]
+        if pid not in ids:
+            continue
+        mods = [pre + "/02-exercicios/" + m for m in et.get("exercicios", []) if pre + "/02-exercicios/" + m in pags]
+        i = ids.index(pid)
+        linhas = []
+        if i + 1 < len(ids) and ids[i + 1]:
+            prox = ids[i + 1]
+            linhas.append("Próxima aula deste assunto (**%s**): [%s](#/%s)." % (et["titulo"], pags[prox]["titulo"].replace("`", ""), prox))
+        for m in mods:
+            nomes = RE_EXERCICIO.findall(pags[m]["md"])
+            linhas.append("%s [**%d exercícios de %s**](#/%s), cada um com a resposta comentada logo abaixo: %s." % (
+                "Depois, faça os" if i + 1 < len(ids) else "Agora, faça os",
+                len(nomes), et["titulo"].lower(), m, " · ".join("`%s`" % n for _, n in nomes)))
+        if not linhas:
+            return []
+        return ["\n\n## Pratique agora\n\n" + "\n\n".join(linhas) + "\n"]
+    return []
+
+
 def nav_generica(pre, pags):
     """Menu para trilhas novas: as páginas das subpastas, em ordem alfabética."""
     ids = sorted(p for p in pags if p.startswith(pre + "/"))
@@ -224,6 +322,9 @@ def main():
     for rel, texto in paginas.items():
         pid = id_da_pagina(rel)
         trilha = rel.split("/")[0] if rel.split("/")[0] in ids_trilha else ""
+        texto = re.sub(r"\n*<!-- so-github -->.*?<!-- /so-github -->\n*", "\n", texto, flags=re.S)
+        if trilha and re.match(r"^[^/]+/02-exercicios/\d\d-[^/]+/README\.md$", rel):
+            texto = respostas_embutidas(rel, texto, paginas, resolve)
         texto_links = re.sub(r"\]\(([^)\s]+)\)",
                              lambda m: "](" + resolve(rel, m.group(1)) + ")", texto)
         extras = []
@@ -243,7 +344,16 @@ def main():
         for pid in sorted(saida):
             if saida[pid]["trilha"] == t["id"]:
                 t["revisao"] += cartoes_de_revisao(pid, saida[pid]["md"], saida[pid]["titulo"])
-        if os.path.isdir(os.path.join(RAIZ, t["id"], "01-exemplos")):
+        if t.get("etapas"):
+            t["nav"] = nav_por_etapas(t, saida)
+            for pid in sorted(saida):
+                if re.match(r"^" + re.escape(t["id"]) + r"/01-exemplos/\d\d-[^/]+$", pid):
+                    extra = pratique(t, pid, saida)
+                    if extra:
+                        md = saida[pid]["md"]
+                        k = md.find("\n\n---\n\n## Arquivos desta aula")
+                        saida[pid]["md"] = (md[:k] + extra[0] + md[k:]) if k >= 0 else md + extra[0]
+        elif os.path.isdir(os.path.join(RAIZ, t["id"], "01-exemplos")):
             t["nav"] = nav_trilha_completa(t["id"], saida, t.get("inicio", "Visão geral"))
         else:
             t["nav"] = nav_generica(t["id"], saida)

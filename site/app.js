@@ -97,7 +97,10 @@
     if (t) {
       for (var i = 0; i < t.nav.length; i++)
         for (var j = 0; j < t.nav[i].itens.length; j++)
-          if (t.nav[i].itens[j].id === id) return t.nav[i].itens[j].titulo;
+          if (t.nav[i].itens[j].id === id) {
+            var tit = t.nav[i].itens[j].titulo;
+            return /^🛠️/.test(tit) ? "🛠️ Exercícios: " + t.nav[i].grupo : tit;
+          }
     }
     return C.paginas[id] ? C.paginas[id].titulo.replace(/`/g, "") : id;
   }
@@ -144,8 +147,9 @@
         var aberto = !g.fechado || temAtual;
         html += '<details class="grupo"' + (aberto ? " open" : "") + "><summary>" + esc(g.grupo) + "</summary>";
         g.itens.forEach(function (it) {
+          var num = /^(\d\d) · (.*)$/.exec(it.titulo);
           html += '<a class="item' + (it.id === atual ? " atual" : "") + '" href="#/' + esc(it.id) + '">' +
-            "<span>" + esc(it.titulo) + "</span>" +
+            (num ? '<span class="num">' + num[1] + "</span><span>" + esc(num[2]) + "</span>" : "<span>" + esc(it.titulo) + "</span>") +
             (feitos[it.id] ? '<span class="feito" aria-label="estudado">✓</span>' : "") + "</a>";
         });
         html += "</details>";
@@ -200,8 +204,15 @@
     });
   }
 
+  function semLinguagem(no) {
+    if (!no || no.tagName !== "PRE") return false;
+    var c = no.querySelector("code");
+    return !(c && /language-\w+/.test(c.className)) && !/^Exercício\s*(\d|:)/.test(no.textContent);
+  }
+
   function blocosDeCodigo(raiz) {
     raiz.querySelectorAll("pre").forEach(function (pre) {
+      if (pre.dataset.feito) return;
       var code = pre.querySelector("code");
       var m = code && /language-(\w+)/.exec(code.className);
       var ling = m ? m[1] : "";
@@ -214,6 +225,7 @@
         topo.className = "barra";
         topo.innerHTML = "<span>" + NOMES_LING[ling] + '</span><button class="copiar" type="button">copiar</button>';
         w.appendChild(topo);
+        if (NOMES_LING[ling] === "Terminal") w.classList.add("terminal");
         var b = topo.querySelector("button");
         b.addEventListener("click", function () {
           var pronto = function () { b.textContent = "copiado!"; setTimeout(function () { b.textContent = "copiar"; }, 1500); };
@@ -226,6 +238,17 @@
       }
       w.appendChild(pre);
       dicaDeRolagem(w, pre);
+      /* um bloco de terminal seguido da saída vira uma caixa só */
+      var depois = w.nextElementSibling;
+      if (w.classList.contains("terminal") && semLinguagem(depois)) {
+        depois.dataset.feito = "1";
+        var s = document.createElement("div");
+        s.className = "saida";
+        s.innerHTML = '<span class="rotulo-saida">saída</span>';
+        s.appendChild(depois);
+        w.appendChild(s);
+        dicaDeRolagem(s, depois);
+      }
     });
   }
 
@@ -264,17 +287,19 @@
     [/^Mini-exercício/, "pratica"],
     [/^Perguntas de fixação/, "pratica"],
     [/^A ideia central/, "ideia"],
+    [/^(Antes de começar|Por onde começar)/, "comece"],
     [/^Erros comuns/, "atencao"],
     [/^Casos extremos/, "nota"],
+    [/^Pratique agora/, "pratica"],
+    [/^Exercício \d/, "exercicio"],
   ];
   function secoes(raiz) {
     Array.prototype.slice.call(raiz.children).forEach(function (h) {
       if (h.tagName !== "H2") return;
       var tipo = null;
       SECOES.forEach(function (s) { if (!tipo && s[0].test(h.textContent.trim())) tipo = s[1]; });
-      if (!tipo) return;
       var caixa = document.createElement("section");
-      caixa.className = "caixa " + tipo;
+      caixa.className = tipo ? "secao caixa " + tipo : "secao";
       raiz.insertBefore(caixa, h);
       var no = h;
       while (no && !(no !== h && (no.tagName === "H2" || no.tagName === "HR"))) {
@@ -315,9 +340,53 @@
     var ancora = raiz.querySelector(".meta") || raiz.querySelector("h1");
     if (!ancora) return;
     ancora.insertAdjacentHTML("afterend", html);
-    raiz.querySelectorAll(".sumario button").forEach(function (b) {
+    var lado = '<div class="toc-titulo">Nesta página</div><ol>';
+    hs.forEach(function (h, i) {
+      lado += '<li><button type="button" data-alvo="secao-' + i + '">' + esc(h.textContent) + "</button></li>";
+    });
+    el("toc").innerHTML = lado + "</ol>";
+    el("toc").hidden = false;
+    document.querySelectorAll(".sumario button, #toc button").forEach(function (b) {
       b.addEventListener("click", function () { el(b.getAttribute("data-alvo")).scrollIntoView({ behavior: "smooth" }); });
     });
+    marcarParteAtual();
+  }
+
+  /* marca no painel lateral a parte que está na tela */
+  function marcarParteAtual() {
+    var hs = main.querySelectorAll("h2[id^='secao-']");
+    if (!hs.length || el("toc").hidden) return;
+    var atual = 0;
+    hs.forEach(function (h, i) { if (h.getBoundingClientRect().top < 140) atual = i; });
+    el("toc").querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("ativo", i === atual); });
+  }
+  window.addEventListener("scroll", marcarParteAtual, { passive: true });
+
+  /* modo de leitura: completa ou resumo (só o essencial, para repassar) */
+  var modo = ler("cfnb-modo", "completa");
+  function barraDeModo(raiz) {
+    if (raiz.querySelectorAll(".secao").length < 3) return;
+    var html = '<div class="modo" role="group" aria-label="Modo de leitura">' +
+      '<button type="button" data-modo="completa">📖 Completa</button>' +
+      '<button type="button" data-modo="resumo">⚡ Resumo</button></div>';
+    var ancora = raiz.querySelector(".meta") || raiz.querySelector("h1");
+    if (!ancora) return;
+    ancora.insertAdjacentHTML("afterend", html);
+    var aplicar = function () {
+      raiz.classList.toggle("resumo", modo === "resumo");
+      raiz.querySelectorAll(".modo button").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-modo") === modo ? "true" : "false");
+      });
+    };
+    raiz.querySelectorAll(".modo button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        modo = b.getAttribute("data-modo");
+        gravar("cfnb-modo", modo);
+        aplicar();
+        marcarParteAtual();
+      });
+    });
+    aplicar();
   }
 
   function linksExternos(raiz) {
@@ -332,7 +401,7 @@
       linhaMeta(raiz);
       citacoes(raiz);
       secoes(raiz);
-      if (!semSumario) sumario(raiz);
+      if (!semSumario) { barraDeModo(raiz); sumario(raiz); }
     }
     blocosDeCodigo(raiz);
     tabelas(raiz);
@@ -373,12 +442,12 @@
   }
 
   /* página inicial do site: escolhe a trilha */
-  function inicioSite() {
+  function inicioSite(intro) {
     var html = '<div class="hero"><div class="caminho">C4NonBeginners</div>' +
       "<h1>C para quem já programa</h1>" +
       "<p>O que é específico de C — sintaxe, memória e ponteiros — explicado para quem já sabe programar em outra linguagem.</p>" +
       '<div class="selos"><span class="chip">🆓 Gratuito</span><a class="chip" href="' + esc(C.repo) + '" target="_blank" rel="noopener">🔓 Open-source</a></div></div>' +
-      '<h2 class="titulo-secao">Trilhas</h2><div class="trilhas">';
+      (intro || "") + '<h2 class="titulo-secao">Trilhas</h2><div class="trilhas">';
     trilhas.forEach(function (t) {
       var total = t.ordem.length;
       var feitas = t.ordem.filter(function (id) { return feitos[id]; }).length;
@@ -388,6 +457,30 @@
         '<small class="progresso-txt">' + feitas + " de " + total + " páginas estudadas</small></a>";
     });
     return html + '<div class="trilha em-breve"><span class="emoji">🧩</span><strong>Mais conceitos de C</strong><small>Novas trilhas em breve.</small></div></div>';
+  }
+
+  /* os assuntos da trilha, em ordem: aulas e exercícios juntos */
+  function assuntos(t) {
+    var grupos = t.nav.filter(function (g) { return g.grupo !== "Começo" && g.grupo !== "Guia da trilha"; });
+    if (!grupos.length) return "";
+    var html = '<h2 class="titulo-assuntos">Assuntos, em ordem</h2><ol class="assuntos">';
+    grupos.forEach(function (g) {
+      var aulas = g.itens.filter(function (it) { return /\/01-exemplos\/\d\d-/.test(it.id); });
+      var exs = g.itens.filter(function (it) { return /^🛠️/.test(it.titulo); });
+      var feitas = g.itens.filter(function (it) { return feitos[it.id]; }).length;
+      var partes = [];
+      if (aulas.length) partes.push(aulas.length + (aulas.length > 1 ? " aulas" : " aula"));
+      exs.forEach(function (it) { var n = /\((\d+)\)/.exec(it.titulo); partes.push((n ? n[1] : "") + " exercícios"); });
+      var sims = g.itens.filter(function (it) { return /^Simulado \d/.test(it.titulo); });
+      if (sims.length) partes.push(sims.length + " simulados");
+      else if (!aulas.length && !exs.length) partes.push(g.itens.length + " páginas");
+      var completo = feitas === g.itens.length;
+      html += '<li class="assunto' + (completo ? " completo" : "") + '"><a href="#/' + esc(g.itens[0].id) + '">' +
+        "<strong>" + esc(g.grupo) + "</strong>" +
+        "<small>" + esc(aulas.map(function (it) { return it.titulo.replace(/^\d\d · /, ""); }).join(" · ") || (sims.length ? "Treinos cronometrados, sem consulta" : "Mais difíceis: juntam tudo o que veio antes")) + "</small>" +
+        '<span class="assunto-rodape"><span>' + partes.join(" + ") + "</span><span>" + (completo ? "✓ feito" : feitas + "/" + g.itens.length) + "</span></span></a></li>";
+    });
+    return html + "</ol>";
   }
 
   /* página inicial de uma trilha com aulas: progresso e atalhos */
@@ -408,19 +501,19 @@
       '<div class="painel"><div class="linha"><span>Aulas estudadas</span><strong>' + feitas + " de " + t.aulas.length + "</strong></div>" +
       '<div class="trilho"><span style="width:' + Math.round((feitas / Math.max(1, t.aulas.length)) * 100) + '%"></span></div>' +
       botao + (t.revisao && t.revisao.length ? '<a class="botao revisar" href="#/revisao/' + esc(t.id) + '">🧠 Revisão rápida · ' + t.revisao.length + " perguntas</a>" : "") +
-      '<div class="linha" style="margin:10px 0 0"><span>Páginas marcadas nesta trilha</span><span>' + estudadas + " de " + total.length + "</span></div></div>" +
-      '<div class="cartoes">' +
-      cartao("#/" + p + "01-exemplos", "📘", "Aulas", t.aulas.length + " aulas curtas") +
-      cartao("#/" + p + "02-exercicios", "🛠️", "Exercícios", "Módulos com testes automáticos") +
-      (temSimulados ? cartao("#/" + p + "02-exercicios/simulados", "⏱️", "Simulados", "Treinos cronometrados") : "") +
-      cartao("#/" + p + "03-respostas", "✅", "Respostas", "Soluções explicadas") +
-      "</div>";
+      '<div class="linha" style="margin:10px 0 0"><span>Páginas marcadas nesta trilha</span><span>' + estudadas + " de " + total.length + "</span></div></div>";
   }
 
   function trocarTitulo(tmp, texto) {
     var h = tmp.querySelector("h1");
     if (h) h.outerHTML = "<h2>" + texto + "</h2>";
     tmp.querySelectorAll("p").forEach(function (pp) { if (/^📱/.test(pp.textContent.trim())) pp.remove(); });
+  }
+
+  function limparPagina() {
+    el("toc").hidden = true;
+    el("toc").innerHTML = "";
+    main.classList.remove("resumo");
   }
 
   function mostrarPagina(id) {
@@ -433,11 +526,27 @@
     var tmp = document.createElement("div");
     tmp.innerHTML = corpo;
     if (id === "") {
+      /* o "Por onde começar" vem antes das trilhas; o resto do README, depois */
       trocarTitulo(tmp, "Sobre este material");
-      main.innerHTML = inicioSite() + tmp.innerHTML;
+      var comeco = "";
+      var hc = Array.prototype.filter.call(tmp.querySelectorAll("h2"), function (h) { return /^Por onde começar/.test(h.textContent); })[0];
+      if (hc) {
+        var bloco = document.createElement("div");
+        var no = hc;
+        while (no && !(no !== hc && no.tagName === "H2")) { var pr = no.nextElementSibling; bloco.appendChild(no); no = pr; }
+        comeco = bloco.innerHTML;
+      }
+      var sobre = tmp.querySelector("h2");
+      if (sobre && /^Sobre este material/.test(sobre.textContent)) {
+        var prox = sobre.nextElementSibling;
+        while (prox && prox.tagName !== "H2") { var nx = prox.nextElementSibling; prox.remove(); prox = nx; }
+        sobre.remove();
+      }
+      main.innerHTML = inicioSite(comeco) + tmp.innerHTML;
     } else if (t && id === t.id && t.aulas.length) {
-      trocarTitulo(tmp, "Sobre esta trilha");
-      main.innerHTML = inicioTrilha(t) + tmp.innerHTML + rodape(id, t);
+      var h1t = tmp.querySelector("h1");
+      if (h1t) { var intro = h1t.nextElementSibling; h1t.remove(); if (intro && intro.tagName === "P") intro.remove(); }
+      main.innerHTML = inicioTrilha(t) + tmp.innerHTML + assuntos(t) + rodape(id, t);
     } else if (p.resposta && !reveladas[id]) {
       var h1 = tmp.querySelector("h1");
       main.innerHTML = caminho + (h1 ? h1.outerHTML : "") +
@@ -448,7 +557,9 @@
     } else {
       main.innerHTML = caminho + corpo + rodape(id, t);
     }
-    enfeitar(main, true, id === "" || (t && id === t.id));
+    var inicio = id === "" || (t && id === t.id);
+    main.classList.toggle("sem-numeros", !!inicio);
+    enfeitar(main, true, inicio);
     var chk = el("chk-feito");
     if (chk) chk.addEventListener("change", function () {
       if (chk.checked) feitos[id] = 1; else delete feitos[id];
@@ -569,6 +680,7 @@
   function rota() {
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     abrirMenu(false);
+    limparPagina();
     if (h.indexOf("arquivo/") === 0) mostrarArquivo(h.slice(8));
     else if (h.indexOf("revisao/") === 0) (porId[h.slice(8).replace(/\/$/, "")] ? mostrarRevisao(porId[h.slice(8).replace(/\/$/, "")]) : naoAchou(h));
     else mostrarPagina(h.replace(/\/$/, ""));

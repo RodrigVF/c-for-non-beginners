@@ -3,6 +3,95 @@
   "titulo": "Fundamentos de C",
   "curto": "Fundamentos",
   "emoji": "📘",
-  "descricao": "15 aulas curtas, exercícios com testes automáticos, 4 simulados e respostas comentadas, num plano de 7 dias.",
-  "inicio": "Visão geral e plano de 7 dias"
+  "descricao": "15 aulas curtas, 32 exercícios com teste automático e resposta comentada, e 4 simulados. Organizada por assunto.",
+  "inicio": "Visão geral",
+  "etapas": [
+    {
+      "titulo": "Primeiros passos",
+      "aulas": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "exercicios": [
+        "02-basico"
+      ]
+    },
+    {
+      "titulo": "Terminal e Git",
+      "aulas": [
+        "11",
+        "12"
+      ],
+      "exercicios": [
+        "01-shell"
+      ]
+    },
+    {
+      "titulo": "Erros e depuração",
+      "aulas": [
+        "13",
+        "15"
+      ]
+    },
+    {
+      "titulo": "Funções e ponteiros",
+      "aulas": [
+        "06",
+        "08"
+      ],
+      "exercicios": [
+        "03-ponteiros"
+      ]
+    },
+    {
+      "titulo": "Arrays e strings",
+      "aulas": [
+        "07"
+      ],
+      "exercicios": [
+        "04-strings"
+      ]
+    },
+    {
+      "titulo": "Memória dinâmica",
+      "aulas": [
+        "09"
+      ],
+      "exercicios": [
+        "05-memoria"
+      ]
+    },
+    {
+      "titulo": "Recursão",
+      "aulas": [
+        "10"
+      ],
+      "exercicios": [
+        "06-recursao"
+      ]
+    },
+    {
+      "titulo": "Programas com argumentos",
+      "aulas": [
+        "14"
+      ],
+      "exercicios": [
+        "07-programas"
+      ]
+    },
+    {
+      "titulo": "Desafios",
+      "exercicios": [
+        "08-desafios"
+      ]
+    }
+  ],
+  "guia": [
+    "ambiente",
+    "convencao",
+    "plano"
+  ]
 }

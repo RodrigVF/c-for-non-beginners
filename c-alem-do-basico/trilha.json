@@ -3,5 +3,33 @@
   "titulo": "C além do básico",
   "curto": "Além do básico",
   "emoji": "🧱",
-  "descricao": "Headers e vários arquivos, struct, Makefile, listas ligadas e árvores binárias, com 14 exercícios testados."
+  "descricao": "Vários arquivos, struct, Makefile, listas ligadas e árvores binárias: 5 aulas e 14 exercícios testados.",
+  "etapas": [
+    {
+      "titulo": "Organizando o código",
+      "aulas": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "titulo": "Listas ligadas",
+      "aulas": [
+        "04"
+      ],
+      "exercicios": [
+        "01-listas"
+      ]
+    },
+    {
+      "titulo": "Árvores binárias",
+      "aulas": [
+        "05"
+      ],
+      "exercicios": [
+        "02-arvores"
+      ]
+    }
+  ]
 }
