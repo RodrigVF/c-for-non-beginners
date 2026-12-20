@@ -34,6 +34,6 @@ E uma página de apoio: [comandos `man` úteis para C](comandos-man.md).
 
 ## Legenda
 
-- **Dificuldade**: 🟢 fácil · 🟡 médio · 🔴 difícil
+- **Dificuldade**: indicada ao lado do título de cada exercício (fácil, médio ou difícil).
 - **Funções permitidas**: só essas funções externas podem ser usadas. Usar outra (como `printf` ou `strlen`) tira o sentido do exercício, que é escrever a função você mesmo.
 - As dicas ficam escondidas em blocos "Dica". Tente sem elas primeiro.

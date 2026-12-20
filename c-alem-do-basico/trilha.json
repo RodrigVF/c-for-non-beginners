@@ -2,7 +2,6 @@
   "ordem": 2,
   "titulo": "C além do básico",
   "curto": "Além do básico",
-  "emoji": "🧱",
   "descricao": "Vários arquivos, struct, Makefile, listas ligadas e árvores binárias: 5 aulas e 14 exercícios testados.",
   "etapas": [
     {

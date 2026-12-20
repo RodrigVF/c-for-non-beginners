@@ -99,7 +99,7 @@
         for (var j = 0; j < t.nav[i].itens.length; j++)
           if (t.nav[i].itens[j].id === id) {
             var tit = t.nav[i].itens[j].titulo;
-            return /^🛠️/.test(tit) ? "🛠️ Exercícios: " + t.nav[i].grupo : tit;
+            return /^Exercícios \(/.test(tit) ? "Exercícios: " + t.nav[i].grupo : tit;
           }
     }
     return C.paginas[id] ? C.paginas[id].titulo.replace(/`/g, "") : id;
@@ -310,16 +310,25 @@
     });
   }
 
+  var NIVEIS = { "🟢": ["facil", "Fácil"], "🟡": ["medio", "Médio"], "🔴": ["dificil", "Difícil"] };
+  function niveis(raiz) {
+    raiz.querySelectorAll("h2, h3").forEach(function (h) {
+      var m = /\s*(🟢|🟡|🔴)\s*$/.exec(h.textContent);
+      if (!m) return;
+      var n = NIVEIS[m[1]];
+      h.innerHTML = h.innerHTML.replace(/\s*(🟢|🟡|🔴)\s*$/, "") + ' <span class="nivel ' + n[0] + '">' + n[1] + "</span>";
+    });
+  }
+
   function linhaMeta(raiz) {
     var p = raiz.querySelector("h1 + p");
     if (!p || !/^⏱/.test(p.textContent.trim())) return;
     var partes = p.innerHTML.split(" · ");
-    var html = '<span class="chip">' + partes[0].replace(/minutos/, "min de leitura") + "</span>";
+    var html = '<span class="chip">' + partes[0].replace(/^\s*⏱️?\s*/, "").replace(/minutos/, "min de leitura") + "</span>";
     var tmp = document.createElement("div");
     tmp.innerHTML = partes.slice(1).join(" · ");
     tmp.querySelectorAll("a").forEach(function (a) {
       a.classList.add("chip");
-      a.insertAdjacentHTML("afterbegin", "📄 ");
       html += a.outerHTML;
     });
     var div = document.createElement("div");
@@ -328,13 +337,19 @@
     p.replaceWith(div);
   }
 
+  function textoTitulo(h) {
+    var c = h.cloneNode(true);
+    c.querySelectorAll(".nivel").forEach(function (x) { x.remove(); });
+    return c.textContent.trim();
+  }
+
   function sumario(raiz) {
     var hs = raiz.querySelectorAll("h2");
     if (hs.length < 4) return;
     var html = '<details class="sumario"><summary>Nesta página · ' + hs.length + " partes</summary><ol>";
     hs.forEach(function (h, i) {
       h.id = "secao-" + i;
-      html += '<li><button type="button" data-alvo="secao-' + i + '">' + esc(h.textContent) + "</button></li>";
+      html += '<li><button type="button" data-alvo="secao-' + i + '">' + esc(textoTitulo(h)) + "</button></li>";
     });
     html += "</ol></details>";
     var ancora = raiz.querySelector(".meta") || raiz.querySelector("h1");
@@ -342,7 +357,7 @@
     ancora.insertAdjacentHTML("afterend", html);
     var lado = '<div class="toc-titulo">Nesta página</div><ol>';
     hs.forEach(function (h, i) {
-      lado += '<li><button type="button" data-alvo="secao-' + i + '">' + esc(h.textContent) + "</button></li>";
+      lado += '<li><button type="button" data-alvo="secao-' + i + '">' + esc(textoTitulo(h)) + "</button></li>";
     });
     el("toc").innerHTML = lado + "</ol>";
     el("toc").hidden = false;
@@ -367,8 +382,8 @@
   function barraDeModo(raiz) {
     if (raiz.querySelectorAll(".secao").length < 3) return;
     var html = '<div class="modo" role="group" aria-label="Modo de leitura">' +
-      '<button type="button" data-modo="completa">📖 Completa</button>' +
-      '<button type="button" data-modo="resumo">⚡ Resumo</button></div>';
+      '<button type="button" data-modo="completa">Leitura completa</button>' +
+      '<button type="button" data-modo="resumo">Resumo</button></div>';
     var ancora = raiz.querySelector(".meta") || raiz.querySelector("h1");
     if (!ancora) return;
     ancora.insertAdjacentHTML("afterend", html);
@@ -399,6 +414,7 @@
   function enfeitar(raiz, completo, semSumario) {
     if (completo) {
       linhaMeta(raiz);
+      niveis(raiz);
       citacoes(raiz);
       secoes(raiz);
       if (!semSumario) { barraDeModo(raiz); sumario(raiz); }
@@ -433,7 +449,7 @@
     var partes = [
       '<a href="' + esc(C.repo) + '" target="_blank" rel="noopener" title="' + esc(CFG.licenca || "") + '">Open-source<span class="so-largo"> (MIT · CC BY 4.0)</span></a>',
     ];
-    if (APOIO.link) partes.push('<a class="apoiar" href="' + esc(APOIO.link) + '" target="_blank" rel="noopener">💙 ' + esc(APOIO.rotulo_link || "Apoie o projeto") + "</a>");
+    if (APOIO.link) partes.push('<a class="apoiar" href="' + esc(APOIO.link) + '" target="_blank" rel="noopener">' + esc(APOIO.rotulo_link || "Apoie o projeto") + "</a>");
     f.innerHTML = '<div class="rodape-dentro">' + partes.join('<span class="sep" aria-hidden="true">·</span>') + "</div>";
   }
 
@@ -446,27 +462,27 @@
     var html = '<div class="hero"><div class="caminho">C4NonBeginners</div>' +
       "<h1>C para quem já programa</h1>" +
       "<p>O que é específico de C — sintaxe, memória e ponteiros — explicado para quem já sabe programar em outra linguagem.</p>" +
-      '<div class="selos"><span class="chip">🆓 Gratuito</span><a class="chip" href="' + esc(C.repo) + '" target="_blank" rel="noopener">🔓 Open-source</a></div></div>' +
+      '<p class="selos">Gratuito · <a href="' + esc(C.repo) + '" target="_blank" rel="noopener">código aberto no GitHub</a></p></div>' +
       (intro || "") + '<h2 class="titulo-secao">Trilhas</h2><div class="trilhas">';
     trilhas.forEach(function (t) {
       var total = t.ordem.length;
       var feitas = t.ordem.filter(function (id) { return feitos[id]; }).length;
-      html += '<a class="trilha" href="#/' + esc(t.id) + '"><span class="emoji">' + esc(t.emoji || "📘") + "</span>" +
+      html += '<a class="trilha" href="#/' + esc(t.id) + '">' +
         "<strong>" + esc(t.titulo) + "</strong><small>" + esc(t.descricao || "") + "</small>" +
         '<div class="trilho"><span style="width:' + Math.round((feitas / Math.max(1, total)) * 100) + '%"></span></div>' +
         '<small class="progresso-txt">' + feitas + " de " + total + " páginas estudadas</small></a>";
     });
-    return html + '<div class="trilha em-breve"><span class="emoji">🧩</span><strong>Mais conceitos de C</strong><small>Novas trilhas em breve.</small></div></div>';
+    return html + "</div>";
   }
 
   /* os assuntos da trilha, em ordem: aulas e exercícios juntos */
   function assuntos(t) {
-    var grupos = t.nav.filter(function (g) { return g.grupo !== "Começo" && g.grupo !== "Guia da trilha"; });
+    var grupos = t.nav.filter(function (g) { return g.grupo !== "Começo" && g.grupo !== "Guia da trilha" && g.grupo !== "Revisão"; });
     if (!grupos.length) return "";
     var html = '<h2 class="titulo-assuntos">Assuntos, em ordem</h2><ol class="assuntos">';
     grupos.forEach(function (g) {
       var aulas = g.itens.filter(function (it) { return /\/01-exemplos\/\d\d-/.test(it.id); });
-      var exs = g.itens.filter(function (it) { return /^🛠️/.test(it.titulo); });
+      var exs = g.itens.filter(function (it) { return /^Exercícios \(/.test(it.titulo); });
       var feitas = g.itens.filter(function (it) { return feitos[it.id]; }).length;
       var partes = [];
       if (aulas.length) partes.push(aulas.length + (aulas.length > 1 ? " aulas" : " aula"));
@@ -478,9 +494,13 @@
       html += '<li class="assunto' + (completo ? " completo" : "") + '"><a href="#/' + esc(g.itens[0].id) + '">' +
         "<strong>" + esc(g.grupo) + "</strong>" +
         "<small>" + esc(aulas.map(function (it) { return it.titulo.replace(/^\d\d · /, ""); }).join(" · ") || (sims.length ? "Treinos cronometrados, sem consulta" : "Mais difíceis: juntam tudo o que veio antes")) + "</small>" +
-        '<span class="assunto-rodape"><span>' + partes.join(" + ") + "</span><span>" + (completo ? "✓ feito" : feitas + "/" + g.itens.length) + "</span></span></a></li>";
+        '<span class="assunto-rodape"><span>' + partes.join(" + ") + "</span><span>" + (completo ? "Concluído" : feitas + " de " + g.itens.length) + "</span></span></a></li>";
     });
-    return html + "</ol>";
+    html += "</ol>";
+    if (t.revisao && t.revisao.length)
+      html += '<p class="revisao-fim">Terminou os assuntos? A <a href="#/revisao/' + esc(t.id) + '">revisão rápida</a> junta as ' +
+        t.revisao.length + " perguntas de fixação das aulas em cartões, com a resposta escondida.</p>";
+    return html;
   }
 
   /* página inicial de uma trilha com aulas: progresso e atalhos */
@@ -500,7 +520,7 @@
       "<h1>" + esc(t.titulo) + "</h1><p>" + esc(t.descricao || "") + "</p></div>" +
       '<div class="painel"><div class="linha"><span>Aulas estudadas</span><strong>' + feitas + " de " + t.aulas.length + "</strong></div>" +
       '<div class="trilho"><span style="width:' + Math.round((feitas / Math.max(1, t.aulas.length)) * 100) + '%"></span></div>' +
-      botao + (t.revisao && t.revisao.length ? '<a class="botao revisar" href="#/revisao/' + esc(t.id) + '">🧠 Revisão rápida · ' + t.revisao.length + " perguntas</a>" : "") +
+      botao +
       '<div class="linha" style="margin:10px 0 0"><span>Páginas marcadas nesta trilha</span><span>' + estudadas + " de " + total.length + "</span></div></div>";
   }
 
@@ -640,10 +660,10 @@
       var n = t.revisao.filter(function (c) { return c.id === id; }).length;
       opcoes += '<option value="' + esc(id) + '"' + (revisao.filtro === id ? " selected" : "") + ">" + esc(tituloNav(id)) + " (" + n + ")</option>";
     });
-    main.innerHTML = '<div class="caminho">' + esc(t.curto || t.titulo) + "</div><h1>🧠 Revisão rápida</h1>" +
+    main.innerHTML = '<div class="caminho">' + esc(t.curto || t.titulo) + "</div><h1>Revisão rápida</h1>" +
       "<p>As perguntas de fixação das aulas, uma por vez. Tente responder de cabeça antes de tocar em <strong>Mostrar resposta</strong>.</p>" +
       '<div class="rev-controles"><select id="rev-filtro" aria-label="Escolher aula">' + opcoes + "</select>" +
-      '<button class="botao" type="button" id="rev-embaralhar" aria-pressed="' + revisao.embaralhar + '">' + (revisao.embaralhar ? "🔀 Embaralhado" : "🔀 Embaralhar") + "</button></div>" +
+      '<button class="botao" type="button" id="rev-embaralhar" aria-pressed="' + revisao.embaralhar + '">' + (revisao.embaralhar ? "Embaralhado" : "Embaralhar") + "</button></div>" +
       '<div id="cartao-revisao" class="cartao-revisao"></div>';
     el("rev-filtro").addEventListener("change", function () { revisao.filtro = this.value; montarLista(); mostrarRevisao(t); });
     el("rev-embaralhar").addEventListener("click", function () { revisao.embaralhar = !revisao.embaralhar; montarLista(); mostrarRevisao(t); });

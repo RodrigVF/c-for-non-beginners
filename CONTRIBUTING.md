@@ -40,7 +40,6 @@ Cada trilha segue o mesmo formato: `01-exemplos/` (aulas), `02-exercicios/` (enu
   "ordem": 3,
   "titulo": "Ponteiros avançados",
   "curto": "Ponteiros",
-  "emoji": "🧭",
   "descricao": "Uma frase sobre a trilha.",
   "guia": ["ambiente"],
   "etapas": [

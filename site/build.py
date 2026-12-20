@@ -217,7 +217,7 @@ def nav_por_etapas(t, pags):
             if pid in pags:
                 usadas.add(pid)
                 n = len(RE_EXERCICIO.findall(pags[pid]["md"]))
-                itens.append({"id": pid, "titulo": "🛠️ Exercícios (%d)" % n})
+                itens.append({"id": pid, "titulo": "Exercícios (%d)" % n})
         nav.append({"grupo": et["titulo"], "fechado": True, "itens": itens})
     soltas = [p for p in sorted(pags) if re.match(r"^" + re.escape(pre) + r"/(01-exemplos/\d\d|02-exercicios/\d\d)-[^/]+$", p)
               and p not in usadas]
@@ -358,8 +358,8 @@ def main():
         else:
             t["nav"] = nav_generica(t["id"], saida)
         if t["revisao"]:
-            t["nav"][0]["itens"].insert(1, {"id": "revisao/" + t["id"],
-                                            "titulo": "🧠 Revisão rápida"})
+            t["nav"].append({"grupo": "Revisão", "itens": [{"id": "revisao/" + t["id"],
+                                                         "titulo": "Revisão rápida"}]})
         for g in t["nav"]:
             for it in g["itens"]:
                 it["titulo"] = it["titulo"].replace("`", "")

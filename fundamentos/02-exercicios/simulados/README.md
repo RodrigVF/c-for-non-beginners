@@ -2,7 +2,7 @@
 
 Treinos com tempo marcado, para praticar escrever código sob pressão e sem consulta, como numa prova ou entrevista técnica.
 
-> 📖 Antes de simular, veja os [comandos `man` úteis para C](../comandos-man.md).
+> Antes de simular, veja os [comandos `man` úteis para C](../comandos-man.md).
 
 ## Como simular
 

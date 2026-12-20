@@ -31,6 +31,6 @@ Quase todo erro com listas e árvores é uma seta trocada. Antes de escrever o c
 
 ## Legenda
 
-- **Dificuldade**: 🟢 fácil · 🟡 médio · 🔴 difícil
+- **Dificuldade**: indicada ao lado do título de cada exercício (fácil, médio ou difícil).
 - **Funções permitidas**: só essas funções externas podem ser usadas.
 - As dicas ficam escondidas em blocos "Dica". Tente sem elas primeiro.
