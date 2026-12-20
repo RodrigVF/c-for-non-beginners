@@ -534,7 +534,7 @@
     });
     html += "</ol>";
     if (t.revisao && t.revisao.length)
-      html += '<p class="revisao-fim">🧠 Terminou os assuntos? A <a href="#/revisao/' + esc(t.id) + '">revisão rápida</a> junta as ' +
+      html += '<p class="revisao-fim">🛠️ Terminou os assuntos? A <a href="#/revisao/' + esc(t.id) + '">revisão rápida</a> junta as ' +
         t.revisao.length + " perguntas de fixação das aulas em cartões, com a resposta escondida.</p>";
     return html;
   }
@@ -697,7 +697,7 @@
       var n = t.revisao.filter(function (c) { return c.id === id; }).length;
       opcoes += '<option value="' + esc(id) + '"' + (revisao.filtro === id ? " selected" : "") + ">" + esc(tituloNav(id)) + " (" + n + ")</option>";
     });
-    main.innerHTML = '<div class="caminho">' + esc(t.curto || t.titulo) + "</div><h1>🧠 Revisão rápida</h1>" +
+    main.innerHTML = '<div class="caminho">' + esc(t.curto || t.titulo) + "</div><h1>🛠️ Revisão rápida</h1>" +
       "<p>As perguntas de fixação das aulas, uma por vez. Tente responder de cabeça antes de tocar em <strong>Mostrar resposta</strong>.</p>" +
       '<div class="rev-controles"><select id="rev-filtro" aria-label="Escolher aula">' + opcoes + "</select>" +
       '<button class="botao" type="button" id="rev-embaralhar" aria-pressed="' + revisao.embaralhar + '">' + (revisao.embaralhar ? "Embaralhado" : "Embaralhar") + "</button></div>" +

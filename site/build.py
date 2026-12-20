@@ -358,7 +358,7 @@ def main():
         else:
             t["nav"] = nav_generica(t["id"], saida)
         if t["revisao"]:
-            item = {"id": "revisao/" + t["id"], "titulo": "🧠 Revisão rápida"}
+            item = {"id": "revisao/" + t["id"], "titulo": "🛠️ Revisão rápida"}
             guia = [g for g in t["nav"] if g["grupo"] == "Guia da trilha"]
             if guia:
                 guia[0]["itens"].append(item)
