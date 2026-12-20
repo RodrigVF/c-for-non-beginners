@@ -517,7 +517,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .abas { margin-left: calc(290px + 48px); }
   .rodape-dentro { margin-left: calc(290px + 48px); }
 }
-@media (min-width: 1300px) and (max-width: 1420px) { .toc:not([hidden]) { width: calc(100vw - 290px - 48px - 700px - 56px); } }
 
 /* ---------- exercícios: o enunciado já tem número, e a resposta fica logo abaixo ---------- */
 .secao.exercicio > h2:first-child::before { display: none; }
@@ -686,3 +685,60 @@ body { line-height: 1.68; }
 .rodape-site a.apoiar { font-weight: 600; }
 
 .revisao-fim { color: var(--texto-2); font-size: 0.95rem; margin: -12px 0 28px; }
+
+
+/* =====================================================================
+   Desktop: texto + sumário lateral como um bloco centralizado à direita
+   do menu; páginas iniciais em duas colunas
+   ===================================================================== */
+@media (min-width: 1000px) {
+  :root {
+    --area: calc(100vw - 290px);
+    --w: min(800px, calc(var(--area) - 64px));
+    --x: calc(290px + (var(--area) - var(--w)) / 2);
+    --largo: var(--w);
+  }
+  .conteudo { margin-left: var(--x); max-width: none; width: var(--w); padding-left: 0; padding-right: 0; }
+  .conteudo.sem-numeros { width: var(--largo); }
+  .abas { margin-left: var(--x); max-width: none; width: var(--largo); padding-left: 0; padding-right: 0; }
+  .rodape-dentro { margin-left: var(--x); max-width: none; width: var(--largo); padding-left: 0; padding-right: 0; justify-content: flex-start; }
+}
+@media (min-width: 1240px) {
+  :root {
+    --toc-w: 220px; --toc-gap: 48px;
+    --w: min(800px, calc(var(--area) - 64px - var(--toc-w) - var(--toc-gap)));
+    --x: calc(290px + max(32px, (var(--area) - var(--w) - var(--toc-w) - var(--toc-gap)) / 2));
+    --largo: calc(var(--w) + var(--toc-gap) + var(--toc-w));
+  }
+  .toc:not([hidden]) {
+    display: block; position: fixed; top: 92px; left: calc(var(--x) + var(--w) + var(--toc-gap)); width: var(--toc-w);
+    max-height: calc(100vh - 140px); overflow-y: auto; font-size: 13.5px; line-height: 1.4; padding-left: 14px; border-left: 1px solid var(--borda);
+  }
+  .toc-titulo { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-3); margin-bottom: 8px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc button { all: unset; box-sizing: border-box; display: flex; gap: 8px; width: 100%; padding: 5px 8px; border-radius: 4px; cursor: pointer; color: var(--texto-2); }
+  .toc button::before { content: counter(t, decimal-leading-zero); font: 600 11.5px/1.6 ui-monospace, Menlo, monospace; color: var(--texto-3); }
+  .toc button:hover { background: var(--fundo-2); color: var(--texto); }
+  .toc button.ativo { color: var(--destaque); font-weight: 650; box-shadow: inset 2px 0 0 var(--destaque); }
+  .toc button.ativo::before { color: var(--destaque); }
+  .conteudo .sumario { display: none; }
+
+  .inicio-grade {
+    display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 44px; align-items: start;
+    grid-template-areas: "hero hero" "intro painel" "intro assuntos"; grid-template-rows: auto auto 1fr;
+  }
+  .inicio-grade.home { grid-template-areas: "intro assuntos"; grid-template-rows: auto; }
+  .inicio-grade > .hero { grid-area: hero; }
+  .inicio-grade > .painel { grid-area: painel; margin-bottom: 24px; }
+  .inicio-grade > .col-intro { grid-area: intro; }
+  .inicio-grade > .col-assuntos { grid-area: assuntos; }
+  .col-intro > .secao:first-child { margin-top: 0; }
+  .col-assuntos > .titulo-assuntos, .col-assuntos > .titulo-secao { margin-top: 0 !important; font-size: 1.1rem; }
+  .inicio-grade.home + .secao { margin-top: 2.4em; }
+}
+
+/* emojis pontuais: identificam o tipo de cada parte */
+.ico { display: inline-block; margin-right: 8px; font-size: 0.95em; font-weight: 400; }
+.conteudo details:not(.sumario) > summary .ico { margin-right: 0; }
+.conteudo details.resposta > summary > span { display: inline; }

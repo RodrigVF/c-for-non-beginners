@@ -99,7 +99,7 @@
         for (var j = 0; j < t.nav[i].itens.length; j++)
           if (t.nav[i].itens[j].id === id) {
             var tit = t.nav[i].itens[j].titulo;
-            return /^Exercícios \(/.test(tit) ? "Exercícios: " + t.nav[i].grupo : tit;
+            return /Exercícios \(/.test(tit) ? "🛠️ Exercícios: " + t.nav[i].grupo : tit;
           }
     }
     return C.paginas[id] ? C.paginas[id].titulo.replace(/`/g, "") : id;
@@ -266,8 +266,8 @@
     raiz.querySelectorAll("blockquote").forEach(function (q) {
       var texto = q.textContent.trim();
       var tipo = null;
-      if (/^💡/.test(texto)) tipo = ["dica", "Dica"];
-      else if (/^⚠️/.test(texto)) tipo = ["atencao", "Atenção"];
+      if (/^💡/.test(texto)) tipo = ["dica", "💡 Dica"];
+      else if (/^⚠️/.test(texto)) tipo = ["atencao", "⚠️ Atenção"];
       if (!tipo) return;
       q.classList.add(tipo[0]);
       var andador = document.createTreeWalker(q, NodeFilter.SHOW_TEXT);
@@ -293,6 +293,27 @@
     [/^Pratique agora/, "pratica"],
     [/^Exercício \d/, "exercicio"],
   ];
+  var ICONES = [
+    [/^A ideia central/, "🎯"], [/^(Erros comuns|Armadilhas)/, "⚠️"], [/^Mini-exercício/, "✍️"], [/^Pratique agora/, "✍️"],
+    [/^Perguntas de fixação/, "❓"], [/^É normal estranhar/, "🤝"], [/^Casos extremos/, "🧪"], [/^(Antes de começar|Por onde começar)/, "📌"],
+    [/^Arquivos desta aula/, "📁"], [/^Rodando o exemplo/, "▶️"]
+  ];
+  function icones(raiz) {
+    raiz.querySelectorAll("h2").forEach(function (h) {
+      var t = h.textContent.trim();
+      ICONES.some(function (ic) {
+        if (!ic[0].test(t)) return false;
+        h.insertAdjacentHTML("afterbegin", '<span class="ico" aria-hidden="true">' + ic[1] + "</span>");
+        return true;
+      });
+    });
+    raiz.querySelectorAll("details:not(.sumario) > summary").forEach(function (sm) {
+      var t = sm.textContent.trim();
+      var ic = /^Dica/.test(t) ? "💡" : /^(Respostas?|Ver a resposta)/.test(t) ? "✅" : "";
+      if (ic) sm.insertAdjacentHTML("afterbegin", '<span class="ico" aria-hidden="true">' + ic + "</span>");
+    });
+  }
+
   function secoes(raiz) {
     Array.prototype.slice.call(raiz.children).forEach(function (h) {
       if (h.tagName !== "H2") return;
@@ -339,7 +360,7 @@
 
   function textoTitulo(h) {
     var c = h.cloneNode(true);
-    c.querySelectorAll(".nivel").forEach(function (x) { x.remove(); });
+    c.querySelectorAll(".nivel, .ico").forEach(function (x) { x.remove(); });
     return c.textContent.trim();
   }
 
@@ -417,6 +438,8 @@
       niveis(raiz);
       citacoes(raiz);
       secoes(raiz);
+      raiz.querySelectorAll(".col-intro").forEach(secoes);
+      icones(raiz);
       if (!semSumario) { barraDeModo(raiz); sumario(raiz); }
     }
     blocosDeCodigo(raiz);
@@ -463,7 +486,8 @@
       "<h1>C para quem já programa</h1>" +
       "<p>O que é específico de C — sintaxe, memória e ponteiros — explicado para quem já sabe programar em outra linguagem.</p>" +
       '<p class="selos">Gratuito · <a href="' + esc(C.repo) + '" target="_blank" rel="noopener">código aberto no GitHub</a></p></div>' +
-      (intro || "") + '<h2 class="titulo-secao">Trilhas</h2><div class="trilhas">';
+      '<div class="inicio-grade home"><div class="col-intro">' + (intro || "") + '</div><div class="col-assuntos">' +
+      '<h2 class="titulo-secao">Trilhas</h2><div class="trilhas">';
     trilhas.forEach(function (t) {
       var total = t.ordem.length;
       var feitas = t.ordem.filter(function (id) { return feitos[id]; }).length;
@@ -472,7 +496,7 @@
         '<div class="trilho"><span style="width:' + Math.round((feitas / Math.max(1, total)) * 100) + '%"></span></div>' +
         '<small class="progresso-txt">' + feitas + " de " + total + " páginas estudadas</small></a>";
     });
-    return html + "</div>";
+    return html + "</div></div></div>";
   }
 
   /* os assuntos da trilha, em ordem: aulas e exercícios juntos */
@@ -482,23 +506,23 @@
     var html = '<h2 class="titulo-assuntos">Assuntos, em ordem</h2><ol class="assuntos">';
     grupos.forEach(function (g) {
       var aulas = g.itens.filter(function (it) { return /\/01-exemplos\/\d\d-/.test(it.id); });
-      var exs = g.itens.filter(function (it) { return /^Exercícios \(/.test(it.titulo); });
+      var exs = g.itens.filter(function (it) { return /Exercícios \(/.test(it.titulo); });
       var feitas = g.itens.filter(function (it) { return feitos[it.id]; }).length;
       var partes = [];
-      if (aulas.length) partes.push(aulas.length + (aulas.length > 1 ? " aulas" : " aula"));
-      exs.forEach(function (it) { var n = /\((\d+)\)/.exec(it.titulo); partes.push((n ? n[1] : "") + " exercícios"); });
+      if (aulas.length) partes.push("📖 " + aulas.length + (aulas.length > 1 ? " aulas" : " aula"));
+      exs.forEach(function (it) { var n = /\((\d+)\)/.exec(it.titulo); partes.push("🛠️ " + (n ? n[1] : "") + " exercícios"); });
       var sims = g.itens.filter(function (it) { return /^Simulado \d/.test(it.titulo); });
-      if (sims.length) partes.push(sims.length + " simulados");
+      if (sims.length) partes.push("⏱️ " + sims.length + " simulados");
       else if (!aulas.length && !exs.length) partes.push(g.itens.length + " páginas");
       var completo = feitas === g.itens.length;
       html += '<li class="assunto' + (completo ? " completo" : "") + '"><a href="#/' + esc(g.itens[0].id) + '">' +
         "<strong>" + esc(g.grupo) + "</strong>" +
         "<small>" + esc(aulas.map(function (it) { return it.titulo.replace(/^\d\d · /, ""); }).join(" · ") || (sims.length ? "Treinos cronometrados, sem consulta" : "Mais difíceis: juntam tudo o que veio antes")) + "</small>" +
-        '<span class="assunto-rodape"><span>' + partes.join(" + ") + "</span><span>" + (completo ? "Concluído" : feitas + " de " + g.itens.length) + "</span></span></a></li>";
+        '<span class="assunto-rodape"><span>' + partes.join(" · ") + "</span><span>" + (completo ? "✅ Concluído" : feitas + " de " + g.itens.length) + "</span></span></a></li>";
     });
     html += "</ol>";
     if (t.revisao && t.revisao.length)
-      html += '<p class="revisao-fim">Terminou os assuntos? A <a href="#/revisao/' + esc(t.id) + '">revisão rápida</a> junta as ' +
+      html += '<p class="revisao-fim">🧠 Terminou os assuntos? A <a href="#/revisao/' + esc(t.id) + '">revisão rápida</a> junta as ' +
         t.revisao.length + " perguntas de fixação das aulas em cartões, com a resposta escondida.</p>";
     return html;
   }
@@ -566,7 +590,8 @@
     } else if (t && id === t.id && t.aulas.length) {
       var h1t = tmp.querySelector("h1");
       if (h1t) { var intro = h1t.nextElementSibling; h1t.remove(); if (intro && intro.tagName === "P") intro.remove(); }
-      main.innerHTML = inicioTrilha(t) + tmp.innerHTML + assuntos(t) + rodape(id, t);
+      main.innerHTML = '<div class="inicio-grade">' + inicioTrilha(t) + '<div class="col-intro">' + tmp.innerHTML + "</div>" +
+        '<div class="col-assuntos">' + assuntos(t) + "</div></div>" + rodape(id, t);
     } else if (p.resposta && !reveladas[id]) {
       var h1 = tmp.querySelector("h1");
       main.innerHTML = caminho + (h1 ? h1.outerHTML : "") +
@@ -660,7 +685,7 @@
       var n = t.revisao.filter(function (c) { return c.id === id; }).length;
       opcoes += '<option value="' + esc(id) + '"' + (revisao.filtro === id ? " selected" : "") + ">" + esc(tituloNav(id)) + " (" + n + ")</option>";
     });
-    main.innerHTML = '<div class="caminho">' + esc(t.curto || t.titulo) + "</div><h1>Revisão rápida</h1>" +
+    main.innerHTML = '<div class="caminho">' + esc(t.curto || t.titulo) + "</div><h1>🧠 Revisão rápida</h1>" +
       "<p>As perguntas de fixação das aulas, uma por vez. Tente responder de cabeça antes de tocar em <strong>Mostrar resposta</strong>.</p>" +
       '<div class="rev-controles"><select id="rev-filtro" aria-label="Escolher aula">' + opcoes + "</select>" +
       '<button class="botao" type="button" id="rev-embaralhar" aria-pressed="' + revisao.embaralhar + '">' + (revisao.embaralhar ? "Embaralhado" : "Embaralhar") + "</button></div>" +
