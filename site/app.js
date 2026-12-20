@@ -151,12 +151,6 @@
     html += "</details>";
     if (t) {
       t.nav.forEach(function (g) {
-        if (g.grupo === "Revisão") {
-          g.itens.forEach(function (it) {
-            html += '<a class="item avulso' + (it.id === atual ? " atual" : "") + '" href="#/' + esc(it.id) + '"><span>' + esc(it.titulo) + "</span></a>";
-          });
-          return;
-        }
         var temAtual = g.itens.some(function (it) { return it.id === atual; });
         var aberto = temAtual;
         html += '<details class="grupo"' + (aberto ? " open" : "") + "><summary>" + esc(g.grupo) + "</summary>";
@@ -170,7 +164,7 @@
       });
     }
     el("arvore").innerHTML = html;
-    if (t && !el("arvore").querySelector("details[open], a.avulso.atual")) {
+    if (t && !el("arvore").querySelector("details[open]")) {
       var primeiro = el("arvore").querySelectorAll("details.grupo")[1];
       if (primeiro) primeiro.open = true;
     }
