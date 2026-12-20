@@ -758,5 +758,6 @@ body { line-height: 1.68; }
 @media (min-width: 1000px) { #arvore > details.grupo:first-child:not(:only-child) { display: none; } }
 
 /* revisão rápida: link fixo no fim do menu, fora dos grupos */
-.menu a.item.avulso { margin-top: 14px; border-top: 1px solid var(--borda); padding-top: 12px; font-weight: 600; }
+.menu a.item.avulso { margin-top: 10px; font-weight: 400; color: var(--texto-2); font-size: 0.93em; }
+.menu a.item.avulso.atual { color: var(--destaque); font-weight: 600; }
 .rodape-site .so-largo { margin-left: 0.3em; }
