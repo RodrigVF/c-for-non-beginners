@@ -1,6 +1,6 @@
-# Resposta — strings/ex03: ft_str_is_numeric
+# Answer — strings/ex03: ft_str_is_numeric
 
-## Solução
+## Solution
 
 ```c
 int	ft_str_is_numeric(char *str)
@@ -18,25 +18,25 @@ int	ft_str_is_numeric(char *str)
 }
 ```
 
-Arquivo: [`ft_str_is_numeric.c`](ft_str_is_numeric.c)
+File: [`ft_str_is_numeric.c`](ft_str_is_numeric.c)
 
-## Raciocínio
+## Reasoning
 
-1. "Todos são dígitos" = "nenhum é não-dígito". Basta achar **um** fora do intervalo para devolver `0`.
-2. Se o laço chegar ao `'\0'` sem achar nenhum, devolve `1`.
-3. A string vazia não tem nenhum não-dígito, então devolve `1` (é o que o enunciado pede, e é a lógica do "para todo").
+1. "All are digits" = "none is a non-digit". Finding **one** outside the range is enough to return `0`.
+2. If the loop reaches the `'\0'` without finding any, it returns `1`.
+3. The empty string has no non-digits, so it returns `1` (that's what the exercise asks, and it's the logic of "for all").
 
-## Erros comuns
+## Common mistakes
 
-- Devolver `1` dentro do laço no primeiro dígito válido (`"1a"` daria `1`).
-- `str[i] < 0 || str[i] > 9` (sem aspas): compara com os **números** 0 e 9, não com os caracteres.
-- Usar `&&` na condição: `str[i] < '0' && str[i] > '9'` nunca é verdade.
+- Returning `1` inside the loop at the first valid digit (`"1a"` would give `1`).
+- `str[i] < 0 || str[i] > 9` (no quotes): compares with the **numbers** 0 and 9, not the characters.
+- Using `&&` in the condition: `str[i] < '0' && str[i] > '9'` is never true.
 
-## Casos extremos
+## Edge cases
 
-- `""` → 1. `"-1"` → 0 (o sinal não é dígito). `" 1"` → 0. `"/:"` → 0 (os vizinhos de `'0'` e `'9'` na tabela ASCII).
+- `""` → 1. `"-1"` → 0 (the sign isn't a digit). `" 1"` → 0. `"/:"` → 0 (the neighbors of `'0'` and `'9'` in the ASCII table).
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_str_is_numeric

@@ -1,27 +1,27 @@
-# 01 — Seus próprios headers e vários arquivos
+# 01 — Your own headers and multiple files
 
-⏱️ ~7 minutos · Arquivos: [`ft.h`](exemplo/ft.h), [`ft_put.c`](exemplo/ft_put.c), [`main.c`](exemplo/main.c)
+⏱️ ~7 minutes · Files: [`ft.h`](exemplo/ft.h), [`ft_put.c`](exemplo/ft_put.c), [`main.c`](exemplo/main.c)
 
-## A ideia central
+## The core idea
 
-Um programa real não cabe num arquivo só. Em C, a divisão é sempre a mesma:
+A real program doesn't fit in a single file. In C, the split is always the same:
 
-- **`.c`**: o código de verdade (as **definições** das funções).
-- **`.h`** (*header*): as **promessas** (os protótipos), para os outros arquivos saberem o que existe.
+- **`.c`**: the actual code (the function **definitions**).
+- **`.h`** (*header*): the **promises** (the prototypes), so the other files know what exists.
 
 ```
  main.c                    ft.h                     ft_put.c
 ┌────────────────┐       ┌──────────────────┐     ┌──────────────────┐
 │ #include "ft.h"│ ────> │ void ft_putstr();│ <── │ #include "ft.h"  │
 │ ft_putstr(..); │       │ void ft_putnbr();│     │ void ft_putstr() │
-└────────────────┘       └──────────────────┘     │ { ...código... } │
-   "existe, confia"         a promessa            └──────────────────┘
-                                                     o cumprimento
+└────────────────┘       └──────────────────┘     │ { ...code... }   │
+ "it exists, trust me"      the promise           └──────────────────┘
+                                                     the delivery
 ```
 
-> 💡 Você já fez isso sem perceber: `#include <unistd.h>` é o header do sistema que promete a função `write`. Agora você vai escrever o seu.
+> 💡 You've already done this without noticing: `#include <unistd.h>` is the system header that promises the `write` function. Now you'll write your own.
 
-## O header
+## The header
 
 ```c
 #ifndef FT_H
@@ -34,26 +34,26 @@ void	ft_putnbr(int nb);
 #endif
 ```
 
-- **Só declarações**: protótipos, `typedef`, `#define`. Nada de corpo de função.
-- **Include guard** (`#ifndef / # define / #endif`): se o header for incluído duas vezes no mesmo arquivo, a segunda vez é ignorada. O nome (`FT_H`) é o nome do arquivo em maiúsculas.
-- Na convenção, o `#` das linhas dentro do `#ifndef` leva um espaço depois: `# define`.
+- **Declarations only**: prototypes, `typedef`, `#define`. No function bodies.
+- **Include guard** (`#ifndef / # define / #endif`): if the header is included twice in the same file, the second time is ignored. The name (`FT_H`) is the file's name in uppercase.
+- In the style guide, the `#` of lines inside the `#ifndef` is followed by a space: `# define`.
 
-## `"aspas"` ou `<sinais>`?
+## `"quotes"` or `<angle brackets>`?
 
 ```c
-#include <unistd.h>   /* procura nas pastas do sistema */
-#include "ft.h"       /* procura primeiro na pasta deste arquivo */
+#include <unistd.h>   /* looks in the system folders */
+#include "ft.h"       /* looks first in this file's folder */
 ```
 
-Seus headers usam aspas. Se o `.h` estiver em outra pasta, diga ao compilador onde procurar com `-I`:
+Your headers use quotes. If the `.h` is in another folder, tell the compiler where to look with `-I`:
 
 ```bash
 cc -Wall -Wextra -Werror -I includes main.c ft_put.c
 ```
 
-## Compilando vários arquivos
+## Compiling several files
 
-Passe **todos** os `.c` para o `cc`. Os `.h` não entram no comando: eles já são colados pelos `#include`.
+Pass **all** the `.c` files to `cc`. The `.h` files don't go in the command: they are already pasted in by the `#include`s.
 
 ```bash
 cd exemplo
@@ -65,7 +65,7 @@ cc -Wall -Wextra -Werror main.c ft_put.c
 Funcoes de outro arquivo, prometidas pelo ft.h: 42
 ```
 
-Se esquecer o `ft_put.c`, o compilador aceita (a promessa está no header), mas o **linker** não acha as funções:
+(The output says "Functions from another file, promised by ft.h: 42".) If you forget `ft_put.c`, the compiler accepts it (the promise is in the header), but the **linker** can't find the functions:
 
 ```
 undefined reference to `ft_putstr'
@@ -73,53 +73,53 @@ undefined reference to `ft_putnbr'
 undefined reference to `ft_putchar'
 ```
 
-É o mesmo erro da [aula 13 de Fundamentos de C](../../../fundamentos/01-exemplos/13-erros/): prometeu e não entregou.
+It's the same error as in [lesson 13 of C Fundamentals](../../../fundamentos/01-exemplos/13-erros/): promised and not delivered.
 
-## Funções que só o arquivo vê: `static`
+## Functions only the file can see: `static`
 
-Uma função auxiliar que não precisa ser usada fora do arquivo pode ser `static`:
+A helper function that doesn't need to be used outside the file can be `static`:
 
 ```c
 static void	ft_putstr(char *str)
 ```
 
-Ela não vai no header, e nenhum outro arquivo consegue chamá-la. Vantagem: dois arquivos podem ter uma `static` com o mesmo nome sem conflito. O exemplo da [aula 02](../02-struct-typedef/exemplo/ponto.c) usa isso.
+It doesn't go in the header, and no other file can call it. The advantage: two files can each have a `static` with the same name without a conflict. The example in [lesson 02](../02-struct-typedef/exemplo/ponto.c) uses this.
 
-## Armadilhas
+## Pitfalls
 
-| Erro | Sintoma |
+| Mistake | Symptom |
 |---|---|
-| Definir função (com corpo) no `.h` | `multiple definition of ...` quando dois `.c` incluem o header |
-| Esquecer a include guard | `redefinition of ...` quando o header é incluído duas vezes |
-| Esquecer um `.c` no comando | `undefined reference to ...` |
-| Protótipo diferente da definição | `conflicting types for ...` |
+| Defining a function (with a body) in the `.h` | `multiple definition of ...` when two `.c` files include the header |
+| Forgetting the include guard | `redefinition of ...` when the header is included twice |
+| Forgetting a `.c` in the command | `undefined reference to ...` |
+| Prototype different from the definition | `conflicting types for ...` |
 
-## É normal estranhar
+## It's normal to find this odd
 
-Em Python ou JavaScript, um `import` traz o código junto. Em C, o `#include` traz **só a promessa**, e o código chega separado, pelo linker. São duas peças que você precisa entregar ao `cc`: o header e o `.c`.
+In Python or JavaScript, an `import` brings the code along. In C, `#include` brings **only the promise**, and the code arrives separately, through the linker. There are two pieces you need to hand to `cc`: the header and the `.c`.
 
-## Mini-exercício
+## Mini exercise
 
-Separe o `ft_strlen` em dois arquivos (`ft_str.h` com o protótipo e `ft_str.c` com a função) e use-o num `main.c` que imprime o tamanho de `"Memoria"`.
+Split `ft_strlen` into two files (`ft_str.h` with the prototype and `ft_str.c` with the function) and use it in a `main.c` that prints the length of `"Memoria"`.
 
-## Perguntas de fixação
+## Check yourself
 
-1. O que vai num `.h`? E o que nunca vai?
-2. Para que serve a include guard?
-3. Por que o `.h` não aparece no comando `cc`?
-4. O que significa `undefined reference` num projeto com vários arquivos?
-5. O que `static` muda numa função?
+1. What goes in a `.h`? And what never does?
+2. What is the include guard for?
+3. Why doesn't the `.h` appear in the `cc` command?
+4. What does `undefined reference` mean in a project with several files?
+5. What does `static` change in a function?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Vão declarações: protótipos, `typedef`, `#define` e `#include`. Não vai o corpo de funções (definições).
-2. Impedir que o conteúdo do header seja colado duas vezes no mesmo arquivo.
-3. Porque o `#include` já cola o conteúdo do header dentro de cada `.c` que o usa.
-4. Que alguma função foi prometida (no header), mas o `.c` com a definição não foi passado ao `cc`, ou o nome está diferente.
-5. Ela fica visível só dentro do próprio arquivo, e não pode ser chamada de outros `.c`.
+1. Declarations go in it: prototypes, `typedef`, `#define` and `#include`. Function bodies (definitions) don't.
+2. It keeps the header's contents from being pasted twice into the same file.
+3. Because the `#include` already pastes the header's contents into each `.c` that uses it.
+4. That some function was promised (in the header), but the `.c` with its definition wasn't passed to `cc`, or the name is different.
+5. It becomes visible only inside its own file, and can't be called from other `.c` files.
 
-Mini-exercício:
+Mini exercise:
 
 ```c
 /* ft_str.h */
@@ -166,6 +166,6 @@ int	main(void)
 cc -Wall -Wextra -Werror main.c ft_str.c && ./a.out
 ```
 
-Saída: `7`. (O truque `+ '0'` só funciona porque o resultado tem um dígito.)
+Output: `7`. (The `+ '0'` trick only works because the result has a single digit.)
 
 </details>

@@ -1,6 +1,6 @@
-# Resposta — básico/ex01: ft_print_alphabet
+# Answer — basics/ex01: ft_print_alphabet
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -18,25 +18,25 @@ void	ft_print_alphabet(void)
 }
 ```
 
-Arquivo: [`ft_print_alphabet.c`](ft_print_alphabet.c)
+File: [`ft_print_alphabet.c`](ft_print_alphabet.c)
 
-## Raciocínio
+## Reasoning
 
-1. As letras minúsculas têm códigos consecutivos: `'a'` = 97, ..., `'z'` = 122 (veja `man ascii`).
-2. Então um `char` começando em `'a'` e incrementado até passar de `'z'` percorre o alfabeto.
-3. O `for` é proibido pela convenção: inicialização antes, condição no `while`, `c++` no fim do corpo.
+1. Lowercase letters have consecutive codes: `'a'` = 97, ..., `'z'` = 122 (see `man ascii`).
+2. So a `char` that starts at `'a'` and is incremented until it passes `'z'` goes through the alphabet.
+3. `for` is forbidden by the style guide: initialization before, condition in the `while`, `c++` at the end of the body.
 
-## Erros comuns
+## Common mistakes
 
-- `while (c < 'z')`: esquece o `z`.
-- Imprimir `'\n'` no final: o enunciado não pede. A correção compara a saída exata.
-- Inicializar na declaração (`char c = 'a';`): erro de convenção.
+- `while (c < 'z')`: misses the `z`.
+- Printing `'\n'` at the end: the exercise doesn't ask for it. The checker compares the exact output.
+- Initializing in the declaration (`char c = 'a';`): a style error.
 
-## Variação
+## Variation
 
-Poderia ser feito com `write(1, "abcdefghijklmnopqrstuvwxyz", 26);`. Funciona, mas foge da intenção do exercício (praticar laço e `char` como número).
+It could be done with `write(1, "abcdefghijklmnopqrstuvwxyz", 26);`. It works, but it misses the point of the exercise (practicing loops and `char` as a number).
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_print_alphabet

@@ -1,8 +1,8 @@
-# Simulado 01 (30 minutos)
+# Mock exam 01 (30 minutes)
 
-> Sem consulta, na ordem, com o cronômetro ligado.
+> No notes, in order, with the timer running.
 
-| Nível | Exercício | Tempo sugerido |
+| Level | Exercise | Suggested time |
 |---|---|---|
 | 0 | `ft_print_reverse_alphabet` 🟢 | 5 min |
 | 1 | `ft_strlen` 🟢 | 5 min |
@@ -11,15 +11,15 @@
 
 ---
 
-## Nível 0
+## Level 0
 
 ```
-Exercício          : ft_print_reverse_alphabet
-Arquivo            : ft_print_reverse_alphabet.c
-Funções permitidas : write
+Exercise          : ft_print_reverse_alphabet
+File               : ft_print_reverse_alphabet.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre o alfabeto em minúsculas em ordem **decrescente**, numa única linha, a partir de `z`. Sem quebra de linha.
+Write a function that displays the lowercase alphabet in **descending** order, on a single line, starting from `z`. No line break.
 
 ```c
 void	ft_print_reverse_alphabet(void);
@@ -31,15 +31,15 @@ zyxwvutsrqponmlkjihgfedcba
 
 ---
 
-## Nível 1
+## Level 1
 
 ```
-Exercício          : ft_strlen
-Arquivo            : ft_strlen.c
-Funções permitidas : nenhuma
+Exercise          : ft_strlen
+File               : ft_strlen.c
+Allowed functions  : none
 ```
 
-Escreva uma função que devolva o número de caracteres de uma string, sem contar o `'\0'`.
+Write a function that returns the number of characters in a string, not counting the `'\0'`.
 
 ```c
 int	ft_strlen(char *str);
@@ -47,15 +47,15 @@ int	ft_strlen(char *str);
 
 ---
 
-## Nível 2
+## Level 2
 
 ```
-Exercício          : ft_swap
-Arquivo            : ft_swap.c
-Funções permitidas : nenhuma
+Exercise          : ft_swap
+File               : ft_swap.c
+Allowed functions  : none
 ```
 
-Escreva uma função que troque os valores de dois inteiros cujos endereços são recebidos.
+Write a function that swaps the values of two integers whose addresses it receives.
 
 ```c
 void	ft_swap(int *a, int *b);
@@ -63,15 +63,15 @@ void	ft_swap(int *a, int *b);
 
 ---
 
-## Nível 3
+## Level 3
 
 ```
-Exercício          : ft_strrev
-Arquivo            : ft_strrev.c
-Funções permitidas : nenhuma
+Exercise          : ft_strrev
+File               : ft_strrev.c
+Allowed functions  : none
 ```
 
-Escreva uma função que inverta a string recebida, no lugar, e devolva o próprio ponteiro.
+Write a function that reverses the string it receives, in place, and returns that same pointer.
 
 ```c
 char	*ft_strrev(char *str);
@@ -84,7 +84,7 @@ char	*ft_strrev(char *str);
 
 ---
 
-Ao terminar:
+When you finish:
 
 ```bash
 ./run.sh ft_print_reverse_alphabet

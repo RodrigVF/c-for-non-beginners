@@ -1,40 +1,40 @@
-# Resposta — shell/ex04: usuarios
+# Answer — shell/ex04: usuarios
 
-## Solução
+## Solution
 
 ```sh
 #!/bin/sh
 grep ':/bin/bash$' | cut -d ':' -f 1 | sort
 ```
 
-Arquivo: [`usuarios.sh`](usuarios.sh)
+File: [`usuarios.sh`](usuarios.sh)
 
-## Raciocínio
+## Reasoning
 
-Um pipeline de 3 etapas, cada comando fazendo uma coisa:
+A 3-step pipeline, with each command doing one thing:
 
 ```
-entrada ──> grep (filtra linhas) ──> cut (pega a 1ª coluna) ──> sort (ordena) ──> saída
+input ──> grep (filters lines) ──> cut (takes the 1st column) ──> sort (sorts) ──> output
 ```
 
-1. `grep ':/bin/bash$'`: linhas que **terminam** em `:/bin/bash`. O `:` antes garante que é o campo inteiro, e o `$` exclui `/bin/bash/falso`.
-2. `cut -d ':' -f 1`: separa a linha por `:` (`-d`, delimitador) e pega o campo 1 (`-f`), o login.
-3. `sort`: ordem alfabética.
+1. `grep ':/bin/bash$'`: lines that **end** in `:/bin/bash`. The `:` before it guarantees it's the whole field, and the `$` excludes `/bin/bash/falso`.
+2. `cut -d ':' -f 1`: splits the line at `:` (`-d`, delimiter) and takes field 1 (`-f`), the login.
+3. `sort`: alphabetical order.
 
-## Erros comuns
+## Common mistakes
 
-- `grep bash`: pega `/bin/bash/falso`, `/usr/bin/rbash` e até um usuário chamado `bashir`.
-- `grep '/bin/bash'` sem `$`: pega `/bin/bash/falso`.
-- Ordenar antes de recortar: funciona por acaso aqui, mas ordenaria pela linha inteira, não pelo login.
+- `grep bash`: catches `/bin/bash/falso`, `/usr/bin/rbash` and even a user called `bashir`.
+- `grep '/bin/bash'` without `$`: catches `/bin/bash/falso`.
+- Sorting before cutting: it happens to work here, but it would sort by the whole line, not by the login.
 
-## Casos extremos
+## Edge cases
 
-- Nenhum usuário com bash: não imprime nada.
-- Linha com espaços no campo `info`: não atrapalha, porque o separador é `:`.
+- No user with bash: prints nothing.
+- A line with spaces in the `info` field: no problem, because the separator is `:`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh usuarios
-grep ':/bin/bash$' /etc/passwd | cut -d ':' -f 1 | sort     # no seu sistema
+grep ':/bin/bash$' /etc/passwd | cut -d ':' -f 1 | sort     # on your system
 ```

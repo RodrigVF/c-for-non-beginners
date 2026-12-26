@@ -1,14 +1,16 @@
-# Listas ligadas
+# Linked lists
 
-> Antes: aula [04](../../01-exemplos/04-listas-ligadas/).
+> Before this: lesson [04](../../01-exemplos/04-listas-ligadas/).
 
-Regras deste módulo:
-- O tipo e os protótipos estão em [`include/lista.h`](../../include/lista.h). Inclua com `#include "lista.h"` e **não** copie a `struct` para o seu arquivo.
-- Não escreva `main`: o teste em `testes/` tem a sua.
-- O `run.sh` roda o `valgrind` em todos os exercícios: leak, acesso a memória liberada ou leitura de lixo contam como erro.
-- Cada exercício é independente: o teste monta as listas sozinho, sem usar as suas outras funções.
+Rules for this module:
+- The type and the prototypes are in [`include/lista.h`](../../include/lista.h). Include it with `#include "lista.h"` and **don't** copy the `struct` into your file.
+- Don't write a `main`: the test in `testes/` has its own.
+- `run.sh` runs `valgrind` on every exercise: a leak, an access to freed memory or a read of garbage counts as an error.
+- Each exercise is independent: the test builds the lists by itself, without using your other functions.
 
-Para compilar à mão, diga onde está o header com `-I`:
+Vocabulary: `no` = node, `lista` = list, `valor` = value, `prox` = next, `novo` = new.
+
+To compile by hand, say where the header is with `-I`:
 
 ```bash
 cc -Wall -Wextra -Werror -I include minha-versao/01-listas/ex00/ft_lista_novo.c testes/ft_lista_novo/main.c
@@ -16,16 +18,16 @@ cc -Wall -Wextra -Werror -I include minha-versao/01-listas/ex00/ft_lista_novo.c 
 
 ---
 
-## Exercício 00: ft_lista_novo 🟢
+## Exercise 00: ft_lista_novo 🟢
 
 ```
-Exercício 00: ft_lista_novo
-Pasta              : ex00/
-Arquivo            : ft_lista_novo.c
-Funções permitidas : malloc
+Exercise 00: ft_lista_novo
+Folder             : ex00/
+File               : ft_lista_novo.c
+Allowed functions  : malloc
 ```
 
-Aloque um nó novo com `valor` e `prox` igual a `NULL`, e devolva o endereço dele. Se o `malloc` falhar, devolva `NULL`.
+Allocate a new node with `valor` and with `prox` equal to `NULL`, and return its address. If `malloc` fails, return `NULL`.
 
 ```c
 #include "lista.h"
@@ -38,24 +40,24 @@ ft_lista_novo(42)   →   [42] ──> NULL
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-`malloc(sizeof(t_no))`. Os dois campos precisam ser preenchidos: o `malloc` não zera nada.
+`malloc(sizeof(t_no))`. Both fields must be filled in: `malloc` doesn't zero anything.
 
 </details>
 
 ---
 
-## Exercício 01: ft_lista_add_inicio 🟢
+## Exercise 01: ft_lista_add_inicio 🟢
 
 ```
-Exercício 01: ft_lista_add_inicio
-Pasta              : ex01/
-Arquivo            : ft_lista_add_inicio.c
-Funções permitidas : nenhuma
+Exercise 01: ft_lista_add_inicio
+Folder             : ex01/
+File               : ft_lista_add_inicio.c
+Allowed functions  : none
 ```
 
-Coloque o nó `novo` no **início** da lista. Depois da chamada, `*lista` aponta para `novo`. Se `lista` ou `novo` for `NULL`, não faça nada.
+Put the node `novo` at the **start** of the list. After the call, `*lista` points to `novo`. If `lista` or `novo` is `NULL`, do nothing.
 
 ```c
 #include "lista.h"
@@ -70,24 +72,24 @@ lista: [1] ──> [2] ──> [3] ──> NULL
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Dois passos, e a ordem importa: primeiro ligue o novo ao antigo primeiro, depois mude o início.
+Two steps, and the order matters: first link the new node to the old first one, then change the start.
 
 </details>
 
 ---
 
-## Exercício 02: ft_lista_tamanho 🟢
+## Exercise 02: ft_lista_tamanho 🟢
 
 ```
-Exercício 02: ft_lista_tamanho
-Pasta              : ex02/
-Arquivo            : ft_lista_tamanho.c
-Funções permitidas : nenhuma
+Exercise 02: ft_lista_tamanho
+Folder             : ex02/
+File               : ft_lista_tamanho.c
+Allowed functions  : none
 ```
 
-Devolva quantos nós a lista tem. A lista vazia (`NULL`) tem 0.
+Return how many nodes the list has. The empty list (`NULL`) has 0.
 
 ```c
 #include "lista.h"
@@ -101,24 +103,24 @@ NULL                          →   0
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-O laço clássico de percorrer, com um contador.
+The classic walking loop, with a counter.
 
 </details>
 
 ---
 
-## Exercício 03: ft_lista_add_fim 🟡
+## Exercise 03: ft_lista_add_fim 🟡
 
 ```
-Exercício 03: ft_lista_add_fim
-Pasta              : ex03/
-Arquivo            : ft_lista_add_fim.c
-Funções permitidas : nenhuma
+Exercise 03: ft_lista_add_fim
+Folder             : ex03/
+File               : ft_lista_add_fim.c
+Allowed functions  : none
 ```
 
-Coloque o nó `novo` no **fim** da lista. Se a lista estiver vazia, `novo` vira o primeiro. Se `lista` ou `novo` for `NULL`, não faça nada.
+Put the node `novo` at the **end** of the list. If the list is empty, `novo` becomes the first. If `lista` or `novo` is `NULL`, do nothing.
 
 ```c
 #include "lista.h"
@@ -133,24 +135,24 @@ lista: [1] ──> [2] ──> [3] ──> NULL
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Ande até o nó cujo `prox` é `NULL` (o último) e ligue o novo nele. A lista vazia é um caso à parte: aí quem muda é o `*lista`.
+Walk to the node whose `prox` is `NULL` (the last one) and link the new node to it. The empty list is a separate case: there, what changes is `*lista`.
 
 </details>
 
 ---
 
-## Exercício 04: ft_lista_libera 🟡
+## Exercise 04: ft_lista_libera 🟡
 
 ```
-Exercício 04: ft_lista_libera
-Pasta              : ex04/
-Arquivo            : ft_lista_libera.c
-Funções permitidas : free
+Exercise 04: ft_lista_libera
+Folder             : ex04/
+File               : ft_lista_libera.c
+Allowed functions  : free
 ```
 
-Libere todos os nós da lista e deixe `*lista` valendo `NULL`. Se `lista` for `NULL`, não faça nada.
+Free all the nodes of the list and leave `*lista` equal to `NULL`. If `lista` is `NULL`, do nothing.
 
 ```c
 #include "lista.h"
@@ -161,28 +163,28 @@ void	ft_lista_libera(t_no **lista);
 ```
 lista: [1] ──> [2] ──> [3] ──> NULL
 ft_lista_libera(&lista);
-lista: NULL   (e o valgrind não acusa nenhum leak)
+lista: NULL   (and valgrind reports no leaks)
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Antes do `free`, guarde o endereço do próximo. Depois do `free`, o nó não pode mais ser lido.
+Before the `free`, save the address of the next node. After the `free`, the node can't be read anymore.
 
 </details>
 
 ---
 
-## Exercício 05: ft_lista_inverte 🔴
+## Exercise 05: ft_lista_inverte 🔴
 
 ```
-Exercício 05: ft_lista_inverte
-Pasta              : ex05/
-Arquivo            : ft_lista_inverte.c
-Funções permitidas : nenhuma
+Exercise 05: ft_lista_inverte
+Folder             : ex05/
+File               : ft_lista_inverte.c
+Allowed functions  : none
 ```
 
-Inverta a ordem da lista **mudando os ponteiros** (sem criar nem liberar nós e sem trocar os valores). No fim, `*lista` aponta para o antigo último nó. Se `lista` for `NULL`, não faça nada.
+Reverse the order of the list **by changing the pointers** (without creating or freeing nodes, and without swapping the values). At the end, `*lista` points to the old last node. If `lista` is `NULL`, do nothing.
 
 ```c
 #include "lista.h"
@@ -195,24 +197,24 @@ void	ft_lista_inverte(t_no **lista);
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Três ponteiros: `anterior`, `atual` e `seguinte`. Em cada passo, faça o `atual` apontar para o `anterior`.
+Three pointers: `anterior` (previous), `atual` (current) and `seguinte` (following). At each step, make `atual` point to `anterior`.
 
 </details>
 
 ---
 
-## Exercício 06: ft_lista_remove_valor 🔴
+## Exercise 06: ft_lista_remove_valor 🔴
 
 ```
-Exercício 06: ft_lista_remove_valor
-Pasta              : ex06/
-Arquivo            : ft_lista_remove_valor.c
-Funções permitidas : free
+Exercise 06: ft_lista_remove_valor
+Folder             : ex06/
+File               : ft_lista_remove_valor.c
+Allowed functions  : free
 ```
 
-Remova da lista **todos** os nós com `valor`, liberando cada um, e mantenha o resto ligado. Se `lista` for `NULL`, não faça nada.
+Remove from the list **all** the nodes with `valor`, freeing each one, and keep the rest linked. If `lista` is `NULL`, do nothing.
 
 ```c
 #include "lista.h"
@@ -221,13 +223,13 @@ void	ft_lista_remove_valor(t_no **lista, int valor);
 ```
 
 ```
-[1] ──> [2] ──> [1] ──> [3] ──> NULL,  valor 1   →   [2] ──> [3] ──> NULL
-[7] ──> [7] ──> NULL,              valor 7   →   NULL
+[1] ──> [2] ──> [1] ──> [3] ──> NULL,  value 1   →   [2] ──> [3] ──> NULL
+[7] ──> [7] ──> NULL,              value 7   →   NULL
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-O jeito curto: ande com um `t_no **` que aponta para "o ponteiro que chega no nó atual" (primeiro o `*lista`, depois o `prox` de cada nó). Assim remover o primeiro nó e remover do meio viram o mesmo código.
+The short way: walk with a `t_no **` that points to "the pointer that leads to the current node" (first `*lista`, then each node's `prox`). That way, removing the first node and removing from the middle become the same code.
 
 </details>

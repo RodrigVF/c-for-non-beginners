@@ -1,6 +1,6 @@
-# Resposta — recursão/ex00: ft_factorial
+# Answer — recursion/ex00: ft_factorial
 
-## Solução
+## Solution
 
 ```c
 int	ft_factorial(int nb)
@@ -13,12 +13,12 @@ int	ft_factorial(int nb)
 }
 ```
 
-Arquivo: [`ft_factorial.c`](ft_factorial.c)
+File: [`ft_factorial.c`](ft_factorial.c)
 
-## Raciocínio
+## Reasoning
 
-1. Casos base primeiro: negativo → `0`; `0` e `1` → `1`.
-2. Caso geral: `n! = n × (n-1)!`.
+1. Base cases first: negative → `0`; `0` and `1` → `1`.
+2. General case: `n! = n × (n-1)!`.
 
 ```
 ft_factorial(4)
@@ -28,17 +28,17 @@ ft_factorial(4)
 = 4 * 3 * 2 * 1 = 24
 ```
 
-## Erros comuns
+## Common mistakes
 
-- Sem o teste de negativo: `ft_factorial(-5)` chama `-6`, `-7`... até estourar a stack (segfault).
-- Caso base só em `nb == 1`: `ft_factorial(0)` desce para os negativos.
-- Usar `while` quando o enunciado pede recursão.
+- Without the negative test: `ft_factorial(-5)` calls `-6`, `-7`... until the stack overflows (segfault).
+- Base case only at `nb == 1`: `ft_factorial(0)` goes down into the negatives.
+- Using `while` when the exercise asks for recursion.
 
-## Casos extremos
+## Edge cases
 
-- `13!` não cabe num `int` (passa de `INT_MAX`). O enunciado diz que não precisa tratar; o teste vai até `12!` = `479001600`.
+- `13!` doesn't fit in an `int` (it goes past `INT_MAX`). The exercise says you don't need to handle it; the test goes up to `12!` = `479001600`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_factorial

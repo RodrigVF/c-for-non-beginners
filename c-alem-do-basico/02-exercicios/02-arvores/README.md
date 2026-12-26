@@ -1,14 +1,16 @@
-# Árvores binárias de busca
+# Binary search trees
 
-> Antes: aula [05](../../01-exemplos/05-arvores-binarias/).
+> Before this: lesson [05](../../01-exemplos/05-arvores-binarias/).
 
-Regras deste módulo:
-- O tipo e os protótipos estão em [`include/arvore.h`](../../include/arvore.h). Inclua com `#include "arvore.h"` e **não** copie a `struct` para o seu arquivo.
-- Não escreva `main`: o teste em `testes/` tem a sua.
-- O `run.sh` roda o `valgrind` em todos os exercícios: leak, acesso a memória liberada ou leitura de lixo contam como erro.
-- Cada exercício é independente: o teste monta as árvores sozinho, sem usar as suas outras funções.
+Rules for this module:
+- The type and the prototypes are in [`include/arvore.h`](../../include/arvore.h). Include it with `#include "arvore.h"` and **don't** copy the `struct` into your file.
+- Don't write a `main`: the test in `testes/` has its own.
+- `run.sh` runs `valgrind` on every exercise: a leak, an access to freed memory or a read of garbage counts as an error.
+- Each exercise is independent: the test builds the trees by itself, without using your other functions.
 
-Para compilar à mão, diga onde está o header com `-I`:
+Vocabulary: `arvore` = tree, `raiz` = root, `valor` = value, `esq` = left, `dir` = right.
+
+To compile by hand, say where the header is with `-I`:
 
 ```bash
 cc -Wall -Wextra -Werror -I include minha-versao/02-arvores/ex00/ft_arvore_novo.c testes/ft_arvore_novo/main.c
@@ -16,16 +18,16 @@ cc -Wall -Wextra -Werror -I include minha-versao/02-arvores/ex00/ft_arvore_novo.
 
 ---
 
-## Exercício 00: ft_arvore_novo 🟢
+## Exercise 00: ft_arvore_novo 🟢
 
 ```
-Exercício 00: ft_arvore_novo
-Pasta              : ex00/
-Arquivo            : ft_arvore_novo.c
-Funções permitidas : malloc
+Exercise 00: ft_arvore_novo
+Folder             : ex00/
+File               : ft_arvore_novo.c
+Allowed functions  : malloc
 ```
 
-Aloque um nó de árvore com `valor`, `esq` e `dir` iguais a `NULL`, e devolva o endereço dele. Se o `malloc` falhar, devolva `NULL`.
+Allocate a tree node with `valor`, and with `esq` and `dir` equal to `NULL`, and return its address. If `malloc` fails, return `NULL`.
 
 ```c
 #include "arvore.h"
@@ -38,24 +40,24 @@ ft_arvore_novo(50)   →   [50]  (esq = NULL, dir = NULL)
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Igual ao `ft_lista_novo`, com dois ponteiros para zerar.
+Same as `ft_lista_novo`, with two pointers to set to `NULL`.
 
 </details>
 
 ---
 
-## Exercício 01: ft_arvore_insere 🟡
+## Exercise 01: ft_arvore_insere 🟡
 
 ```
-Exercício 01: ft_arvore_insere
-Pasta              : ex01/
-Arquivo            : ft_arvore_insere.c
-Funções permitidas : malloc
+Exercise 01: ft_arvore_insere
+Folder             : ex01/
+File               : ft_arvore_insere.c
+Allowed functions  : malloc
 ```
 
-Insira `valor` na árvore binária de busca: menores à esquerda, maiores à direita. Se o valor já existir, não insira de novo. Se a árvore estiver vazia, o nó novo vira a raiz. Se `raiz` for `NULL`, não faça nada.
+Insert `valor` into the binary search tree: smaller values on the left, larger ones on the right. If the value already exists, don't insert it again. If the tree is empty, the new node becomes the root. If `raiz` is `NULL`, do nothing.
 
 ```c
 #include "arvore.h"
@@ -64,7 +66,7 @@ void	ft_arvore_insere(t_arvore **raiz, int valor);
 ```
 
 ```
-inserindo 50, 30, 70, 20, 40:
+inserting 50, 30, 70, 20, 40:
 
         50
        /  \
@@ -74,24 +76,24 @@ inserindo 50, 30, 70, 20, 40:
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Recursão: se `*raiz` é `NULL`, é aqui que o nó novo fica. Senão, chame a função para `&(*raiz)->esq` ou `&(*raiz)->dir`.
+Recursion: if `*raiz` is `NULL`, this is where the new node goes. Otherwise, call the function on `&(*raiz)->esq` or `&(*raiz)->dir`.
 
 </details>
 
 ---
 
-## Exercício 02: ft_arvore_contem 🟢
+## Exercise 02: ft_arvore_contem 🟢
 
 ```
-Exercício 02: ft_arvore_contem
-Pasta              : ex02/
-Arquivo            : ft_arvore_contem.c
-Funções permitidas : nenhuma
+Exercise 02: ft_arvore_contem
+Folder             : ex02/
+File               : ft_arvore_contem.c
+Allowed functions  : none
 ```
 
-Devolva 1 se `valor` estiver na árvore binária de busca e 0 se não estiver. Use a regra da árvore: não percorra os dois lados.
+Return 1 if `valor` is in the binary search tree and 0 if it isn't. Use the tree's rule: don't go through both sides.
 
 ```c
 #include "arvore.h"
@@ -100,30 +102,30 @@ int	ft_arvore_contem(t_arvore *raiz, int valor);
 ```
 
 ```
-árvore com 50, 30, 70, 20, 40
+tree with 50, 30, 70, 20, 40
 ft_arvore_contem(raiz, 40)   →   1
 ft_arvore_contem(raiz, 45)   →   0
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Dá para fazer com um `while`: em cada nó, ou achou, ou desce para um lado só.
+You can do it with a `while`: at each node, either you found it or you go down one side only.
 
 </details>
 
 ---
 
-## Exercício 03: ft_arvore_conta 🟢
+## Exercise 03: ft_arvore_conta 🟢
 
 ```
-Exercício 03: ft_arvore_conta
-Pasta              : ex03/
-Arquivo            : ft_arvore_conta.c
-Funções permitidas : nenhuma
+Exercise 03: ft_arvore_conta
+Folder             : ex03/
+File               : ft_arvore_conta.c
+Allowed functions  : none
 ```
 
-Devolva quantos nós a árvore tem. A árvore vazia tem 0.
+Return how many nodes the tree has. The empty tree has 0.
 
 ```c
 #include "arvore.h"
@@ -132,29 +134,29 @@ int	ft_arvore_conta(t_arvore *raiz);
 ```
 
 ```
-árvore com 50, 30, 70, 20, 40   →   5
+tree with 50, 30, 70, 20, 40   →   5
 NULL                          →   0
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Os nós de uma árvore são: o nó da raiz, os da subárvore esquerda e os da subárvore direita.
+A tree's nodes are: the root node, those of the left subtree and those of the right subtree.
 
 </details>
 
 ---
 
-## Exercício 04: ft_arvore_altura 🟡
+## Exercise 04: ft_arvore_altura 🟡
 
 ```
-Exercício 04: ft_arvore_altura
-Pasta              : ex04/
-Arquivo            : ft_arvore_altura.c
-Funções permitidas : nenhuma
+Exercise 04: ft_arvore_altura
+Folder             : ex04/
+File               : ft_arvore_altura.c
+Allowed functions  : none
 ```
 
-Devolva a altura da árvore: a quantidade de nós no caminho mais longo da raiz até uma folha. A árvore vazia tem altura 0, e um nó sozinho tem altura 1.
+Return the height of the tree: the number of nodes on the longest path from the root to a leaf. The empty tree has height 0, and a single node has height 1.
 
 ```c
 #include "arvore.h"
@@ -169,28 +171,28 @@ int	ft_arvore_altura(t_arvore *raiz);
     /  \
   20    40
 
-1 ─ 2 ─ 3 ─ 4 ─ 5  (tudo à direita)   →   5
+1 ─ 2 ─ 3 ─ 4 ─ 5  (all to the right)   →   5
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-A altura é 1 + a maior das alturas das duas subárvores.
+The height is 1 + the larger of the two subtrees' heights.
 
 </details>
 
 ---
 
-## Exercício 05: ft_arvore_em_ordem 🟡
+## Exercise 05: ft_arvore_em_ordem 🟡
 
 ```
-Exercício 05: ft_arvore_em_ordem
-Pasta              : ex05/
-Arquivo            : ft_arvore_em_ordem.c
-Funções permitidas : nenhuma
+Exercise 05: ft_arvore_em_ordem
+Folder             : ex05/
+File               : ft_arvore_em_ordem.c
+Allowed functions  : none
 ```
 
-Percorra a árvore **em ordem** (esquerda, nó, direita) e escreva os valores no array `saida`, a partir da posição `*pos`. Cada valor escrito avança `*pos` em 1. O array tem espaço suficiente. Numa árvore de busca, os valores saem ordenados.
+Traverse the tree **in order** (left, node, right) and write the values into the array `saida` ("output"), starting at position `*pos`. Each value written advances `*pos` by 1. The array has enough room. In a search tree, the values come out sorted.
 
 ```c
 #include "arvore.h"
@@ -200,30 +202,30 @@ void	ft_arvore_em_ordem(t_arvore *raiz, int *saida, int *pos);
 
 ```
 int saida[10]; int pos = 0;
-árvore com 50, 30, 70, 20, 40
+tree with 50, 30, 70, 20, 40
 ft_arvore_em_ordem(raiz, saida, &pos);
 saida = {20, 30, 40, 50, 70},  pos = 5
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Por que `pos` é um ponteiro? Todas as chamadas da recursão precisam escrever na **mesma** posição seguinte.
+Why is `pos` a pointer? Every call in the recursion needs to write to the **same** next position.
 
 </details>
 
 ---
 
-## Exercício 06: ft_arvore_libera 🟡
+## Exercise 06: ft_arvore_libera 🟡
 
 ```
-Exercício 06: ft_arvore_libera
-Pasta              : ex06/
-Arquivo            : ft_arvore_libera.c
-Funções permitidas : free
+Exercise 06: ft_arvore_libera
+Folder             : ex06/
+File               : ft_arvore_libera.c
+Allowed functions  : free
 ```
 
-Libere todos os nós da árvore e deixe `*raiz` valendo `NULL`. Se `raiz` for `NULL`, não faça nada.
+Free all the nodes of the tree and leave `*raiz` equal to `NULL`. If `raiz` is `NULL`, do nothing.
 
 ```c
 #include "arvore.h"
@@ -233,12 +235,12 @@ void	ft_arvore_libera(t_arvore **raiz);
 
 ```
 ft_arvore_libera(&raiz);
-raiz: NULL   (e o valgrind não acusa nenhum leak)
+raiz: NULL   (and valgrind reports no leaks)
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Os filhos antes do pai (pós-ordem): depois do `free` do pai, não dá mais para ler `esq` e `dir`.
+Children before the parent (post-order): after the parent's `free`, you can no longer read `esq` and `dir`.
 
 </details>

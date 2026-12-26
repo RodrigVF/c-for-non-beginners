@@ -1,60 +1,60 @@
-# Comandos `man` úteis para C
+# Useful `man` commands for C
 
-> Todas as páginas abaixo foram conferidas num Ubuntu (WSL) com o pacote `manpages-dev` instalado (aula [11](../01-exemplos/11-shell/)).
+> All the pages below were checked on Ubuntu (WSL) with the `manpages-dev` package installed (lesson [11](../01-exemplos/11-shell/)).
 
-## O mais útil
+## The most useful
 
-| Comando | Para quê |
+| Command | What for |
 |---|---|
-| `man 7 ascii` | **A mais útil.** Tabela ASCII completa: `'0'` = 48, `'A'` = 65, `'a'` = 97. Serve para `ft_atoi`, `ft_str_is_alpha`, maiúscula/minúscula, `ft_putnbr_base` |
-| `man 2 write` | Ordem dos parâmetros (`fd`, `buf`, `count`) e o `#include <unistd.h>` |
-| `man 3 malloc` | Protótipo, `#include <stdlib.h>`, retorno `NULL` em caso de falha. Mostra também o `free` |
+| `man 7 ascii` | **The most useful one.** Full ASCII table: `'0'` = 48, `'A'` = 65, `'a'` = 97. Handy for `ft_atoi`, `ft_str_is_alpha`, upper/lowercase, `ft_putnbr_base` |
+| `man 2 write` | The order of the parameters (`fd`, `buf`, `count`) and the `#include <unistd.h>` |
+| `man 3 malloc` | Prototype, `#include <stdlib.h>`, `NULL` return on failure. Also covers `free` |
 
-## Para "reproduzir o comportamento de..."
+## For "reproduce the behavior of..."
 
-Quando o enunciado pede uma função igual à original, o `man` mostra exatamente o que ela devolve e como trata os casos extremos:
+When the exercise asks for a function identical to the original, `man` shows exactly what it returns and how it handles edge cases:
 
-| Comando | O que confirmar |
+| Command | What to confirm |
 |---|---|
-| `man 3 strlen` | retorno sem contar o `'\0'` |
-| `man 3 strcpy` | devolve `dest`. A mesma página traz o `strncpy` |
-| `man 3 strcmp` | devolve negativo, zero ou positivo. A mesma página traz o `strncmp` |
-| `man 3 strcat` | devolve `dest`. A mesma página traz o `strncat` |
-| `man 3 strdup` | aloca com `malloc`, devolve `NULL` se falhar |
-| `man 3 strstr` | procura uma string dentro de outra |
-| `man 3 atoi` | conversão de texto para número |
-| `man 3 isalpha` | a página traz também `isdigit`, `isalnum`, `isspace`, `isprint` etc.: ótimo para lembrar quais caracteres contam como "espaço" (`\t \n \v \f \r` e o espaço) |
-| `man 3 toupper` | maiúscula e minúscula (a mesma página traz o `tolower`) |
+| `man 3 strlen` | the return value doesn't count the `'\0'` |
+| `man 3 strcpy` | returns `dest`. The same page covers `strncpy` |
+| `man 3 strcmp` | returns negative, zero or positive. The same page covers `strncmp` |
+| `man 3 strcat` | returns `dest`. The same page covers `strncat` |
+| `man 3 strdup` | allocates with `malloc`, returns `NULL` on failure |
+| `man 3 strstr` | looks for a string inside another |
+| `man 3 atoi` | converts text to a number |
+| `man 3 isalpha` | the page also covers `isdigit`, `isalnum`, `isspace`, `isprint` etc.: great for remembering which characters count as "space" (`\t \n \v \f \r` and the space) |
+| `man 3 toupper` | upper and lowercase (the same page covers `tolower`) |
 
-## Compilação e erros
+## Compilation and errors
 
-| Comando | Para quê |
+| Command | What for |
 |---|---|
-| `man gcc` | tudo sobre as flags. É enorme: use a busca (`/Wextra`) |
-| `man valgrind` | opções como `--leak-check=full` |
+| `man gcc` | everything about the flags. It's huge: use the search (`/Wextra`) |
+| `man valgrind` | options such as `--leak-check=full` |
 
-## Como navegar no `man`
+## Getting around in `man`
 
-| Tecla ou comando | Faz |
+| Key or command | Does |
 |---|---|
-| `/palavra` | busca na página |
-| `n` / `N` | próxima / anterior ocorrência |
-| `q` | sai |
-| `man -k palavra` | procura páginas pelo assunto (ex.: `man -k compare`) |
-| `man 3 printf` × `man printf` | o número da seção importa: sem o `3`, abre o **comando** `printf` do shell, não a função C |
+| `/word` | searches the page |
+| `n` / `N` | next / previous match |
+| `q` | quits |
+| `man -k word` | looks for pages by subject (e.g. `man -k compare`) |
+| `man 3 printf` × `man printf` | the section number matters: without the `3`, it opens the shell's `printf` **command**, not the C function |
 
-## `INT_MAX` e `INT_MIN`
+## `INT_MAX` and `INT_MIN`
 
-Não há página de `man` para o `limits.h` num Ubuntu padrão. Para ver os valores:
+There's no `man` page for `limits.h` on a standard Ubuntu. To see the values:
 
 ```bash
 grep -E "define INT_(MAX|MIN)" /usr/include/limits.h
 ```
 
-Mais fácil ainda é decorar os dois: `INT_MAX = 2147483647` e `INT_MIN = -2147483648`.
+It's even easier to memorize both: `INT_MAX = 2147483647` and `INT_MIN = -2147483648`.
 
-## Dica
+## Tip
 
-O `man` mostra o protótipo e o comportamento, mas não substitui saber escrever a função. Use-o para tirar dúvidas pontuais ("o `strcmp` devolve a diferença ou só −1/1?"), não para aprender na hora.
+`man` shows the prototype and the behavior, but it doesn't replace knowing how to write the function. Use it to clear up specific doubts ("does `strcmp` return the difference or just −1/1?"), not to learn on the spot.
 
-Treine usando o `man` durante os [simulados](simulados/): assim, quando precisar, você já sabe onde está cada informação.
+Practice using `man` during the [mock exams](simulados/): that way, when you need it, you already know where everything is.

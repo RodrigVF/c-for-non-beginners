@@ -1,6 +1,6 @@
-# Resposta — básico/ex00: ft_putchar
+# Answer — basics/ex00: ft_putchar
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -11,31 +11,31 @@ void	ft_putchar(char c)
 }
 ```
 
-Arquivo: [`ft_putchar.c`](ft_putchar.c)
+File: [`ft_putchar.c`](ft_putchar.c)
 
-## Raciocínio
+## Reasoning
 
-1. `write` pede: onde escrever (`1` = stdout), **o endereço** dos bytes e quantos bytes.
-2. Temos o caractere `c`, não um endereço. `&c` é o endereço da variável `c` (que é uma cópia local do argumento, na stack).
-3. Um `char` ocupa 1 byte, então o tamanho é `1`.
+1. `write` asks for: where to write (`1` = stdout), **the address** of the bytes and how many bytes.
+2. We have the character `c`, not an address. `&c` is the address of the variable `c` (which is a local copy of the argument, on the stack).
+3. A `char` takes 1 byte, so the size is `1`.
 
 ```
-stack de ft_putchar:   c = 'a'   ← &c aponta aqui
-write(1, &c, 1)  →  "pegue 1 byte a partir de &c e mande para a tela"
+ft_putchar's stack:    c = 'a'   ← &c points here
+write(1, &c, 1)  →  "take 1 byte starting at &c and send it to the screen"
 ```
 
-## Erros comuns
+## Common mistakes
 
-- `write(1, c, 1)`: passa o **valor** (`97`) como se fosse endereço. Com `-Wall -Werror` não compila (`makes pointer from integer without a cast`); sem as flags, dá segfault.
-- `write(1, "c", 1)`: imprime sempre a letra `c`.
-- Deixar uma `main` no arquivo.
-- Esquecer `#include <unistd.h>`: `implicit declaration of function 'write'`.
+- `write(1, c, 1)`: passes the **value** (`97`) as if it were an address. With `-Wall -Werror` it doesn't compile (`makes pointer from integer without a cast`); without the flags, it segfaults.
+- `write(1, "c", 1)`: always prints the letter `c`.
+- Leaving a `main` in the file.
+- Forgetting `#include <unistd.h>`: `implicit declaration of function 'write'`.
 
-## Casos extremos
+## Edge cases
 
-- Caracteres não imprimíveis (`'\n'`, `'\0'`) também são escritos: `write` não interpreta nada.
+- Non-printable characters (`'\n'`, `'\0'`) are written too: `write` doesn't interpret anything.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_putchar

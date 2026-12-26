@@ -1,21 +1,21 @@
 # Strings
 
-> Antes: aulas [07](../../01-exemplos/07-arrays-strings/) e [08](../../01-exemplos/08-ponteiros/).
+> Before this: lessons [07](../../01-exemplos/07-arrays-strings/) and [08](../../01-exemplos/08-ponteiros/).
 
-Mesmas regras gerais do Básico. Em todos os exercícios, suponha que os ponteiros recebidos são válidos e que o destino tem espaço suficiente.
+Same general rules as Basics. In all the exercises, assume that the pointers you receive are valid and that the destination has enough room.
 
 ---
 
-## Exercício 00: ft_strcpy 🟢
+## Exercise 00: ft_strcpy 🟢
 
 ```
-Exercício 00: ft_strcpy
-Pasta              : ex00/
-Arquivo            : ft_strcpy.c
-Funções permitidas : nenhuma
+Exercise 00: ft_strcpy
+Folder             : ex00/
+File               : ft_strcpy.c
+Allowed functions  : none
 ```
 
-Reproduza o comportamento da função `strcpy` (`man 3 strcpy`): copie `src` (incluindo o `'\0'`) para `dest` e devolva `dest`.
+Reproduce the behavior of the `strcpy` function (`man 3 strcpy`): copy `src` (including the `'\0'`) to `dest` and return `dest`.
 
 ```c
 char	*ft_strcpy(char *dest, char *src);
@@ -23,28 +23,28 @@ char	*ft_strcpy(char *dest, char *src);
 
 ```
 char buf[20];
-ft_strcpy(buf, "Ola")   →   buf contém "Ola", retorno == buf
+ft_strcpy(buf, "Ola")   →   buf contains "Ola", return value == buf
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-O laço para **antes** de copiar o `'\0'`. Não esqueça de colocá-lo depois.
+The loop stops **before** copying the `'\0'`. Don't forget to add it afterwards.
 
 </details>
 
 ---
 
-## Exercício 01: ft_strcmp 🟡
+## Exercise 01: ft_strcmp 🟡
 
 ```
-Exercício 01: ft_strcmp
-Pasta              : ex01/
-Arquivo            : ft_strcmp.c
-Funções permitidas : nenhuma
+Exercise 01: ft_strcmp
+Folder             : ex01/
+File               : ft_strcmp.c
+Allowed functions  : none
 ```
 
-Reproduza o comportamento da função `strcmp` (`man 3 strcmp`): compare `s1` e `s2` caractere a caractere e devolva um número **negativo** se `s1` vem antes, **zero** se são iguais, **positivo** se `s1` vem depois. A comparação usa os caracteres como `unsigned char`.
+Reproduce the behavior of the `strcmp` function (`man 3 strcmp`): compare `s1` and `s2` character by character and return a **negative** number if `s1` comes first, **zero** if they are equal, **positive** if `s1` comes later. The comparison treats the characters as `unsigned char`.
 
 ```c
 int	ft_strcmp(char *s1, char *s2);
@@ -52,30 +52,30 @@ int	ft_strcmp(char *s1, char *s2);
 
 ```
 ft_strcmp("abc", "abc")   →   0
-ft_strcmp("abc", "abd")   →   negativo
-ft_strcmp("abc", "ab")    →   positivo
-ft_strcmp("", "a")        →   negativo
+ft_strcmp("abc", "abd")   →   negative
+ft_strcmp("abc", "ab")    →   positive
+ft_strcmp("", "a")        →   negative
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Avance enquanto os caracteres forem iguais e `s1` não tiver acabado. Quando parar, a diferença entre os dois caracteres atuais é a resposta.
+Move forward while the characters are equal and `s1` hasn't ended. When you stop, the difference between the two current characters is the answer.
 
 </details>
 
 ---
 
-## Exercício 02: ft_strrev 🟡
+## Exercise 02: ft_strrev 🟡
 
 ```
-Exercício 02: ft_strrev
-Pasta              : ex02/
-Arquivo            : ft_strrev.c
-Funções permitidas : nenhuma
+Exercise 02: ft_strrev
+Folder             : ex02/
+File               : ft_strrev.c
+Allowed functions  : none
 ```
 
-Escreva uma função que inverta a string **no lugar** (alterando a própria string) e a devolva.
+Write a function that reverses the string **in place** (changing the string itself) and returns it.
 
 ```c
 char	*ft_strrev(char *str);
@@ -88,24 +88,24 @@ char	*ft_strrev(char *str);
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Dois índices: um no começo, outro no último caractere (não no `'\0'`). Troque e aproxime os dois até se cruzarem. É o `ft_swap` aplicado a `char`.
+Two indexes: one at the start, one at the last character (not at the `'\0'`). Swap and bring them closer until they meet. It's `ft_swap` applied to `char`.
 
 </details>
 
 ---
 
-## Exercício 03: ft_str_is_numeric 🟢
+## Exercise 03: ft_str_is_numeric 🟢
 
 ```
-Exercício 03: ft_str_is_numeric
-Pasta              : ex03/
-Arquivo            : ft_str_is_numeric.c
-Funções permitidas : nenhuma
+Exercise 03: ft_str_is_numeric
+Folder             : ex03/
+File               : ft_str_is_numeric.c
+Allowed functions  : none
 ```
 
-Escreva uma função que devolva `1` se a string contém **apenas** dígitos (`'0'` a `'9'`), e `0` caso contrário. A string vazia devolve `1`.
+Write a function that returns `1` if the string contains **only** digits (`'0'` to `'9'`), and `0` otherwise. The empty string returns `1`.
 
 ```c
 int	ft_str_is_numeric(char *str);
@@ -119,37 +119,37 @@ int	ft_str_is_numeric(char *str);
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Assim que achar um caractere fora do intervalo, devolva `0`. Se o laço terminar, devolva `1`.
+As soon as you find a character outside the range, return `0`. If the loop finishes, return `1`.
 
 </details>
 
 ---
 
-## Exercício 04: ft_strcat 🟡
+## Exercise 04: ft_strcat 🟡
 
 ```
-Exercício 04: ft_strcat
-Pasta              : ex04/
-Arquivo            : ft_strcat.c
-Funções permitidas : nenhuma
+Exercise 04: ft_strcat
+Folder             : ex04/
+File               : ft_strcat.c
+Allowed functions  : none
 ```
 
-Reproduza o comportamento da função `strcat` (`man 3 strcat`): acrescente `src` no fim de `dest` (sobrescrevendo o `'\0'` de `dest`), termine com `'\0'` e devolva `dest`.
+Reproduce the behavior of the `strcat` function (`man 3 strcat`): append `src` to the end of `dest` (overwriting the `'\0'` of `dest`), finish with `'\0'` and return `dest`.
 
 ```c
 char	*ft_strcat(char *dest, char *src);
 ```
 
 ```
-char buf[20] contendo "Ola, ";
-ft_strcat(buf, "Memoria")   →   buf contém "Ola, Memoria"
+char buf[20] containing "Ola, ";
+ft_strcat(buf, "Memoria")   →   buf contains "Ola, Memoria"
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Primeiro ache o fim de `dest`. Depois é um `ft_strcpy` começando dali.
+First find the end of `dest`. After that, it's an `ft_strcpy` starting from there.
 
 </details>

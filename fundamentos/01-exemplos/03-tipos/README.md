@@ -1,24 +1,24 @@
-# Aula 03 — Tipos e variáveis
+# Lesson 03 — Types and variables
 
-⏱️ ~9 minutos · Arquivos: [`tamanhos.c`](tamanhos.c), [`char_numero.c`](char_numero.c)
+⏱️ ~9 minutes · Files: [`tamanhos.c`](tamanhos.c), [`char_numero.c`](char_numero.c)
 
-## A ideia central
+## The core idea
 
-Em C, uma variável é **uma caixa de tamanho fixo na memória**. O tipo diz duas coisas:
+In C, a variable is **a fixed-size box in memory**. The type says two things:
 
-1. **Quantos bytes** a caixa ocupa.
-2. **Como interpretar** esses bytes.
+1. **How many bytes** the box takes.
+2. **How to interpret** those bytes.
 
-Por que fixo? Porque o compilador precisa saber, **antes de rodar**, quanto espaço reservar e quais instruções de máquina usar. Não há um interpretador para descobrir isso depois.
+Why fixed? Because the compiler needs to know, **before running**, how much space to reserve and which machine instructions to use. There is no interpreter to figure it out later.
 
 ```
-int	idade;      →   [ ? ][ ? ][ ? ][ ? ]   4 bytes reservados
-char	letra;      →   [ ? ]                  1 byte reservado
+int	idade;      →   [ ? ][ ? ][ ? ][ ? ]   4 bytes reserved
+char	letra;      →   [ ? ]                  1 byte reserved
 ```
 
-## Os tamanhos (no Linux 64 bits)
+## The sizes (on 64-bit Linux)
 
-Rode:
+Run:
 
 ```bash
 cc -Wall -Wextra -Werror tamanhos.c ../util/ft_util.c && ./a.out
@@ -35,21 +35,21 @@ char *: 8 byte(s)
 int * : 8 byte(s)
 ```
 
-`sizeof(tipo)` é um operador que devolve o tamanho em bytes, calculado na compilação.
+`sizeof(type)` is an operator that gives the size in bytes, computed at compile time.
 
-Limites que você vai usar muito:
+Limits you'll use a lot:
 
-| Tipo | Faixa |
+| Type | Range |
 |---|---|
-| `char` | -128 a 127 |
-| `unsigned char` | 0 a 255 |
-| `int` | -2147483648 a 2147483647 (`INT_MIN` e `INT_MAX`, em `<limits.h>`) |
+| `char` | -128 to 127 |
+| `unsigned char` | 0 to 255 |
+| `int` | -2147483648 to 2147483647 (`INT_MIN` and `INT_MAX`, in `<limits.h>`) |
 
-> ⚠️ `INT_MIN` tem um a mais do que `INT_MAX`. Então `-INT_MIN` **não cabe** num `int`. Isso é a pegadinha clássica do `ft_putnbr`.
+> ⚠️ `INT_MIN` goes one further than `INT_MAX`. So `-INT_MIN` **doesn't fit** in an `int`. That's the classic trap in `ft_putnbr`.
 
-## `char` é um número
+## `char` is a number
 
-Não existe "tipo letra" em C. `char` é um inteiro de 1 byte. `'A'` é só uma forma bonita de escrever `65` (código ASCII).
+There is no "letter type" in C. `char` is a 1-byte integer. `'A'` is just a nicer way to write `65` (its ASCII code).
 
 ```bash
 cc -Wall -Wextra -Werror char_numero.c ../util/ft_util.c && ./a.out
@@ -63,86 +63,88 @@ cc -Wall -Wextra -Werror char_numero.c ../util/ft_util.c && ./a.out
 char 127 + 1 = -128
 ```
 
-Os truques que você vai usar o tempo todo:
+(`como numero` = "as a number"; `como letra` = "as a letter".)
 
-| Expressão | Para quê |
+The tricks you'll use all the time:
+
+| Expression | What for |
 |---|---|
-| `c - '0'` | converter o caractere `'7'` no número `7` |
-| `n + '0'` | converter o número `7` no caractere `'7'` |
-| `c >= 'a' && c <= 'z'` | testar se é minúscula |
-| `c - 32` (ou `c - 'a' + 'A'`) | minúscula para maiúscula |
+| `c - '0'` | convert the character `'7'` into the number `7` |
+| `n + '0'` | convert the number `7` into the character `'7'` |
+| `c >= 'a' && c <= 'z'` | test whether it's lowercase |
+| `c - 32` (or `c - 'a' + 'A'`) | lowercase to uppercase |
 
-Funciona porque na tabela ASCII os dígitos e as letras são **consecutivos**:
+It works because in the ASCII table the digits and the letters are **consecutive**:
 
 ```
 '0' '1' '2' ... '9'     'A' 'B' ... 'Z'     'a' 'b' ... 'z'
  48  49  50      57      65  66      90      97  98     122
 ```
 
-Consulte a tabela completa com `man ascii`.
+See the full table with `man ascii`.
 
-A última linha (`127 + 1 = -128`) mostra o **overflow**: a caixa de 1 byte "dá a volta", como um hodômetro de carro.
+The last line (`127 + 1 = -128`) shows **overflow**: the 1-byte box "wraps around", like a car's odometer.
 
-## Lixo: variáveis não inicializadas
+## Garbage: uninitialized variables
 
-Em Python, uma variável nasce com valor. Em C, **declarar só reserva a caixa**. O que estava naquela memória antes continua lá: o "lixo".
+In Python, a variable is born with a value. In C, **declaring only reserves the box**. Whatever was in that memory before is still there: the "garbage".
 
 ```c
 int	total;
 
-total = total + 1;    /* total começou com QUALQUER valor */
+total = total + 1;    /* total started with ANY value */
 ```
 
-Por que C não zera para você? Porque zerar custa tempo, e C não faz nada que você não pediu. Com `-Wall`, o compilador geralmente avisa (`'total' is used uninitialized`), e com `-Werror` isso vira erro. Mas ele **não pega todos os casos**. Regra prática: **dê valor antes de ler**.
+Why doesn't C zero it for you? Because zeroing takes time, and C does nothing you didn't ask for. With `-Wall`, the compiler usually warns you (`'total' is used uninitialized`), and with `-Werror` that becomes an error. But it **doesn't catch every case**. Rule of thumb: **give it a value before reading it**.
 
-## Declaração na convenção
+## Declarations in the style guide
 
-A convenção é bem rígida aqui:
+The style guide is quite strict here:
 
 ```c
 int	main(void)
 {
-	int		i;        /* declarações no início, uma por linha */
-	char	c;        /* nomes alinhados com tab */
-	                  /* linha em branco obrigatória */
-	i = 0;            /* inicialização separada */
+	int		i;        /* declarations at the top, one per line */
+	char	c;        /* names aligned with tabs */
+	                  /* mandatory blank line */
+	i = 0;            /* separate initialization */
 	c = 'a';
 	...
 }
 ```
 
-Proibido pela convenção (mas válido em C):
+Forbidden by the style guide (but valid C):
 ```c
-int	i = 0;           /* declarar e inicializar na mesma linha */
-int	i, j;            /* duas variáveis na mesma linha */
+int	i = 0;           /* declaring and initializing on the same line */
+int	i, j;            /* two variables on the same line */
 ```
 
-## É normal estranhar
+## It's normal to find this odd
 
-"Por que `char` aceita conta?" Porque, para o processador, tudo é número. A "letra" só aparece quando um programa (o terminal) desenha o símbolo daquele número. Pense em `char` como "inteiro pequeno que costumamos usar para texto".
+"Why does `char` accept arithmetic?" Because, to the processor, everything is a number. The "letter" only appears when a program (the terminal) draws the symbol for that number. Think of `char` as "a small integer we usually use for text".
 
-## Mini-exercício
+## Mini exercise
 
-Escreva um programa que imprime o alfabeto maiúsculo usando uma variável `char` que começa em `'A'` e é incrementada (`c++`) até `'Z'`. Use `write(1, &c, 1)` para imprimir cada letra.
+Write a program that prints the uppercase alphabet using a `char` variable that starts at `'A'` and is incremented (`c++`) up to `'Z'`. Use `write(1, &c, 1)` to print each letter.
 
-## Perguntas de fixação
+## Check yourself
 
-1. O que significa dizer que os tipos em C são fixos?
-2. Quanto vale `'9' - '0'`? E `'0' + 5` como caractere?
-3. Por que `-(-2147483648)` é um problema num `int`?
-4. O que tem dentro de uma variável `int` logo após `int x;`?
-5. Por que `int i = 0;` é proibido na convenção deste material, se o C aceita?
+1. What does it mean to say that types in C are fixed?
+2. What is `'9' - '0'`? And `'0' + 5` as a character?
+3. Why is `-(-2147483648)` a problem in an `int`?
+4. What is inside an `int` variable right after `int x;`?
+5. Why is `int i = 0;` forbidden in this material's style guide if C accepts it?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. O tamanho e a interpretação de cada variável são decididos na compilação e nunca mudam enquanto o programa roda.
-2. `9` (o número). `'5'` (o caractere de código 53).
-3. Porque o resultado seria `2147483648`, maior que `INT_MAX` (`2147483647`). É overflow, e o resultado é indefinido.
-4. Lixo: o valor que estava naquela região da memória antes. Não dá para prever.
-5. É uma regra de estilo da convenção, para deixar as declarações separadas da lógica e padronizar o código. O C aceita normalmente.
+1. The size and interpretation of each variable are decided at compile time and never change while the program runs.
+2. `9` (the number). `'5'` (the character with code 53).
+3. Because the result would be `2147483648`, larger than `INT_MAX` (`2147483647`). It's overflow, and the result is undefined.
+4. Garbage: whatever value was in that region of memory before. You can't predict it.
+5. It's a style rule, to keep declarations separate from logic and make the code uniform. C itself accepts it.
 
-Mini-exercício:
+Mini exercise:
 ```c
 #include <unistd.h>
 

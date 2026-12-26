@@ -1,35 +1,35 @@
-# Resposta — shell/ex03: lista_c
+# Answer — shell/ex03: lista_c
 
-## Solução
+## Solution
 
 ```sh
 #!/bin/sh
 ls -1 | grep '\.c$' | sed 's/\.c$//'
 ```
 
-Arquivo: [`lista_c.sh`](lista_c.sh)
+File: [`lista_c.sh`](lista_c.sh)
 
-## Raciocínio
+## Reasoning
 
-1. `ls -1` lista a pasta atual, **um nome por linha** e já em ordem alfabética. Sem `-R`, não entra em subpastas.
-2. `grep '\.c$'`: só linhas que terminam (`$`) em `.c`. O `\.` é um ponto literal; sem a barra, `.` casa com qualquer caractere.
-3. `sed 's/\.c$//'`: substitui o `.c` do fim por nada.
+1. `ls -1` lists the current folder, **one name per line** and already in alphabetical order. Without `-R`, it doesn't enter subfolders.
+2. `grep '\.c$'`: only lines that end (`$`) in `.c`. `\.` is a literal dot; without the backslash, `.` matches any character.
+3. `sed 's/\.c$//'`: replaces the `.c` at the end with nothing.
 
-As aspas simples impedem o shell de mexer no `\` e no `$` antes de o `grep` e o `sed` verem o texto.
+The single quotes keep the shell from touching the `\` and the `$` before `grep` and `sed` see the text.
 
-## Erros comuns
+## Common mistakes
 
-- `grep .c`: casa `velho.c.bak`, `notas.txt`... qualquer coisa que tenha "um caractere seguido de c".
-- `grep '\.c'` sem `$`: casa `velho.c.bak`.
-- `ls *.c`: se não houver nenhum `.c`, o shell passa o texto `*.c` literalmente e o `ls` dá erro. E uma **pasta** chamada `algo.c` teria o conteúdo listado.
-- `find . -name '*.c'`: entra em subpastas (precisaria de `-maxdepth 1`) e devolve `./main.c`, sem ordem garantida.
+- `grep .c`: matches `velho.c.bak`, `notas.txt`... anything with "one character followed by c".
+- `grep '\.c'` without `$`: matches `velho.c.bak`.
+- `ls *.c`: if there is no `.c` file, the shell passes the text `*.c` literally and `ls` gives an error. And a **folder** called `something.c` would have its contents listed.
+- `find . -name '*.c'`: enters subfolders (it would need `-maxdepth 1`) and returns `./main.c`, in no guaranteed order.
 
-## Casos extremos
+## Edge cases
 
-- Pasta sem arquivos `.c`: não imprime nada.
-- A ordem do `ls` depende do idioma do sistema (`LC_ALL`). O teste fixa `LC_ALL=C` para ser previsível.
+- Folder without `.c` files: prints nothing.
+- The order of `ls` depends on the system's language (`LC_ALL`). The test sets `LC_ALL=C` to be predictable.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh lista_c

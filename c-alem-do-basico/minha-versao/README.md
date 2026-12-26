@@ -1,6 +1,6 @@
-# minha-versao/
+# minha-versao/ ("my version")
 
-Escreva aqui as **suas** soluções. O `run.sh` procura os arquivos pelo nome, em qualquer subpasta. Sugestão de organização:
+Write **your** solutions here. `run.sh` looks for the files by name, in any subfolder. Suggested layout:
 
 ```
 minha-versao/
@@ -13,10 +13,10 @@ minha-versao/
     └── ...
 ```
 
-Depois, de dentro de `c-alem-do-basico/`:
+Then, from inside `c-alem-do-basico/`:
 
 ```bash
 ./run.sh ft_lista_novo
 ```
 
-Não coloque `main` nem a `struct` nos seus arquivos: o `main.c` de teste fica em `testes/`, e a `struct` fica em `include/`.
+Don't put a `main` or the `struct` in your files: the test `main.c` is in `testes/`, and the `struct` is in `include/`.

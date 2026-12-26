@@ -1,6 +1,6 @@
-# Resposta — strings/ex02: ft_strrev
+# Answer — strings/ex02: ft_strrev
 
-## Solução
+## Solution
 
 ```c
 char	*ft_strrev(char *str)
@@ -26,12 +26,12 @@ char	*ft_strrev(char *str)
 }
 ```
 
-Arquivo: [`ft_strrev.c`](ft_strrev.c)
+File: [`ft_strrev.c`](ft_strrev.c)
 
-## Raciocínio
+## Reasoning
 
-1. Acha o tamanho, e coloca `j` no **último caractere** (`tamanho - 1`), não no `'\0'`.
-2. Dois índices se aproximando, trocando os caracteres:
+1. It finds the length and puts `j` on the **last character** (`length - 1`), not on the `'\0'`.
+2. Two indexes move toward each other, swapping the characters:
 
 ```
  i           j
@@ -39,24 +39,24 @@ Arquivo: [`ft_strrev.c`](ft_strrev.c)
  a ↔ M  →  i++, j--
     i     j
 [a][e][m][o][r][i][M]
-...até i >= j
+...until i >= j
 ```
 
-3. Para em `i < j`: com tamanho ímpar, o do meio fica no lugar; com par, os índices se cruzam.
+3. It stops at `i < j`: with an odd length, the middle one stays in place; with an even length, the indexes cross.
 
-## Erros comuns
+## Common mistakes
 
-- `j` no `'\0'`: o `'\0'` vai para o começo e a string vira vazia.
-- Percorrer até o fim (`i < tamanho`) em vez de até o meio: troca tudo duas vezes e a string volta ao original.
-- Testar com literal (`ft_strrev("abc")`): segfault, literais não podem ser alterados. Use `char buf[...]`.
-- Declarar `int i, j;` numa linha: convenção.
+- `j` on the `'\0'`: the `'\0'` moves to the start and the string becomes empty.
+- Going to the end (`i < length`) instead of to the middle: everything is swapped twice and the string goes back to the original.
+- Testing with a literal (`ft_strrev("abc")`): segfault, literals can't be changed. Use `char buf[...]`.
+- Declaring `int i, j;` on one line: style guide.
 
-## Casos extremos
+## Edge cases
 
-- `""`: `j` vira `-1`, `0 < -1` é falso, nada acontece. Correto.
-- Um caractere: `i = 0`, `j = 0`, nada a trocar.
+- `""`: `j` becomes `-1`, `0 < -1` is false, nothing happens. Correct.
+- One character: `i = 0`, `j = 0`, nothing to swap.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_strrev

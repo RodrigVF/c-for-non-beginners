@@ -1,6 +1,6 @@
-# Resposta — programas/ex01: ft_show_args
+# Answer — programs/ex01: ft_show_args
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -30,27 +30,27 @@ int	main(int argc, char **argv)
 }
 ```
 
-Arquivo: [`ft_show_args.c`](ft_show_args.c)
+File: [`ft_show_args.c`](ft_show_args.c)
 
-## Raciocínio
+## Reasoning
 
-1. `argv[0]` é o nome do programa, então o laço começa em `1`.
-2. Vai até `argc - 1` (`i < argc`). Também daria para parar quando `argv[i]` for `NULL`, porque `argv[argc]` é sempre `NULL`.
-3. `ft_putendl` escreve a string e a quebra de linha. Separar essa função deixa a `main` curta e reaproveitável nos próximos exercícios.
+1. `argv[0]` is the program's name, so the loop starts at `1`.
+2. It goes up to `argc - 1` (`i < argc`). You could also stop when `argv[i]` is `NULL`, because `argv[argc]` is always `NULL`.
+3. `ft_putendl` writes the string and the line break. Splitting it out keeps `main` short, and you can reuse it in the next exercises.
 
-## Erros comuns
+## Common mistakes
 
-- Começar em `0` e imprimir também o nome do programa.
-- Usar `while (i <= argc)`: lê `argv[argc]`, que é `NULL`, e dá *segmentation fault*.
-- Esquecer o `\n` depois de cada argumento.
+- Starting at `0` and also printing the program's name.
+- Using `while (i <= argc)`: reads `argv[argc]`, which is `NULL`, and causes a *segmentation fault*.
+- Forgetting the `\n` after each argument.
 
-## Casos extremos
+## Edge cases
 
-- Sem argumentos: o laço não roda e nada é impresso.
-- Argumento vazio (`""`): imprime uma linha vazia.
-- Argumento com espaços (`"Abc 123"`): chega como **um** argumento só e é impresso numa linha.
+- No arguments: the loop doesn't run and nothing is printed.
+- Empty argument (`""`): prints an empty line.
+- Argument with spaces (`"Abc 123"`): arrives as **one** argument and is printed on one line.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_show_args

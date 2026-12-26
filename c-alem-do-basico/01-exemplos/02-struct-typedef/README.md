@@ -1,10 +1,10 @@
-# 02 — `struct` e `typedef`
+# 02 — `struct` and `typedef`
 
-⏱️ ~8 minutos · Arquivos: [`ponto.h`](exemplo/ponto.h), [`ponto.c`](exemplo/ponto.c), [`main.c`](exemplo/main.c)
+⏱️ ~8 minutes · Files: [`ponto.h`](exemplo/ponto.h), [`ponto.c`](exemplo/ponto.c), [`main.c`](exemplo/main.c)
 
-## A ideia central
+## The core idea
 
-Até agora, cada variável guardava **uma** coisa. Uma `struct` agrupa várias variáveis relacionadas num tipo novo. É o mais perto de um "objeto" que C tem: só dados, sem métodos.
+Until now, each variable held **one** thing. A `struct` groups several related variables into a new type. It's the closest thing to an "object" that C has: only data, no methods.
 
 ```c
 struct s_ponto
@@ -14,7 +14,7 @@ struct s_ponto
 };
 ```
 
-Na memória, os campos ficam lado a lado, num bloco só:
+(`ponto` = "point".) In memory, the fields sit side by side, in a single block:
 
 ```
 struct s_ponto a;     a.x = 1;  a.y = 2;
@@ -24,11 +24,11 @@ struct s_ponto a;     a.x = 1;  a.y = 2;
     └──────────┴──────────┘
 ```
 
-> 💡 Analogia: um formulário. A `struct` é o modelo do formulário (quais campos existem). Cada variável é um formulário preenchido.
+> 💡 Analogy: a form. The `struct` is the form's template (which fields exist). Each variable is a filled-in form.
 
-## `typedef`: um nome mais curto
+## `typedef`: a shorter name
 
-Escrever `struct s_ponto` toda vez cansa. O `typedef` cria um apelido para o tipo:
+Writing `struct s_ponto` every time gets tiring. `typedef` creates a nickname for the type:
 
 ```c
 typedef struct s_ponto
@@ -38,29 +38,29 @@ typedef struct s_ponto
 }	t_ponto;
 ```
 
-Agora dá para declarar `t_ponto	a;`. O `typedef` não cria nada na memória: só dá um nome novo a um tipo que já existe.
+Now you can declare `t_ponto	a;`. `typedef` doesn't create anything in memory: it only gives a new name to a type that already exists.
 
-**Na convenção deste material:**
-- O nome da `struct` começa com `s_` e o do `typedef` com `t_`.
-- A struct e o `typedef` ficam num header, como o [`ponto.h`](exemplo/ponto.h) do exemplo: assim, todo `.c` que usa o tipo só precisa incluir o header.
-- Repare no tab entre `}` e `t_ponto`.
+**In this material's style guide:**
+- The `struct` name starts with `s_` and the `typedef` name with `t_`.
+- The struct and the `typedef` live in a header, like the example's [`ponto.h`](exemplo/ponto.h): that way, every `.c` that uses the type only needs to include the header.
+- Notice the tab between `}` and `t_ponto`.
 
-## Acessando os campos: `.` e `->`
+## Accessing the fields: `.` and `->`
 
-| Você tem | Use | Exemplo |
+| You have | Use | Example |
 |---|---|---|
-| a própria struct | `.` | `a.x = 1;` |
-| um **ponteiro** para a struct | `->` | `p->x = 1;` |
+| the struct itself | `.` | `a.x = 1;` |
+| a **pointer** to the struct | `->` | `p->x = 1;` |
 
-`p->x` é só um atalho para `(*p).x`: "vá até o endereço em `p` e pegue o campo `x`".
+`p->x` is just a shortcut for `(*p).x`: "go to the address in `p` and get the field `x`".
 
-## Structs são passadas por valor (cópia inteira)
+## Structs are passed by value (a full copy)
 
-Lembra da [aula 06 de Fundamentos de C](../../../fundamentos/01-exemplos/06-funcoes/)? Com struct é igual: a função recebe uma **cópia** da struct inteira. Para alterar o original, passe o endereço.
+Remember [lesson 06 of C Fundamentals](../../../fundamentos/01-exemplos/06-funcoes/)? With structs it's the same: the function receives a **copy** of the whole struct. To change the original, pass its address.
 
 ```c
-void	ft_move_copia(t_ponto p, int dx, int dy)   /* mexe na cópia */
-void	ft_move(t_ponto *p, int dx, int dy)       /* mexe no original */
+void	ft_move_copia(t_ponto p, int dx, int dy)   /* changes the copy */
+void	ft_move(t_ponto *p, int dx, int dy)       /* changes the original */
 {
 	p->x = p->x + dx;
 	p->y = p->y + dy;
@@ -80,15 +80,15 @@ a depois de ft_move = (4, 1)
 b (copia feita antes) = (1, 2)
 ```
 
-Duas coisas para notar na saída:
-1. `ft_move_copia` não mudou `a`: ela mexeu numa cópia.
-2. `b = a;` copiou a struct **inteira**, campo por campo. Por isso `b` continua `(1, 2)` depois que `a` mudou. (Arrays não podem ser copiados com `=`; structs podem.)
+Two things to notice in the output (`depois de` = "after"; `copia feita antes` = "copy made before"):
+1. `ft_move_copia` didn't change `a`: it touched a copy.
+2. `b = a;` copied the **whole** struct, field by field. That's why `b` is still `(1, 2)` after `a` changed. (Arrays can't be copied with `=`; structs can.)
 
-> ⚠️ Copiar uma struct grande a cada chamada custa tempo. Por isso, mesmo quando a função só **lê** a struct, é comum passar um ponteiro.
+> ⚠️ Copying a large struct on every call costs time. That's why, even when the function only **reads** the struct, it's common to pass a pointer.
 
-## Struct com ponteiro dentro
+## Structs with a pointer inside
 
-Se a struct tem um `char *`, a cópia com `=` copia **o endereço**, não o texto:
+If the struct has a `char *`, copying with `=` copies **the address**, not the text:
 
 ```c
 typedef struct s_aluno
@@ -100,38 +100,38 @@ typedef struct s_aluno
 
 ```
 a.nome ──┐
-         ├──> "Ana\0"     ← b = a; os dois apontam para o MESMO texto
+         ├──> "Ana\0"     ← b = a; both point to the SAME text
 b.nome ──┘
 ```
 
-Mudar o texto por um muda para o outro. Para ter uma cópia independente, é preciso copiar o texto também (com o seu `ft_strdup`, por exemplo).
+Changing the text through one changes it for the other. For an independent copy, you need to copy the text too (with your `ft_strdup`, for example).
 
-## É normal estranhar
+## It's normal to find this odd
 
-Quem vem de linguagens com classes sente falta de métodos. Em C, o padrão é: a struct guarda os dados, e funções recebem um ponteiro para ela (`ft_move(&a, ...)`). É exatamente o que um método faz por baixo dos panos.
+People coming from languages with classes miss methods. In C, the pattern is: the struct holds the data, and functions receive a pointer to it (`ft_move(&a, ...)`). That's exactly what a method does behind the scenes.
 
-## Mini-exercício
+## Mini exercise
 
-Crie `t_retangulo` (campos `largura` e `altura`), a função `int	ft_area(t_retangulo r)` e a função `void	ft_dobra(t_retangulo *r)`, que dobra os dois lados. Teste com 3 × 4: a área deve dar 12, e depois de dobrar, 48.
+Create `t_retangulo` ("rectangle", with the fields `largura`, width, and `altura`, height), the function `int	ft_area(t_retangulo r)` and the function `void	ft_dobra(t_retangulo *r)`, which doubles both sides. Test with 3 × 4: the area should be 12 and, after doubling, 48.
 
-## Perguntas de fixação
+## Check yourself
 
-1. Qual a diferença entre `struct s_ponto` e `t_ponto`?
-2. Quando usar `.` e quando usar `->`?
-3. Uma função recebe `t_ponto p` e altera `p.x`. O original muda?
-4. Depois de `b = a;`, alterar `a.x` muda `b.x`?
-5. Por que a struct com `typedef` fica num header?
+1. What's the difference between `struct s_ponto` and `t_ponto`?
+2. When do you use `.` and when do you use `->`?
+3. A function receives `t_ponto p` and changes `p.x`. Does the original change?
+4. After `b = a;`, does changing `a.x` change `b.x`?
+5. Why does the struct with its `typedef` live in a header?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Nenhuma, depois do `typedef`: `t_ponto` é só um apelido para `struct s_ponto`.
-2. `.` quando você tem a struct; `->` quando você tem um ponteiro para ela.
-3. Não. A função recebeu uma cópia.
-4. Não. `b = a;` copia a struct inteira; elas são independentes (a não ser que tenham ponteiros dentro, que continuam apontando para o mesmo lugar).
-5. Para que todos os `.c` que usam o tipo vejam a mesma definição: cada um só inclui o header.
+1. None, after the `typedef`: `t_ponto` is just a nickname for `struct s_ponto`.
+2. `.` when you have the struct; `->` when you have a pointer to it.
+3. No. The function received a copy.
+4. No. `b = a;` copies the whole struct; they are independent (unless they have pointers inside, which still point to the same place).
+5. So that every `.c` that uses the type sees the same definition: each one just includes the header.
 
-Mini-exercício:
+Mini exercise:
 
 ```c
 /* retangulo.h */
@@ -167,7 +167,7 @@ void	ft_dobra(t_retangulo *r)
 ```
 
 ```c
-/* main.c (teste, pode usar printf) */
+/* main.c (test, printf is allowed) */
 #include <stdio.h>
 #include "retangulo.h"
 

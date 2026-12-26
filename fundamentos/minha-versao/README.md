@@ -1,6 +1,6 @@
-# minha-versao/
+# minha-versao/ ("my version")
 
-Escreva aqui as **suas** soluções. O `run.sh` procura os arquivos pelo nome, em qualquer subpasta. Sugestão de organização (uma pasta por módulo e por exercício, como em `02-exercicios/`):
+Write **your** solutions here. `run.sh` looks for the files by name, in any subfolder. Suggested layout (one folder per module and per exercise, as in `02-exercicios/`):
 
 ```
 minha-versao/
@@ -15,10 +15,10 @@ minha-versao/
 └── simulados/ ...
 ```
 
-Depois:
+Then:
 
 ```bash
 ./run.sh ft_putchar
 ```
 
-Não coloque `main` nos seus arquivos: o `main.c` de teste fica em `testes/`.
+Don't put a `main` in your files: the test `main.c` is in `testes/`.

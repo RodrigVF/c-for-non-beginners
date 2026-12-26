@@ -1,6 +1,6 @@
-# Resposta — árvores/ex04: ft_arvore_altura
+# Answer — trees/ex04: ft_arvore_altura
 
-## Solução
+## Solution
 
 ```c
 #include "arvore.h"
@@ -20,28 +20,28 @@ int	ft_arvore_altura(t_arvore *raiz)
 }
 ```
 
-Arquivo: [`ft_arvore_altura.c`](ft_arvore_altura.c)
+File: [`ft_arvore_altura.c`](ft_arvore_altura.c)
 
-## Raciocínio
+## Reasoning
 
-1. Caso base: árvore vazia → 0.
-2. Calcula a altura de cada lado **uma vez** e guarda em variáveis.
-3. Devolve 1 + a maior das duas.
+1. Base case: empty tree → 0.
+2. It computes the height of each side **once** and stores it in variables.
+3. It returns 1 + the larger of the two.
 
-## Erros comuns
+## Common mistakes
 
-- Chamar a função de novo dentro do `if` (`if (ft_arvore_altura(esq) > ft_arvore_altura(dir)) return (1 + ft_arvore_altura(esq));`): o resultado sai certo, mas cada nível recalcula tudo, e em árvores grandes o tempo explode.
-- Contar arestas em vez de nós: dá 1 a menos que o pedido.
+- Calling the function again inside the `if` (`if (ft_arvore_altura(esq) > ft_arvore_altura(dir)) return (1 + ft_arvore_altura(esq));`): the result is right, but each level recomputes everything, and on large trees the time explodes.
+- Counting edges instead of nodes: gives 1 less than asked.
 
-## Casos extremos
+## Edge cases
 
-- Árvore vazia → 0. Um nó → 1.
-- Árvore "torta" com N nós → N.
+- Empty tree → 0. One node → 1.
+- A "crooked" tree with N nodes → N.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_arvore_altura
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

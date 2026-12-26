@@ -1,26 +1,27 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>C4NonBeginners — C para quem já programa</title>
-<meta name="description" content="Aulas curtas, exemplos e exercícios de C e shell para quem já programa, com testes automáticos e respostas comentadas.">
+<title>C4NonBeginners — C for people who already program</title>
+<meta name="description" content="Short lessons, examples and exercises on C and the shell for people who already program, with automated tests and commented answers.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="C4NonBeginners">
-<meta property="og:title" content="C4NonBeginners — C para quem já programa">
-<meta property="og:description" content="Aulas curtas, exercícios com testes automáticos e respostas comentadas. Gratuito e open-source.">
+<meta property="og:title" content="C4NonBeginners — C for people who already program">
+<meta property="og:description" content="Short lessons, exercises with automated tests and commented answers. Free and open source.">
 <meta property="og:url" content="https://c-for-non-beginners.vercel.app/">
 <meta property="og:image" content="https://c-for-non-beginners.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
 <link rel="alternate" hreflang="pt-BR" href="https://c-for-non-beginners.vercel.app/?lang=pt">
 <link rel="alternate" hreflang="en" href="https://c-for-non-beginners.vercel.app/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://c-for-non-beginners.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css?v=__VERSAO__">
@@ -29,47 +30,44 @@ try {
   var t = localStorage.getItem("cfnb-tema"); if (t) document.documentElement.setAttribute("data-theme", t);
   var f = localStorage.getItem("cfnb-fonte"); if (f) document.documentElement.setAttribute("data-fonte", f);
 } catch (e) {}
-/* idioma: ?lang= na URL, depois a última escolha, depois o idioma do navegador */
+/* idioma: inglês por padrão; ?lang= na URL ou a última escolha mudam */
 var IDIOMA = (function () {
-  var ok = { pt: 1, en: 1 }, q = (/[?&]lang=(\w+)/.exec(location.search) || [])[1], salvo = null;
+  var ok = { en: 1, pt: 1 }, q = (/[?&]lang=(\w+)/.exec(location.search) || [])[1], salvo = null;
   try {
     if (ok[q]) localStorage.setItem("cfnb-idioma", q);
     salvo = localStorage.getItem("cfnb-idioma");
   } catch (e) {}
-  if (ok[q]) return q;
-  if (ok[salvo]) return salvo;
-  var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "pt"];
-  return ls.some(function (l) { return /^pt/i.test(l); }) ? "pt" : "en";
+  return ok[q] ? q : ok[salvo] ? salvo : "en";
 })();
 document.documentElement.lang = IDIOMA === "pt" ? "pt-BR" : "en";
 </script>
 </head>
 <body>
 <header class="topo">
-  <button id="btn-menu" class="icone" data-i18n-aria="topo.abrirMenu" aria-label="Abrir menu" aria-expanded="false">
+  <button id="btn-menu" class="icone" data-i18n-aria="topo.abrirMenu" aria-label="Open menu" aria-expanded="false">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
-  <a href="#/" class="marca" data-i18n-aria="topo.marca" aria-label="C4NonBeginners, início">C<span>4</span>NonBeginners</a>
-  <nav id="abas-topo" class="abas-topo" data-i18n-aria="topo.trilhas" aria-label="Trilhas"></nav>
+  <a href="#/" class="marca" data-i18n-aria="topo.marca" aria-label="C4NonBeginners, home">C<span>4</span>NonBeginners</a>
+  <nav id="abas-topo" class="abas-topo" data-i18n-aria="topo.trilhas" aria-label="Tracks"></nav>
   <span id="titulo-topo" class="titulo-topo"></span>
-  <a id="btn-idioma" class="icone idioma" href="?lang=en" hreflang="en"></a>
-  <button id="btn-fonte" class="icone" data-i18n-aria="topo.letra" aria-label="Mudar tamanho da letra">Aa</button>
-  <button id="btn-tema" class="icone" data-i18n-aria="topo.tema" aria-label="Alternar tema claro/escuro">
+  <a id="btn-idioma" class="icone idioma" href="?lang=pt" hreflang="pt-BR"></a>
+  <button id="btn-fonte" class="icone" data-i18n-aria="topo.letra" aria-label="Change text size">Aa</button>
+  <button id="btn-tema" class="icone" data-i18n-aria="topo.tema" aria-label="Toggle light/dark theme">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
   </button>
   <div id="progresso" class="progresso"></div>
 </header>
 <div id="fundo" class="fundo" hidden></div>
-<nav id="menu" class="menu" data-i18n-aria="topo.conteudo" aria-label="Conteúdo">
+<nav id="menu" class="menu" data-i18n-aria="topo.conteudo" aria-label="Contents">
   <div class="busca">
-    <input id="busca" type="search" data-i18n-placeholder="busca.exemplo" placeholder="Buscar (ex.: malloc, \0, chmod)" autocomplete="off">
+    <input id="busca" type="search" data-i18n-placeholder="busca.exemplo" placeholder="Search (e.g. malloc, \0, chmod)" autocomplete="off">
   </div>
   <div id="resultados" class="resultados" hidden></div>
   <div id="arvore"></div>
 </nav>
-<nav id="abas" class="abas" data-i18n-aria="topo.trilhas" aria-label="Trilhas"></nav>
+<nav id="abas" class="abas" data-i18n-aria="topo.trilhas" aria-label="Tracks"></nav>
 <main id="conteudo" class="conteudo" tabindex="-1"></main>
-<aside id="toc" class="toc" data-i18n-aria="pagina.partes" aria-label="Partes desta página" hidden></aside>
+<aside id="toc" class="toc" data-i18n-aria="pagina.partes" aria-label="Parts of this page" hidden></aside>
 <footer id="rodape" class="rodape-site"></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>

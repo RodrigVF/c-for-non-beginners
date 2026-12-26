@@ -1,6 +1,6 @@
-# Resposta — strings/ex00: ft_strcpy
+# Answer — strings/ex00: ft_strcpy
 
-## Solução
+## Solution
 
 ```c
 char	*ft_strcpy(char *dest, char *src)
@@ -18,27 +18,27 @@ char	*ft_strcpy(char *dest, char *src)
 }
 ```
 
-Arquivo: [`ft_strcpy.c`](ft_strcpy.c)
+File: [`ft_strcpy.c`](ft_strcpy.c)
 
-## Raciocínio
+## Reasoning
 
-1. Copia caractere por caractere enquanto `src[i]` não for `'\0'`.
-2. O laço para **sem copiar** o `'\0'`. Por isso a linha `dest[i] = '\0';` depois.
-3. Devolve `dest` (é o que a `strcpy` padrão faz; permite encadear: `ft_putstr(ft_strcpy(buf, "oi"))`).
+1. It copies character by character while `src[i]` isn't `'\0'`.
+2. The loop stops **without copying** the `'\0'`. That's why there's a `dest[i] = '\0';` line afterwards.
+3. It returns `dest` (that's what the standard `strcpy` does; it lets you chain calls: `ft_putstr(ft_strcpy(buf, "oi"))`).
 
-## Erros comuns
+## Common mistakes
 
-- **Esquecer o `'\0'` final.** É o erro mais clássico. O teste deste repositório enche o buffer de `X` antes, para o erro aparecer: sem o `'\0'`, a saída vira `OlaXXXXXXXX...`.
-- Devolver `src` ou não devolver nada.
-- Testar com um literal como destino (`ft_strcpy("abc", "x")`): segfault, porque literais são só-leitura.
+- **Forgetting the final `'\0'`.** The most classic mistake. This repository's test fills the buffer with `X` beforehand so the error shows: without the `'\0'`, the output becomes `OlaXXXXXXXX...`.
+- Returning `src`, or returning nothing.
+- Testing with a literal as the destination (`ft_strcpy("abc", "x")`): segfault, because literals are read-only.
 
-## Casos extremos
+## Edge cases
 
-- `src` vazio: o laço não roda e `dest[0] = '\0'`. Correto.
-- `dest` menor que `src`: estouro de buffer. A função não tem como saber o tamanho de `dest` (é por isso que existe `strlcpy`, que você pode encontrar mais adiante).
-- `NULL`: segfault (igual à padrão).
+- Empty `src`: the loop doesn't run and `dest[0] = '\0'`. Correct.
+- `dest` smaller than `src`: buffer overflow. The function has no way to know the size of `dest` (that's why `strlcpy` exists, which you may come across later).
+- `NULL`: segfault (same as the standard one).
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_strcpy

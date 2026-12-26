@@ -1,14 +1,14 @@
-# Aula 06 — Funções, escopo e passagem por valor
+# Lesson 06 — Functions, scope and pass by value
 
-⏱️ ~7 minutos · Arquivo: [`por_valor.c`](por_valor.c)
+⏱️ ~7 minutes · File: [`por_valor.c`](por_valor.c)
 
-## Sintaxe
+## Syntax
 
 ```c
-tipo_de_retorno	nome(tipo_param1 p1, tipo_param2 p2)
+return_type	name(param1_type p1, param2_type p2)
 {
 	...
-	return (valor);
+	return (value);
 }
 ```
 
@@ -18,36 +18,38 @@ int	dobro(int x)
 	return (x * 2);
 }
 
-void	diz_oi(void)        /* void = não devolve nada */
+void	diz_oi(void)        /* void = returns nothing */
 {
 	write(1, "oi\n", 3);
 }
 ```
 
-Tudo é tipado: retorno e parâmetros. Funções `void` usam `return ;` (sem valor) se precisarem sair antes do fim.
+(`dobro` = "double"; `diz_oi` = "says hi".)
 
-Regras da convenção para funções: no máximo **25 linhas** no corpo, **4 parâmetros**, **5 funções por arquivo**. Neste material, use o prefixo `ft_` nas funções de exercício.
+Everything is typed: the return value and the parameters. `void` functions use `return ;` (with no value) if they need to leave before the end.
 
-## Escopo: cada função tem as suas variáveis
+Style guide rules for functions: at most **25 lines** in the body, **4 parameters**, **5 functions per file**. In this material, use the `ft_` prefix for exercise functions.
 
-Uma variável declarada dentro de uma função **só existe dentro dela**, e só **enquanto ela está rodando**. Quando a função termina, a memória dessas variáveis é liberada automaticamente.
+## Scope: each function has its own variables
 
-Essa memória fica numa região chamada **stack** (pilha):
+A variable declared inside a function **only exists inside it**, and only **while it is running**. When the function ends, the memory of those variables is freed automatically.
+
+That memory lives in a region called the **stack**:
 
 ```
-   chamada de main()           main chama dobro(5)          dobro terminou
+   main() is called           main calls dobro(5)          dobro finished
 ┌──────────────────┐        ┌──────────────────┐        ┌──────────────────┐
 │ main: n = 5      │        │ main: n = 5      │        │ main: n = 10     │
 └──────────────────┘        ├──────────────────┤        └──────────────────┘
-                            │ dobro: x = 5     │  ← caixa nova, some no fim
+                            │ dobro: x = 5     │  ← new box, gone at the end
                             └──────────────────┘
 ```
 
-> ⚠️ Consequência importante: **nunca devolva o endereço de uma variável local**. Depois do `return`, aquela caixa não existe mais (volta na aula 09).
+> ⚠️ Important consequence: **never return the address of a local variable**. After the `return`, that box no longer exists (this comes back in lesson 09).
 
-## Passagem por valor: a função recebe uma CÓPIA
+## Pass by value: the function gets a COPY
 
-Em C, **todo** argumento é passado por valor. A função recebe uma cópia; mexer nela não muda a variável original.
+In C, **every** argument is passed by value. The function gets a copy; changing it doesn't change the original variable.
 
 ```bash
 cc -Wall -Wextra -Werror por_valor.c ../util/ft_util.c && ./a.out
@@ -59,55 +61,57 @@ na main, n continua = 5
 usando o retorno: n = dobro(n) = 10
 ```
 
+(The three lines read: "inside tenta_mudar, x = 100", "in main, n is still = 5", "using the return value: n = dobro(n) = 10".)
+
 ```
 main                          tenta_mudar
-┌─────────┐   copia o 5     ┌─────────┐
+┌─────────┐   copies the 5    ┌─────────┐
 │ n = 5   │ ──────────────> │ x = 5   │   x = 100  →  │ x = 100 │
 └─────────┘                 └─────────┘
-     ↑ n não foi tocado
+     ↑ n was not touched
 ```
 
-Então, como uma função altera uma variável de quem chamou? Duas saídas:
+So how does a function change a variable that belongs to its caller? Two ways:
 
-1. **Devolver** o novo valor (`n = dobro(n);`).
-2. Passar o **endereço** da variável (um ponteiro). Aí a cópia é do endereço, e com ele dá para mexer no original. Isso é a aula 08 (`ft_swap`).
+1. **Return** the new value (`n = dobro(n);`).
+2. Pass the variable's **address** (a pointer). Then what gets copied is the address, and with it you can reach the original. That's lesson 08 (`ft_swap`).
 
-> 💡 Analogia: passar por valor é mandar uma **fotocópia** de um documento. A pessoa pode rabiscar a cópia à vontade; o seu original fica intacto. Passar um ponteiro é mandar o **endereço da sua casa**: aí ela pode ir lá e mudar os móveis.
+> 💡 Analogy: passing by value is sending a **photocopy** of a document. The person can scribble on the copy as much as they like; your original stays intact. Passing a pointer is sending your **home address**: now they can go there and move the furniture.
 
-## E arrays? Também é por valor?
+## What about arrays? Are they passed by value too?
 
-Sim, mas o que é copiado é o **endereço** do primeiro elemento, não o array inteiro. Por isso uma função consegue alterar o conteúdo de uma string recebida (como `ft_strcpy`). Você vai entender por que na aula 07.
+Yes, but what gets copied is the **address** of the first element, not the whole array. That's why a function can change the contents of a string it receives (like `ft_strcpy`). You'll see why in lesson 07.
 
-## Funções `static`
+## `static` functions
 
-Você pode ver `static void	ft_aux(...)`. `static` numa função significa "visível só dentro deste arquivo". É útil para auxiliares, e evita conflito de nomes com outros arquivos.
+You may see `static void	ft_aux(...)`. On a function, `static` means "visible only inside this file". It's useful for helpers, and avoids name clashes with other files.
 
-## É normal estranhar
+## It's normal to find this odd
 
-Em Python, listas e objetos parecem "passados por referência". Em C, nada é por referência de forma automática. Se algo mudou fora da função, foi porque um endereço foi passado. Isso é bom: dá para saber olhando a assinatura.
+In Python, lists and objects seem to be "passed by reference". In C, nothing is automatically by reference. If something changed outside the function, it's because an address was passed. That's good: you can tell by looking at the signature.
 
-## Mini-exercício
+## Mini exercise
 
-Escreva `int	ft_max(int a, int b)` que devolve o maior. Depois `void	ft_print_max(int a, int b)` que imprime o maior usando `ft_max` e `ft_putnbr` (de `../util`). Respeite o limite de 25 linhas e declare tudo no início.
+Write `int	ft_max(int a, int b)`, which returns the larger one. Then `void	ft_print_max(int a, int b)`, which prints the larger one using `ft_max` and `ft_putnbr` (from `../util`). Respect the 25-line limit and declare everything at the top.
 
-## Perguntas de fixação
+## Check yourself
 
-1. O que acontece com as variáveis locais quando a função retorna?
-2. Por que `tenta_mudar(n)` não altera `n`?
-3. Quais as duas formas de uma função "mudar" um valor de quem chamou?
-4. Por que devolver o endereço de uma variável local é um erro?
-5. O que `static` faz numa função?
+1. What happens to local variables when the function returns?
+2. Why doesn't `tenta_mudar(n)` change `n`?
+3. What are the two ways for a function to "change" a value that belongs to its caller?
+4. Why is returning the address of a local variable a mistake?
+5. What does `static` do on a function?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Deixam de existir: o espaço delas na stack é liberado.
-2. Porque `tenta_mudar` recebe uma cópia do valor de `n`, numa variável própria (`x`).
-3. Devolver o novo valor com `return`, ou receber um ponteiro para a variável e alterar através dele.
-4. Porque a variável deixa de existir quando a função termina; o endereço passa a apontar para memória que será reutilizada.
-5. Restringe a visibilidade da função ao arquivo onde ela foi definida.
+1. They cease to exist: their space on the stack is freed.
+2. Because `tenta_mudar` ("tries to change") gets a copy of the value of `n`, in a variable of its own (`x`).
+3. Returning the new value with `return`, or receiving a pointer to the variable and changing it through that pointer.
+4. Because the variable ceases to exist when the function ends; the address now points to memory that will be reused.
+5. It restricts the function's visibility to the file where it was defined.
 
-Mini-exercício:
+Mini exercise:
 ```c
 #include "../util/ft_util.h"
 
@@ -136,6 +140,6 @@ int	main(void)
 cc -Wall -Wextra -Werror arquivo.c ../util/ft_util.c && ./a.out
 ```
 
-`ft_max` vem antes de `ft_print_max` no arquivo porque é usada por ela (aula 02).
+`ft_max` comes before `ft_print_max` in the file because the latter uses it (lesson 02).
 
 </details>

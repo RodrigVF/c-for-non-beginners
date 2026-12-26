@@ -1,9 +1,9 @@
-# Licença do conteúdo (textos)
+# Content license (texts)
 
-Os **textos** deste repositório (aulas, enunciados, explicações das respostas e demais arquivos `.md`) estão sob a licença **Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)**.
+The **texts** in this repository (lessons, exercise descriptions, answer explanations and other `.md` files) are under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
 
-Você pode copiar, adaptar e redistribuir, inclusive para fins comerciais, desde que **dê o crédito** (cite "c-for-non-beginners" e o link do repositório) e indique se fez alterações.
+You may copy, adapt and redistribute them, even commercially, as long as you **give credit** (mention "c-for-non-beginners" and the repository link) and say whether you made changes.
 
-Texto completo da licença: https://creativecommons.org/licenses/by/4.0/legalcode.pt
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode.en
 
-O **código** (arquivos `.c`, `.h`, `.sh`, `.py`, `.js`, `.css`, `.html`) está sob a licença MIT, no arquivo [`LICENSE`](LICENSE).
+The **code** (`.c`, `.h`, `.sh`, `.py`, `.js`, `.css`, `.html` files) is under the MIT license, in the [`LICENSE`](LICENSE) file.

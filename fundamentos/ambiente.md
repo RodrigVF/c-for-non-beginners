@@ -1,32 +1,32 @@
-# Preparar o ambiente
+# Set up your environment
 
-Uma vez só, antes da primeira aula. Leva uns 5 minutos.
+Just once, before the first lesson. It takes about 5 minutes.
 
-## Instalar as ferramentas (Ubuntu ou WSL)
+## Installing the tools (Ubuntu or WSL)
 
 ```bash
 sudo apt update
 sudo apt install build-essential valgrind gdb manpages-dev git
 ```
 
-- `build-essential` traz o `cc` e o `make`.
-- `valgrind` encontra leaks (aula 09).
-- `gdb` segue o programa linha por linha (aula 15).
-- `manpages-dev` traz as seções 2 e 3 do `man` (`man 2 write`, `man 3 malloc`).
+- `build-essential` brings `cc` and `make`.
+- `valgrind` finds leaks (lesson 09).
+- `gdb` follows the program line by line (lesson 15).
+- `manpages-dev` brings sections 2 and 3 of `man` (`man 2 write`, `man 3 malloc`).
 
 ## Editor
 
-**VS Code:** instale a extensão **WSL** no Windows, entre na pasta pelo terminal do Ubuntu e rode `code .`. A pasta [`.vscode/`](../.vscode/settings.json), na raiz do repositório, já configura tabs de largura 4 (sem espaços) e uma régua na coluna 80.
+**VS Code:** install the **WSL** extension on Windows, go to the folder in the Ubuntu terminal and run `code .`. The [`.vscode/`](../.vscode/settings.json) folder, at the repository root, already sets up tabs of width 4 (no spaces) and a ruler at column 80.
 
-> 💡 Guarde seus arquivos **dentro do Linux** (`~/...`), não em `/mnt/c/...`. No disco do Windows, as permissões de arquivo não funcionam direito, e os exercícios de shell dependem delas.
+> 💡 Keep your files **inside Linux** (`~/...`), not in `/mnt/c/...`. On the Windows disk, file permissions don't work properly, and the shell exercises depend on them.
 
-## Conferindo
+## Checking
 
 ```bash
 cc --version && valgrind --version && gdb --version | head -1
 ```
 
-Se os três comandos mostram uma versão, está tudo pronto. Depois, baixe o material:
+If all three commands show a version, you're ready. Then download the material:
 
 ```bash
 git clone https://github.com/RodrigVF/c-for-non-beginners.git
@@ -34,5 +34,4 @@ cd c-for-non-beginners/fundamentos
 ./run.sh --lista
 ```
 
-O último comando lista os exercícios que o `run.sh` sabe testar.
-
+The last command lists the exercises that `run.sh` can test.

@@ -1,14 +1,14 @@
-# Aula 05 — `if` e `while` (e como viver sem `for`)
+# Lesson 05 — `if` and `while` (and how to live without `for`)
 
-⏱️ ~6 minutos · Arquivos: [`tabuada.c`](tabuada.c), [`grade.c`](grade.c)
+⏱️ ~6 minutes · Files: [`tabuada.c`](tabuada.c), [`grade.c`](grade.c)
 
-## A ideia central
+## The core idea
 
-C tem `if`, `else`, `while`, `for`, `do...while` e `switch`. A **convenção deste material proíbe** `for`, `do...while`, `switch`, `goto` e o ternário (`? :`). Sobra `if`, `else` e `while`.
+C has `if`, `else`, `while`, `for`, `do...while` and `switch`. **This material's style guide forbids** `for`, `do...while`, `switch`, `goto` and the ternary (`? :`). That leaves `if`, `else` and `while`.
 
-Por que proibir? Para padronizar e forçar você a escrever o laço "por extenso". Com `while`, a inicialização, a condição e o incremento ficam visíveis em linhas separadas, e fica mais fácil de ler e de achar erros.
+Why forbid them? For uniformity, and to make you write the loop "in full". With `while`, the initialization, condition and increment sit on separate lines, which makes the loop easier to read and mistakes easier to find.
 
-## Sintaxe do `if`
+## `if` syntax
 
 ```c
 if (n < 0)
@@ -19,62 +19,62 @@ else
 	write(1, "P", 1);
 ```
 
-- Os parênteses na condição são **obrigatórios** (da linguagem).
-- Sem chaves, o `if` controla **só a próxima instrução**. Com mais de uma, use `{ }`.
+- The parentheses around the condition are **mandatory** (language rule).
+- Without braces, `if` controls **only the next statement**. For more than one, use `{ }`.
 
-> ⚠️ Pegadinha clássica:
+> ⚠️ Classic trap:
 > ```c
 > if (x > 0)
 > 	a = 1;
-> 	b = 2;      /* NÃO está dentro do if! A indentação engana. */
+> 	b = 2;      /* NOT inside the if! The indentation is misleading. */
 > ```
 
-## Sintaxe do `while`
+## `while` syntax
 
 ```c
-while (condicao)
+while (condition)
 {
 	...
 }
 ```
 
-## Convertendo qualquer `for` em `while`
+## Converting any `for` into a `while`
 
-Um `for` tem 3 partes. Você só redistribui:
+A `for` has 3 parts. You just move them around:
 
 ```c
-/* com for (fora da convenção deste material) */
+/* with for (not allowed by this style guide) */
 for (i = 0; i < 10; i++)
 {
-	corpo;
+	body;
 }
 
-/* com while (convenção) */
-i = 0;                  /* 1. inicialização: antes */
-while (i < 10)          /* 2. condição: no while */
+/* with while (style guide) */
+i = 0;                  /* 1. initialization: before */
+while (i < 10)          /* 2. condition: in the while */
 {
-	corpo;
-	i++;                /* 3. incremento: última linha do corpo */
+	body;
+	i++;                /* 3. increment: last line of the body */
 }
 ```
 
-> ⚠️ O erro mais comum: esquecer o `i++`. Resultado: **loop infinito**. Se seu programa "travou", aperte `Ctrl+C` e procure o incremento que faltou.
+> ⚠️ The most common mistake: forgetting the `i++`. Result: an **infinite loop**. If your program "froze", press `Ctrl+C` and look for the missing increment.
 
-Veja [`tabuada.c`](tabuada.c):
+See [`tabuada.c`](tabuada.c) (a multiplication table):
 
 ```bash
 cc -Wall -Wextra -Werror tabuada.c ../util/ft_util.c && ./a.out
 ```
 
-## Laços aninhados
+## Nested loops
 
-Com `while`, lembre de **reiniciar** a variável do laço de dentro a cada volta do laço de fora. Veja [`grade.c`](grade.c):
+With `while`, remember to **reset** the inner loop's variable on every pass of the outer loop. See [`grade.c`](grade.c):
 
 ```c
 l = 0;
 while (l < linhas)
 {
-	c = 0;              /* ← reinicia aqui, dentro do laço de fora */
+	c = 0;              /* ← reset here, inside the outer loop */
 	while (c < colunas)
 	{
 		...
@@ -84,7 +84,9 @@ while (l < linhas)
 }
 ```
 
-Se o `c = 0;` ficasse antes do primeiro `while`, só a primeira linha seria desenhada. No `for` isso era automático; no `while` é responsabilidade sua.
+(`l` is the row, `linhas` = rows, `colunas` = columns.)
+
+If `c = 0;` were before the first `while`, only the first row would be drawn. With `for` this was automatic; with `while` it's your responsibility.
 
 ```bash
 cc -Wall -Wextra -Werror grade.c ../util/ft_util.c && ./a.out
@@ -97,45 +99,45 @@ cc -Wall -Wextra -Werror grade.c ../util/ft_util.c && ./a.out
 .#.#.#.#
 ```
 
-## E o `switch` e o ternário?
+## What about `switch` and the ternary?
 
-Troque por `if / else if / else`. Sempre dá.
+Use `if / else if / else` instead. It always works.
 
 ```c
-/* ternário (proibido) */
-sinal = (n < 0) ? -1 : 1;
+/* ternary (forbidden) */
+sign = (n < 0) ? -1 : 1;
 
-/* convenção */
+/* style guide */
 if (n < 0)
-	sinal = -1;
+	sign = -1;
 else
-	sinal = 1;
+	sign = 1;
 ```
 
-## Limite de 25 linhas
+## The 25-line limit
 
-Com o `while` "gastando" mais linhas, as funções crescem. Quando passar de 25 linhas, **separe em funções auxiliares**. Foi o que fizemos em `tabuada.c` com `linha_da_tabuada`.
+With `while` "spending" more lines, functions grow. When one goes past 25 lines, **split it into helper functions**. That's what we did in `tabuada.c` with `linha_da_tabuada`.
 
-## É normal estranhar
+## It's normal to find this odd
 
-Parece um retrocesso abrir mão do `for`. Em uma semana você vai escrever `while` no automático. E a habilidade de quebrar funções em pedaços menores, forçada pelo limite de 25 linhas, é útil para sempre.
+Giving up `for` feels like a step backwards. Within a week you'll write `while` on autopilot. And the skill of breaking functions into smaller pieces, forced by the 25-line limit, is useful forever.
 
-## Mini-exercício
+## Mini exercise
 
-Escreva com `while` um programa que imprime os números pares de 0 a 20, separados por espaço. Depois, um que desenha um triângulo de `*` com 5 linhas (1 estrela na primeira, 5 na última).
+Using `while`, write a program that prints the even numbers from 0 to 20, separated by spaces. Then one that draws a triangle of `*` with 5 rows (1 star in the first, 5 in the last).
 
-## Perguntas de fixação
+## Check yourself
 
-1. Quais estruturas de controle a convenção permite?
-2. Converta para `while`: `for (i = 10; i > 0; i -= 2) f(i);`
-3. Qual o erro mais comum ao converter `for` em `while`?
-4. Num laço aninhado com `while`, onde fica a reinicialização do contador interno?
-5. Sem chaves, quantas instruções o `if` controla?
+1. Which control structures does the style guide allow?
+2. Convert to `while`: `for (i = 10; i > 0; i -= 2) f(i);`
+3. What's the most common mistake when converting `for` to `while`?
+4. In a nested loop with `while`, where does the inner counter get reset?
+5. Without braces, how many statements does `if` control?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. `if`, `else` (e `else if`) e `while`.
+1. `if`, `else` (and `else if`) and `while`.
 2.
 ```c
 i = 10;
@@ -145,11 +147,11 @@ while (i > 0)
 	i -= 2;
 }
 ```
-3. Esquecer o incremento, o que gera loop infinito.
-4. Dentro do laço externo, logo antes do laço interno.
-5. Só uma (a próxima instrução).
+3. Forgetting the increment, which causes an infinite loop.
+4. Inside the outer loop, right before the inner loop.
+5. Only one (the next statement).
 
-Mini-exercício (as duas partes num arquivo):
+Mini exercise (both parts in one file):
 ```c
 #include "../util/ft_util.h"
 
@@ -198,6 +200,6 @@ int	main(void)
 cc -Wall -Wextra -Werror arquivo.c ../util/ft_util.c && ./a.out
 ```
 
-No triângulo, o laço de dentro vai até `l` (o número da linha): a linha 1 tem 1 estrela, a linha 5 tem 5.
+In the triangle, the inner loop goes up to `l` (the row number): row 1 has 1 star, row 5 has 5.
 
 </details>

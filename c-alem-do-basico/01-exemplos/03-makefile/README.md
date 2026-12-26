@@ -1,18 +1,18 @@
 # 03 — `Makefile`
 
-⏱️ ~8 minutos · Arquivos: [`Makefile`](exemplo/Makefile), [`ft.h`](exemplo/ft.h), [`ft_soma.c`](exemplo/ft_soma.c), [`main.c`](exemplo/main.c)
+⏱️ ~8 minutes · Files: [`Makefile`](exemplo/Makefile), [`ft.h`](exemplo/ft.h), [`ft_soma.c`](exemplo/ft_soma.c), [`main.c`](exemplo/main.c)
 
-## A ideia central
+## The core idea
 
-Com 3 arquivos, digitar o `cc` na mão é tranquilo. Com 30, não. E recompilar os 30 porque você mudou 1 desperdiça tempo.
+With 3 files, typing the `cc` command by hand is fine. With 30, it isn't. And recompiling all 30 because you changed 1 wastes time.
 
-O `make` resolve as duas coisas. Ele lê um arquivo chamado `Makefile` com **receitas**: o que construir, a partir de quê, e com qual comando. E só refaz o que ficou desatualizado.
+`make` solves both problems. It reads a file called `Makefile` with **recipes**: what to build, from what, and with which command. And it only rebuilds what is out of date.
 
-> 💡 Analogia: uma receita de bolo que sabe quais ingredientes você trocou. Trocou só o recheio? Ele refaz o recheio e monta de novo, sem assar a massa outra vez.
+> 💡 Analogy: a cake recipe that knows which ingredients you changed. Only changed the filling? It redoes the filling and reassembles the cake, without baking the base again.
 
-## Compilar em duas etapas: `.c` → `.o` → programa
+## Compiling in two steps: `.c` → `.o` → program
 
-Lembra das etapas da [aula 02 de Fundamentos de C](../../../fundamentos/01-exemplos/02-compilacao/)? O `make` usa isso:
+Remember the stages from [lesson 02 of C Fundamentals](../../../fundamentos/01-exemplos/02-compilacao/)? `make` uses them:
 
 ```
 main.c ──cc -c──> main.o ──┐
@@ -20,9 +20,9 @@ main.c ──cc -c──> main.o ──┐
 ft_soma.c ─cc -c─> ft_soma.o ┘
 ```
 
-Cada `.c` vira um `.o` (código de máquina com "buracos"). No fim, o linker junta os `.o`. Se só `ft_soma.c` mudou, só `ft_soma.o` precisa ser refeito.
+Each `.c` becomes a `.o` (machine code with "holes"). At the end, the linker joins the `.o` files. If only `ft_soma.c` changed, only `ft_soma.o` needs to be rebuilt.
 
-## O Makefile do exemplo
+## The example's Makefile
 
 ```make
 NAME	= calculadora
@@ -50,28 +50,28 @@ re: fclean all
 .PHONY: all clean fclean re
 ```
 
-Lendo por partes:
+Reading it piece by piece:
 
-- **Variáveis** (`NAME = ...`) e uso com `$(NAME)`. `$(SRCS:.c=.o)` troca `.c` por `.o` em cada nome: `main.o ft_soma.o`.
-- **Regra** = `alvo: dependências`, e embaixo o comando. Ex.: `calculadora` depende dos `.o` e é feita juntando-os.
-- `%.o: %.c ft.h` é uma regra genérica: "qualquer `.o` sai do `.c` de mesmo nome". Ter `ft.h` na lista faz tudo recompilar se o header mudar.
-- `$<` é a primeira dependência (o `.c`) e `$@` é o alvo (o `.o`).
-- `.PHONY` avisa que `clean`, `re` etc. são nomes de ações, não de arquivos.
+- **Variables** (`NAME = ...`), used as `$(NAME)`. `$(SRCS:.c=.o)` replaces `.c` with `.o` in each name: `main.o ft_soma.o`.
+- **Rule** = `target: dependencies`, with the command below it. E.g. `calculadora` depends on the `.o` files and is made by joining them.
+- `%.o: %.c ft.h` is a generic rule: "any `.o` comes from the `.c` with the same name". Having `ft.h` in the list makes everything recompile if the header changes.
+- `$<` is the first dependency (the `.c`) and `$@` is the target (the `.o`).
+- `.PHONY` says that `clean`, `re` etc. are names of actions, not of files.
 
-> ⚠️ A linha do comando começa com **tab**, nunca com espaços. Com espaços, o erro é `missing separator`. É o erro de `Makefile` mais comum.
+> ⚠️ The command line starts with a **tab**, never with spaces. With spaces, the error is `missing separator`. It's the most common `Makefile` mistake.
 
-## As regras de costume
+## The usual rules
 
-| Regra | Faz |
+| Rule | Does |
 |---|---|
-| `all` (ou só `make`) | compila o programa |
-| `clean` | apaga os `.o` |
-| `fclean` | `clean` + apaga o programa |
-| `re` | `fclean` + `all`: recompila do zero |
+| `all` (or just `make`) | compiles the program |
+| `clean` | deletes the `.o` files |
+| `fclean` | `clean` + deletes the program |
+| `re` | `fclean` + `all`: recompiles from scratch |
 
-É comum que projetos exijam essas regras e que o `make` não recompile nada sem necessidade (recompilar à toa é chamado de *relink*).
+Projects often require these rules, and also that `make` doesn't recompile anything unnecessarily (rebuilding for no reason is called a *relink*).
 
-## Vendo funcionar
+## Seeing it work
 
 ```bash
 cd exemplo
@@ -84,13 +84,13 @@ cc -Wall -Wextra -Werror -c ft_soma.c -o ft_soma.o
 cc -Wall -Wextra -Werror main.o ft_soma.o -o calculadora
 ```
 
-Rode de novo, sem mudar nada:
+Run it again, without changing anything:
 
 ```
 make: Nothing to be done for 'all'.
 ```
 
-Agora "mexa" em um arquivo só (o `touch` atualiza a data dele) e rode de novo:
+Now "touch" just one file (`touch` updates its date) and run it again:
 
 ```bash
 touch ft_soma.c
@@ -104,53 +104,53 @@ cc -Wall -Wextra -Werror main.o ft_soma.o -o calculadora
 42
 ```
 
-O `main.c` **não** foi recompilado. O `make` compara as datas: se o alvo é mais novo que todas as dependências, ele está em dia.
+`main.c` was **not** recompiled. `make` compares the dates: if the target is newer than all its dependencies, it's up to date.
 
-Para limpar:
+To clean up:
 
 ```bash
-make clean    # some main.o e ft_soma.o
-make fclean   # some também a calculadora
+make clean    # removes main.o and ft_soma.o
+make fclean   # also removes calculadora
 ```
 
-## É normal estranhar
+## It's normal to find this odd
 
-A sintaxe do `Makefile` é antiga e cheia de símbolos (`$@`, `$<`, `%`). Não decore: copie a estrutura deste exemplo e mude só `NAME` e `SRCS`. Com o tempo, as partes fazem sentido.
+`Makefile` syntax is old and full of symbols (`$@`, `$<`, `%`). Don't memorize it: copy the structure of this example and change only `NAME` and `SRCS`. Over time, the parts make sense.
 
-## Mini-exercício
+## Mini exercise
 
-Adicione ao exemplo um arquivo `ft_sub.c` com `int	ft_sub(int a, int b)` (subtração). O que precisa mudar no `Makefile`? E no `ft.h`? Faça o `main.c` imprimir `ft_sub(ft_soma(2, 40), 2)`.
+Add to the example a file `ft_sub.c` with `int	ft_sub(int a, int b)` (subtraction). What needs to change in the `Makefile`? And in `ft.h`? Make `main.c` print `ft_sub(ft_soma(2, 40), 2)`.
 
-## Perguntas de fixação
+## Check yourself
 
-1. Por que compilar cada `.c` num `.o` separado?
-2. O que `make` faz se nenhum arquivo mudou?
-3. Qual a diferença entre `clean` e `fclean`?
-4. Qual o erro mais comum ao escrever um `Makefile` à mão?
-5. Por que o `ft.h` aparece nas dependências da regra `%.o`?
+1. Why compile each `.c` into a separate `.o`?
+2. What does `make` do if no file has changed?
+3. What's the difference between `clean` and `fclean`?
+4. What's the most common mistake when writing a `Makefile` by hand?
+5. Why does `ft.h` appear in the dependencies of the `%.o` rule?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Para recompilar só o que mudou: os outros `.o` são reaproveitados.
-2. Nada: mostra `Nothing to be done for 'all'`.
-3. `clean` apaga os `.o`; `fclean` apaga os `.o` e o programa final.
-4. Usar espaços em vez de tab antes do comando (`missing separator`).
-5. Para que uma mudança no header (que é colado em todos os `.c`) faça tudo recompilar.
+1. To recompile only what changed: the other `.o` files are reused.
+2. Nothing: it shows `Nothing to be done for 'all'`.
+3. `clean` deletes the `.o` files; `fclean` deletes the `.o` files and the final program.
+4. Using spaces instead of a tab before the command (`missing separator`).
+5. So that a change in the header (which is pasted into every `.c`) makes everything recompile.
 
-Mini-exercício: no `Makefile`, só a lista de fontes muda:
+Mini exercise: in the `Makefile`, only the list of sources changes:
 
 ```make
 SRCS	= main.c ft_soma.c ft_sub.c
 ```
 
-No `ft.h`, um protótipo novo:
+In `ft.h`, a new prototype:
 
 ```c
 int		ft_sub(int a, int b);
 ```
 
-O arquivo novo:
+The new file:
 
 ```c
 #include "ft.h"
@@ -161,6 +161,6 @@ int	ft_sub(int a, int b)
 }
 ```
 
-E no `main.c`: `ft_putnbr(ft_sub(ft_soma(2, 40), 2));`. Rode `make` e depois `./calculadora`: a saída é `40`. O `OBJS` não muda, porque é calculado a partir do `SRCS`.
+And in `main.c`: `ft_putnbr(ft_sub(ft_soma(2, 40), 2));`. Run `make` and then `./calculadora`: the output is `40`. `OBJS` doesn't change, because it's computed from `SRCS`.
 
 </details>

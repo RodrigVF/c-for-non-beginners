@@ -1,6 +1,6 @@
-# Resposta — listas/ex04: ft_lista_libera
+# Answer — lists/ex04: ft_lista_libera
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -21,28 +21,30 @@ void	ft_lista_libera(t_no **lista)
 }
 ```
 
-Arquivo: [`ft_lista_libera.c`](ft_lista_libera.c)
+File: [`ft_lista_libera.c`](ft_lista_libera.c)
 
-## Raciocínio
+(`seguinte` = "following", the next node.)
 
-1. Guarda `seguinte = (*lista)->prox` **antes** do `free`.
-2. Libera o nó atual e avança: `*lista = seguinte`.
-3. Quando o laço acaba, `*lista` já vale `NULL`: quem chamou não fica com um ponteiro para memória liberada.
+## Reasoning
 
-## Erros comuns
+1. It saves `seguinte = (*lista)->prox` **before** the `free`.
+2. It frees the current node and moves on: `*lista = seguinte`.
+3. When the loop ends, `*lista` is already `NULL`: the caller isn't left with a pointer to freed memory.
 
-- `free(*lista); *lista = (*lista)->prox;`: lê um nó já liberado (`Invalid read` no `valgrind`).
-- Liberar só o primeiro nó: os outros vazam.
+## Common mistakes
 
-## Casos extremos
+- `free(*lista); *lista = (*lista)->prox;`: reads a node that was already freed (`Invalid read` in `valgrind`).
+- Freeing only the first node: the others leak.
 
-- Lista vazia → não entra no laço.
-- `lista == NULL` → não faz nada.
+## Edge cases
 
-## Testando
+- Empty list → doesn't enter the loop.
+- `lista == NULL` → does nothing.
+
+## How to test
 
 ```bash
 ./run.sh ft_lista_libera
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

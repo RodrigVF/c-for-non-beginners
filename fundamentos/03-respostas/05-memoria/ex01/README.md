@@ -1,6 +1,6 @@
-# Resposta — memória/ex01: ft_range
+# Answer — memory/ex01: ft_range
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -26,34 +26,34 @@ int	*ft_range(int min, int max)
 }
 ```
 
-Arquivo: [`ft_range.c`](ft_range.c)
+File: [`ft_range.c`](ft_range.c)
 
-## Raciocínio
+## Reasoning
 
-1. Caso inválido primeiro: `min >= max` → `NULL` (antes de alocar, para não vazar).
-2. Quantidade de elementos: `max - min`. Bytes: `sizeof(int) * quantidade`.
-3. **Por que `(long)max - min`?** Com `min = -2147483648` e `max = 2147483647`, a conta `max - min` em `int` estoura. Convertendo um dos lados para `long` antes, a conta toda é feita em `long`.
-4. Preenche avançando o próprio `min` até `max`, e `i` como índice do array. Assim não existe nenhuma conta `min + i` que possa estourar.
+1. Invalid case first: `min >= max` → `NULL` (before allocating, so nothing leaks).
+2. Number of elements: `max - min`. Bytes: `sizeof(int) * count`.
+3. **Why `(long)max - min`?** With `min = -2147483648` and `max = 2147483647`, computing `max - min` in `int` overflows. Converting one side to `long` first makes the whole calculation happen in `long`.
+4. It fills the array by advancing `min` itself up to `max`, with `i` as the array index. That way there's no `min + i` calculation that could overflow.
 
-## Erros comuns
+## Common mistakes
 
-- `malloc(max - min)`: aloca **bytes**, não ints. 4 vezes menos que o necessário: `valgrind` mostra `Invalid write of size 4`.
-- Incluir `max` (`while (min <= max)`): escreve um elemento além do bloco.
-- Alocar antes de testar `min >= max`.
+- `malloc(max - min)`: allocates **bytes**, not ints. 4 times less than needed: `valgrind` shows `Invalid write of size 4`.
+- Including `max` (`while (min <= max)`): writes one element past the block.
+- Allocating before testing `min >= max`.
 
-## Casos extremos
+## Edge cases
 
-- `(5, 5)` e `(5, 0)` → `NULL`.
+- `(5, 5)` and `(5, 0)` → `NULL`.
 - `(5, 6)` → `{5}`.
-- Valores perto de `INT_MIN` → o teste cobre `(-2147483648, -2147483645)`.
+- Values near `INT_MIN` → the test covers `(-2147483648, -2147483645)`.
 
-## Conferindo leaks
+## Checking for leaks
 
 ```bash
 ./run.sh ft_range
 ```
 
-ou, manualmente:
+or, by hand:
 
 ```bash
 cc -Wall -Wextra -Werror -g minha-versao/05-memoria/ex01/ft_range.c testes/ft_range/main.c -o t

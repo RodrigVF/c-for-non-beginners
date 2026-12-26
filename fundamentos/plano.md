@@ -1,53 +1,53 @@
-# Plano de 7 dias
+# 7-day plan
 
-O site organiza o material por **assunto**. Este plano diz **quanto** fazer por dia, para quem quer um ritmo.
+The site organizes the material by **topic**. This plan says **how much** to do per day, for those who want a pace.
 
-Ritmo pensado para **3 a 5 horas por dia**. Se um dia atrasar, não pule: as aulas dependem umas das outras. Os dias 6 e 7 têm folga para recuperar.
+The pace assumes **3 to 5 hours a day**. If you fall behind one day, don't skip: the lessons build on each other. Days 6 and 7 have slack for catching up.
 
-## Dia 1 — O programa, a compilação e o terminal
-- Aulas: [01 Anatomia](01-exemplos/01-anatomia/), [02 Compilação](01-exemplos/02-compilacao/), [03 Tipos](01-exemplos/03-tipos/), [11 Shell](01-exemplos/11-shell/)
-- Exercícios: shell ex00, ex01, ex02 · básico ex00 (`ft_putchar`), ex01, ex02
-- Meta: compilar sem pensar nas flags e navegar no terminal sem mouse.
+## Day 1 — The program, compilation and the terminal
+- Lessons: [01 Anatomy](01-exemplos/01-anatomia/), [02 Compilation](01-exemplos/02-compilacao/), [03 Types](01-exemplos/03-tipos/), [11 Shell](01-exemplos/11-shell/)
+- Exercises: shell ex00, ex01, ex02 · basics ex00 (`ft_putchar`), ex01, ex02
+- Goal: compile without thinking about the flags and get around the terminal without a mouse.
 
-## Dia 2 — Controle de fluxo, funções e git
-- Aulas: [04 Operadores](01-exemplos/04-operadores/), [05 if/while](01-exemplos/05-if-while/), [06 Funções](01-exemplos/06-funcoes/), [12 Git](01-exemplos/12-git/)
-- Exercícios: básico ex03 (`ft_is_negative`), ex04 (`ft_putstr`), ex05 (`ft_strlen`) · shell ex03, ex04
-- Extra: monte o repositório de treino da aula 12 e guarde nele os exercícios do básico, em `ex00/`, `ex01/`...
+## Day 2 — Control flow, functions and git
+- Lessons: [04 Operators](01-exemplos/04-operadores/), [05 if/while](01-exemplos/05-if-while/), [06 Functions](01-exemplos/06-funcoes/), [12 Git](01-exemplos/12-git/)
+- Exercises: basics ex03 (`ft_is_negative`), ex04 (`ft_putstr`), ex05 (`ft_strlen`) · shell ex03, ex04
+- Extra: set up the practice repository from lesson 12 and store the basics exercises in it, in `ex00/`, `ex01/`...
 
-## Dia 3 — Strings e erros
-- Aulas: [07 Arrays e strings](01-exemplos/07-arrays-strings/), [13 Erros](01-exemplos/13-erros/), [10 Recursão](01-exemplos/10-recursao/) (curta; o `ft_putnbr` precisa dela), [15 gdb](01-exemplos/15-gdb/) (o exemplo 1 já dá para fazer; o 2 usa `argv`, da aula 14)
-- Exercícios: básico ex06 (`ft_putnbr`, com INT_MIN) · strings ex00 (`ft_strcpy`), ex03 (`ft_str_is_numeric`)
-- Meta: entender por que toda função de string é "anda até o `'\0'`".
+## Day 3 — Strings and errors
+- Lessons: [07 Arrays and strings](01-exemplos/07-arrays-strings/), [13 Errors](01-exemplos/13-erros/), [10 Recursion](01-exemplos/10-recursao/) (short; `ft_putnbr` needs it), [15 gdb](01-exemplos/15-gdb/) (you can already do example 1; example 2 uses `argv`, from lesson 14)
+- Exercises: basics ex06 (`ft_putnbr`, with INT_MIN) · strings ex00 (`ft_strcpy`), ex03 (`ft_str_is_numeric`)
+- Goal: understand why every string function is "walk until the `'\0'`".
 
-## Dia 4 — Ponteiros (o dia mais importante)
-- Aula: [08 Ponteiros](01-exemplos/08-ponteiros/) (leia duas vezes, desenhe no papel)
-- Exercícios: ponteiros inteiro (`ft_swap`, `ft_div_mod`, `ft_ultimate_div_mod`) · strings ex01 (`ft_strcmp`), ex02 (`ft_strrev`), ex04 (`ft_strcat`)
+## Day 4 — Pointers (the most important day)
+- Lesson: [08 Pointers](01-exemplos/08-ponteiros/) (read it twice, draw on paper)
+- Exercises: all of pointers (`ft_swap`, `ft_div_mod`, `ft_ultimate_div_mod`) · strings ex01 (`ft_strcmp`), ex02 (`ft_strrev`), ex04 (`ft_strcat`)
 
-## Dia 5 — Memória dinâmica + primeiro simulado
-- Aula: [09 malloc/free/valgrind](01-exemplos/09-malloc/)
-- Exercícios: memória inteiro (`ft_strdup`, `ft_range`, `ft_strjoin`)
-- Simulado: [Simulado 01](02-exercicios/simulados/simulado-01.md) (30 min, sem consulta)
+## Day 5 — Dynamic memory + first mock exam
+- Lesson: [09 malloc/free/valgrind](01-exemplos/09-malloc/)
+- Exercises: all of memory (`ft_strdup`, `ft_range`, `ft_strjoin`)
+- Mock exam: [Mock exam 01](02-exercicios/simulados/simulado-01.md) (30 min, no notes)
 
-## Dia 6 — Recursão, programas + segundo simulado
-- Releia a aula [10 Recursão](01-exemplos/10-recursao/) (lida no dia 3)
-- Aula: [14 argc e argv](01-exemplos/14-argc-argv/) (programas que recebem argumentos)
-- Exercícios: recursão inteiro (`ft_factorial`, `ft_power`) · programas inteiro (`ft_show_name`, `ft_show_args`, `ft_rev_args`, `ft_sort_args`)
-- Simulado: [Simulado 02](02-exercicios/simulados/simulado-02.md) (40 min)
-- Refaça, do zero e sem olhar, os exercícios em que você errou até agora.
+## Day 6 — Recursion, programs + second mock exam
+- Reread lesson [10 Recursion](01-exemplos/10-recursao/) (read on day 3)
+- Lesson: [14 argc and argv](01-exemplos/14-argc-argv/) (programs that take arguments)
+- Exercises: all of recursion (`ft_factorial`, `ft_power`) · all of programs (`ft_show_name`, `ft_show_args`, `ft_rev_args`, `ft_sort_args`)
+- Mock exam: [Mock exam 02](02-exercicios/simulados/simulado-02.md) (40 min)
+- Redo, from scratch and without looking, the exercises you got wrong so far.
 
-## Dia 7 — Últimos simulados e revisão
-- Simulados: [Simulado 03](02-exercicios/simulados/simulado-03.md) (45 min) e [Simulado 04](02-exercicios/simulados/simulado-04.md) (40 min, só programas)
-- Refaça de memória, em arquivos novos: `ft_putnbr`, `ft_strcmp`, `ft_strdup`, `ft_strjoin`, `ft_atoi`.
-- Responda de novo as **perguntas de fixação** de todas as aulas, sem abrir as respostas. No site, a **Revisão rápida** junta todas elas em cartões (dá para embaralhar).
-- Rode `./testes/rodar_todos.sh` e deixe tudo verde.
+## Day 7 — Last mock exams and review
+- Mock exams: [Mock exam 03](02-exercicios/simulados/simulado-03.md) (45 min) and [Mock exam 04](02-exercicios/simulados/simulado-04.md) (40 min, programs only)
+- Rewrite from memory, in new files: `ft_putnbr`, `ft_strcmp`, `ft_strdup`, `ft_strjoin`, `ft_atoi`.
+- Answer the **Check yourself** questions from all the lessons again, without opening the answers. On the site, **Quick review** gathers them all into flashcards (you can shuffle them).
+- Run `./testes/rodar_todos.sh` and get everything green.
 
-## Se sobrar tempo
-- [Desafios](02-exercicios/08-desafios/) (`ft_strncmp`, `ft_putnbr_base`, `ft_split`). São mais difíceis e juntam tudo o que você viu.
-- Comece a trilha [C além do básico](../c-alem-do-basico/): headers próprios, `struct` e `Makefile`.
+## If you have time left
+- [Challenges](02-exercicios/08-desafios/) (`ft_strncmp`, `ft_putnbr_base`, `ft_split`). They are harder and combine everything you've seen.
+- Start the [C Beyond the Basics](../c-alem-do-basico/) track: your own headers, `struct` and `Makefile`.
 
-## Dicas de estudo
+## Study tips
 
-- **Leia o enunciado inteiro.** Nome de arquivo e protótipo errados fazem o teste falhar mesmo com a lógica certa.
-- **Teste com seu próprio `main.c`**, com casos extremos, antes de olhar a resposta.
-- **Explique para alguém.** Explicar ponteiros para outra pessoa é a melhor forma de aprender ponteiros.
-- `man` é seu amigo: `man 2 write`, `man 3 malloc`, `man ascii`. Veja os [comandos `man` úteis para C](02-exercicios/comandos-man.md).
+- **Read the whole exercise.** A wrong file name or prototype makes the test fail even if the logic is right.
+- **Test with your own `main.c`**, with edge cases, before looking at the answer.
+- **Explain it to someone.** Explaining pointers to another person is the best way to learn pointers.
+- `man` is your friend: `man 2 write`, `man 3 malloc`, `man ascii`. See the [useful `man` commands for C](02-exercicios/comandos-man.md).

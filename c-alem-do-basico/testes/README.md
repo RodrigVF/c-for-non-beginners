@@ -1,43 +1,45 @@
-# testes/
+# testes/ (tests)
 
-Uma pasta por exercício. Estes arquivos **não fazem parte das suas soluções**: eles só existem para testar.
+One folder per exercise. These files **are not part of your solutions**: they only exist for testing.
 
 ```
 testes/ft_lista_novo/
-├── main.c          ← chama a sua função com vários casos (pode usar printf)
-└── esperado.txt    ← a saída correta, byte a byte
+├── main.c          ← calls your function with several cases (may use printf)
+└── esperado.txt    ← the correct output, byte by byte
 ```
 
-Cada `main.c` monta as listas e as árvores com funções próprias (`no`, `monta`, `mostra`, `solta`). Assim, cada exercício pode ser testado sozinho: o teste de `ft_lista_inverte` funciona mesmo que o seu `ft_lista_add_fim` ainda não esteja pronto.
+Each `main.c` builds the lists and trees with its own functions (`no`, `monta`, `mostra`, `solta`: node, build, show, release). That way, each exercise can be tested on its own: the `ft_lista_inverte` test works even if your `ft_lista_add_fim` isn't ready yet.
 
-## Como as estruturas aparecem na saída
+## How the structures appear in the output
 
-- Lista: `1 -> 2 -> 3 -> NULL`. A lista vazia é só `NULL`.
-- Árvore: `50(30(20 40) 70)`. Cada nó é escrito como `valor(esquerda direita)`; uma folha é só o valor, e um filho que não existe aparece como `.`. Exemplo: `10(. 20)` é o 10 com só um filho, o 20, à direita.
+- List: `1 -> 2 -> 3 -> NULL`. The empty list is just `NULL`.
+- Tree: `50(30(20 40) 70)`. Each node is written as `value(left right)`; a leaf is just the value, and a missing child appears as `.`. Example: `10(. 20)` is 10 with only one child, 20, on the right.
 
-## Rodando
+## Running
 
 ```bash
-./run.sh ft_lista_novo                  # sua versão (minha-versao/)
-./run.sh ft_lista_novo --resposta       # versão de 03-respostas/
-./testes/rodar_todos.sh                 # todos, sua versão
-./testes/rodar_todos.sh --resposta      # todos, respostas
-./run.sh --lista                        # nomes disponíveis
+./run.sh ft_lista_novo                  # your version (minha-versao/)
+./run.sh ft_lista_novo --resposta       # version from 03-respostas/
+./testes/rodar_todos.sh                 # all, your version
+./testes/rodar_todos.sh --resposta      # all, answers
+./run.sh --lista                        # available names
 ```
 
-O que o `run.sh` confere, em ordem:
+What `run.sh` checks, in order:
 
-1. Acha o arquivo (`ft_lista_novo.c`) em `minha-versao/`.
-2. Compila com `cc -Wall -Wextra -Werror -g -I include` junto com `testes/ft_lista_novo/main.c`. O `-I include` é o que faz o `#include "lista.h"` funcionar.
-3. Roda (com limite de 5 segundos, para pegar loop infinito) e detecta *segmentation fault*.
-4. Compara a saída com `esperado.txt` e mostra a diferença (`-` esperado, `+` sua saída).
-5. Roda o `valgrind` em **todos** os exercícios, e não só nos que chamam `malloc`: um `ft_lista_libera` que esquece nós ou um `ft_lista_remove_valor` sem `free` só aparecem aqui.
+1. Finds the file (`ft_lista_novo.c`) in `minha-versao/`.
+2. Compiles with `cc -Wall -Wextra -Werror -g -I include` together with `testes/ft_lista_novo/main.c`. The `-I include` is what makes `#include "lista.h"` work.
+3. Runs it (with a 5-second limit, to catch infinite loops) and detects a *segmentation fault*.
+4. Compares the output with `esperado.txt` and shows the difference (`-` expected, `+` your output).
+5. Runs `valgrind` on **every** exercise, not only those that call `malloc`: an `ft_lista_libera` that forgets nodes, or an `ft_lista_remove_valor` without `free`, only shows up here.
 
-## Lendo o erro do `valgrind`
+The script's messages are in Portuguese: `OK` means it passed, `ERRO` means it failed and `AVISO` is a warning.
 
-| Mensagem | Causa provável |
+## Reading `valgrind` errors
+
+| Message | Likely cause |
 |---|---|
-| `definitely lost` | um nó saiu da lista (ou da árvore) sem `free` |
-| `Invalid read` | leu um campo (`->prox`, `->esq`) de um nó já liberado |
-| `Invalid free` ou `double free` | liberou o mesmo nó duas vezes (ponteiro não zerado depois do `free`) |
-| `Conditional jump ... uninitialised value` | um campo do nó novo ficou sem valor (faltou `= NULL`) |
+| `definitely lost` | a node left the list (or the tree) without a `free` |
+| `Invalid read` | you read a field (`->prox`, `->esq`) of a node already freed |
+| `Invalid free` or `double free` | you freed the same node twice (pointer not set to `NULL` after the `free`) |
+| `Conditional jump ... uninitialised value` | a field of the new node was left without a value (missing `= NULL`) |

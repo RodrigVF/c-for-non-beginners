@@ -1,6 +1,6 @@
-# Resposta — básico/ex02: ft_print_numbers
+# Answer — basics/ex02: ft_print_numbers
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -18,23 +18,23 @@ void	ft_print_numbers(void)
 }
 ```
 
-Arquivo: [`ft_print_numbers.c`](ft_print_numbers.c)
+File: [`ft_print_numbers.c`](ft_print_numbers.c)
 
-## Raciocínio
+## Reasoning
 
-Idêntico ao alfabeto, mas de `'0'` (48) a `'9'` (57). O ponto do exercício é perceber a diferença entre o **caractere** `'0'` e o **número** `0`:
+Identical to the alphabet, but from `'0'` (48) to `'9'` (57). The point of the exercise is to notice the difference between the **character** `'0'` and the **number** `0`:
 
 ```
-'0' → 48 → aparece "0" na tela
- 0  →  0 → caractere nulo, invisível
+'0' → 48 → "0" shows on the screen
+ 0  →  0 → null character, invisible
 ```
 
-## Erros comuns
+## Common mistakes
 
-- `c = 0; while (c <= 9)`: imprime 10 caracteres de controle invisíveis.
-- Usar `int` para `c` com `write(1, &c, 1)`: funciona em máquinas *little-endian* (como a sua) por sorte, porque o byte menos significativo vem primeiro. Use `char`, que é o tipo certo.
+- `c = 0; while (c <= 9)`: prints 10 invisible control characters.
+- Using `int` for `c` with `write(1, &c, 1)`: it works on *little-endian* machines (like yours) by luck, because the least significant byte comes first. Use `char`, which is the right type.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_print_numbers

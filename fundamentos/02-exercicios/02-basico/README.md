@@ -1,27 +1,27 @@
-# Básico — primeiros passos em C
+# Basics — first steps in C
 
-> Antes: aulas [01](../../01-exemplos/01-anatomia/) a [05](../../01-exemplos/05-if-while/). Para o ex06 (`ft_putnbr`), leia também a [aula 10 (recursão)](../../01-exemplos/10-recursao/).
+> Before this: lessons [01](../../01-exemplos/01-anatomia/) to [05](../../01-exemplos/05-if-while/). For ex06 (`ft_putnbr`), also read [lesson 10 (recursion)](../../01-exemplos/10-recursao/).
 
-Regras gerais (valem para todos os módulos de C):
-- Compilação com `cc -Wall -Wextra -Werror`.
-- O código segue a convenção de estilo do material (veja o README da trilha).
-- **Não escreva `main`.** Seu arquivo contém só a(s) função(ões).
-- Use apenas as *funções permitidas*. Nada de `printf`.
-- Teste com `./run.sh <nome_da_funcao>`.
-- Travou, e o resultado sai errado sem você entender por quê? Escreva um `main` de teste **separado** (fora de `minha-versao/`), compile com `-g` e siga a função linha por linha no `gdb -tui`: veja a [aula 15](../../01-exemplos/15-gdb/).
+General rules (they apply to every C module):
+- Compiled with `cc -Wall -Wextra -Werror`.
+- The code follows this material's style guide (see the track's README).
+- **Don't write a `main`.** Your file contains only the function(s).
+- Use only the *allowed functions*. No `printf`.
+- Test with `./run.sh <function_name>`.
+- Stuck, with a wrong result and no idea why? Write a **separate** test `main` (outside `minha-versao/`), compile with `-g` and follow the function line by line in `gdb -tui`: see [lesson 15](../../01-exemplos/15-gdb/).
 
 ---
 
-## Exercício 00: ft_putchar 🟢
+## Exercise 00: ft_putchar 🟢
 
 ```
-Exercício 00: ft_putchar
-Pasta              : ex00/
-Arquivo            : ft_putchar.c
-Funções permitidas : write
+Exercise 00: ft_putchar
+Folder             : ex00/
+File               : ft_putchar.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre o caractere recebido como parâmetro.
+Write a function that displays the character it receives as a parameter.
 
 ```c
 void	ft_putchar(char c);
@@ -32,24 +32,24 @@ ft_putchar('4'); ft_putchar('2');   →   42
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-`write` precisa de um **endereço**, não do caractere. Como pegar o endereço de `c`? (Aula 08, operador `&`.)
+`write` needs an **address**, not the character. How do you get the address of `c`? (Lesson 08, the `&` operator.)
 
 </details>
 
 ---
 
-## Exercício 01: ft_print_alphabet 🟢
+## Exercise 01: ft_print_alphabet 🟢
 
 ```
-Exercício 01: ft_print_alphabet
-Pasta              : ex01/
-Arquivo            : ft_print_alphabet.c
-Funções permitidas : write
+Exercise 01: ft_print_alphabet
+Folder             : ex01/
+File               : ft_print_alphabet.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre o alfabeto em minúsculas, em ordem crescente, numa única linha, a partir de `a`. Sem quebra de linha no final.
+Write a function that displays the lowercase alphabet, in ascending order, on a single line, starting from `a`. No line break at the end.
 
 ```c
 void	ft_print_alphabet(void);
@@ -60,24 +60,24 @@ abcdefghijklmnopqrstuvwxyz
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-`char` é número (aula 03). Uma variável que começa em `'a'` e vai até `'z'` com `++`.
+`char` is a number (lesson 03). Use a variable that starts at `'a'` and goes up to `'z'` with `++`.
 
 </details>
 
 ---
 
-## Exercício 02: ft_print_numbers 🟢
+## Exercise 02: ft_print_numbers 🟢
 
 ```
-Exercício 02: ft_print_numbers
-Pasta              : ex02/
-Arquivo            : ft_print_numbers.c
-Funções permitidas : write
+Exercise 02: ft_print_numbers
+Folder             : ex02/
+File               : ft_print_numbers.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre todos os dígitos, em ordem crescente, numa única linha. Sem quebra de linha.
+Write a function that displays all the digits, in ascending order, on a single line. No line break.
 
 ```c
 void	ft_print_numbers(void);
@@ -88,24 +88,24 @@ void	ft_print_numbers(void);
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Você quer imprimir o **caractere** `'0'` (código 48), não o número `0` (que é o caractere nulo, invisível).
+You want to print the **character** `'0'` (code 48), not the number `0` (which is the null character, invisible).
 
 </details>
 
 ---
 
-## Exercício 03: ft_is_negative 🟢
+## Exercise 03: ft_is_negative 🟢
 
 ```
-Exercício 03: ft_is_negative
-Pasta              : ex03/
-Arquivo            : ft_is_negative.c
-Funções permitidas : write
+Exercise 03: ft_is_negative
+Folder             : ex03/
+File               : ft_is_negative.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre `N` se o inteiro recebido for negativo, e `P` se for positivo **ou zero**.
+Write a function that displays `N` if the integer it receives is negative, and `P` if it is positive **or zero**.
 
 ```c
 void	ft_is_negative(int n);
@@ -118,24 +118,24 @@ ft_is_negative(42)   →   P
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-`write(1, "N", 1)`: uma string literal já é um endereço. Atenção ao zero.
+`write(1, "N", 1)`: a string literal is already an address. Watch out for zero.
 
 </details>
 
 ---
 
-## Exercício 04: ft_putstr 🟢
+## Exercise 04: ft_putstr 🟢
 
 ```
-Exercício 04: ft_putstr
-Pasta              : ex04/
-Arquivo            : ft_putstr.c
-Funções permitidas : write
+Exercise 04: ft_putstr
+Folder             : ex04/
+File               : ft_putstr.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre, um a um, os caracteres de uma string.
+Write a function that displays the characters of a string, one by one.
 
 ```c
 void	ft_putstr(char *str);
@@ -143,28 +143,28 @@ void	ft_putstr(char *str);
 
 ```
 ft_putstr("Ola, mundo C!")   →   Ola, mundo C!
-ft_putstr("")                →   (nada)
+ft_putstr("")                →   (nothing)
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Percorra até encontrar `'\0'` (aula 07). Desafio extra: faça com **um único** `write`, depois de descobrir o tamanho.
+Walk through it until you find `'\0'` (lesson 07). Extra challenge: do it with **a single** `write`, after finding the length.
 
 </details>
 
 ---
 
-## Exercício 05: ft_strlen 🟢
+## Exercise 05: ft_strlen 🟢
 
 ```
-Exercício 05: ft_strlen
-Pasta              : ex05/
-Arquivo            : ft_strlen.c
-Funções permitidas : nenhuma
+Exercise 05: ft_strlen
+Folder             : ex05/
+File               : ft_strlen.c
+Allowed functions  : none
 ```
 
-Escreva uma função que conte e devolva o número de caracteres de uma string (sem contar o `'\0'`).
+Write a function that counts and returns the number of characters in a string (not counting the `'\0'`).
 
 ```c
 int	ft_strlen(char *str);
@@ -177,24 +177,24 @@ ft_strlen("Ola")   →   3
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-É o mesmo laço do `ft_putstr`, sem o `write`. O índice onde está o `'\0'` é exatamente o tamanho.
+It's the same loop as `ft_putstr`, without the `write`. The index where the `'\0'` sits is exactly the length.
 
 </details>
 
 ---
 
-## Exercício 06: ft_putnbr 🔴
+## Exercise 06: ft_putnbr 🔴
 
 ```
-Exercício 06: ft_putnbr
-Pasta              : ex06/
-Arquivo            : ft_putnbr.c
-Funções permitidas : write
+Exercise 06: ft_putnbr
+Folder             : ex06/
+File               : ft_putnbr.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre o número inteiro recebido. A função deve funcionar para **todos** os valores de `int`, incluindo `-2147483648` e `2147483647`.
+Write a function that displays the integer it receives. The function must work for **all** `int` values, including `-2147483648` and `2147483647`.
 
 ```c
 void	ft_putnbr(int nb);
@@ -208,15 +208,15 @@ ft_putnbr(-2147483648)   →   -2147483648
 ```
 
 <details>
-<summary>Dica 1</summary>
+<summary>Hint 1</summary>
 
-`nb % 10` é o último dígito; `nb / 10` é o número sem ele (aula 04). Os dígitos saem "de trás para frente": recursão (aula 10) resolve a ordem.
+`nb % 10` is the last digit; `nb / 10` is the number without it (lesson 04). The digits come out "backwards": recursion (lesson 10) solves the order.
 
 </details>
 
 <details>
-<summary>Dica 2 (INT_MIN)</summary>
+<summary>Hint 2 (INT_MIN)</summary>
 
-Se `nb` for negativo, a ideia natural é imprimir `-` e fazer `nb = -nb`. Mas `-(-2147483648)` não cabe num `int` (aula 03). Trate esse caso à parte, ou copie o valor para um `long` antes de inverter.
+If `nb` is negative, the natural idea is to print `-` and do `nb = -nb`. But `-(-2147483648)` doesn't fit in an `int` (lesson 03). Handle that case separately, or copy the value to a `long` before negating it.
 
 </details>

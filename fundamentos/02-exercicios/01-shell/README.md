@@ -1,93 +1,93 @@
-# Shell — permissões, scripts e pipes
+# Shell — permissions, scripts and pipes
 
-> Antes: leia a [aula 11](../../01-exemplos/11-shell/).
+> Before this: read [lesson 11](../../01-exemplos/11-shell/).
 
-Regras gerais deste módulo:
-- Cada script começa com `#!/bin/sh`.
-- O script lê da entrada padrão quando o enunciado diz isso. Não peça nomes de arquivo como argumento, a menos que o enunciado peça.
-- Teste com `./run.sh <nome>` (por exemplo, `./run.sh ola`).
+General rules for this module:
+- Every script starts with `#!/bin/sh`.
+- The script reads from standard input when the exercise says so. Don't ask for file names as arguments unless the exercise does.
+- Test with `./run.sh <name>` (for example, `./run.sh ola`).
 
 ---
 
-## Exercício 00: ola 🟢
+## Exercise 00: ola 🟢
 
 ```
-Exercício 00: ola
-Pasta              : ex00/
-Arquivo            : ola.sh
-Funções permitidas : echo
+Exercise 00: ola
+Folder             : ex00/
+File               : ola.sh
+Allowed functions  : echo
 ```
 
-Crie um script `ola.sh` que imprima exatamente:
+Create a script `ola.sh` that prints exactly:
 
 ```
 Ola, mundo C!
 ```
 
-seguido de uma quebra de linha. O arquivo deve ter as permissões `rwxr-xr-x`.
+followed by a line break. The file must have the permissions `rwxr-xr-x`.
 
 ```
 $> ./ola.sh
 Ola, mundo C!
 $> ls -l ola.sh
--rwxr-xr-x 1 voce voce 32 nov 10 10:00 ola.sh
+-rwxr-xr-x 1 you you 32 Nov 10 10:00 ola.sh
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Qual o número de `rwxr-xr-x`? Some 4 (r), 2 (w) e 1 (x) em cada grupo de três.
+What's the number for `rwxr-xr-x`? Add 4 (r), 2 (w) and 1 (x) in each group of three.
 
 </details>
 
 ---
 
-## Exercício 01: permissoes 🟢
+## Exercise 01: permissoes 🟢
 
 ```
-Exercício 01: permissoes
-Pasta              : ex01/
-Arquivo            : permissoes.sh
-Funções permitidas : touch, mkdir, chmod
+Exercise 01: permissoes
+Folder             : ex01/
+File               : permissoes.sh
+Allowed functions  : touch, mkdir, chmod
 ```
 
-Crie um script que, ao ser executado com `sh permissoes.sh` numa pasta vazia, crie nela:
+Create a script that, when run with `sh permissoes.sh` in an empty folder, creates in it:
 
-| Nome | Tipo | Permissões |
+| Name | Type | Permissions |
 |---|---|---|
-| `publico.txt` | arquivo | `rw-r--r--` |
-| `privado.txt` | arquivo | `rw-------` |
-| `script_vazio.sh` | arquivo | `rwxr-xr-x` |
-| `pasta` | diretório | `rwxr-x---` |
+| `publico.txt` | file | `rw-r--r--` |
+| `privado.txt` | file | `rw-------` |
+| `script_vazio.sh` | file | `rwxr-xr-x` |
+| `pasta` | directory | `rwxr-x---` |
 
 ```
 $> sh permissoes.sh
 $> ls -l
-drwxr-x--- 2 voce voce 4096 nov 10 10:00 pasta
--rw------- 1 voce voce    0 nov 10 10:00 privado.txt
--rw-r--r-- 1 voce voce    0 nov 10 10:00 publico.txt
--rwxr-xr-x 1 voce voce    0 nov 10 10:00 script_vazio.sh
+drwxr-x--- 2 you you 4096 Nov 10 10:00 pasta
+-rw------- 1 you you    0 Nov 10 10:00 privado.txt
+-rw-r--r-- 1 you you    0 Nov 10 10:00 publico.txt
+-rwxr-xr-x 1 you you    0 Nov 10 10:00 script_vazio.sh
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-`touch` aceita vários nomes de uma vez. Lembre que as permissões iniciais dependem do `umask` do sistema; por isso use `chmod` em **todos**, inclusive nos que parecem já estar certos.
+`touch` accepts several names at once. Remember that the initial permissions depend on the system's `umask`; so use `chmod` on **all of them**, even the ones that already look right.
 
 </details>
 
 ---
 
-## Exercício 02: conta_erros 🟡
+## Exercise 02: conta_erros 🟡
 
 ```
-Exercício 02: conta_erros
-Pasta              : ex02/
-Arquivo            : conta_erros.sh
-Funções permitidas : grep
+Exercise 02: conta_erros
+Folder             : ex02/
+File               : conta_erros.sh
+Allowed functions  : grep
 ```
 
-Crie um script que leia um texto da **entrada padrão** e imprima quantas linhas contêm a palavra `ERRO` (exatamente em maiúsculas, em qualquer posição da linha). Se nenhuma linha contiver, imprima `0`.
+Create a script that reads text from **standard input** and prints how many lines contain the word `ERRO` (exactly in uppercase, anywhere in the line). If no line contains it, print `0`.
 
 ```
 $> cat log.txt
@@ -102,24 +102,24 @@ $> echo "tudo certo" | sh conta_erros.sh
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-`grep` lê da entrada padrão quando você não passa nenhum arquivo. Veja as opções de contagem em `man grep`.
+`grep` reads from standard input when you don't pass it a file. Look at the counting options in `man grep`.
 
 </details>
 
 ---
 
-## Exercício 03: lista_c 🟡
+## Exercise 03: lista_c 🟡
 
 ```
-Exercício 03: lista_c
-Pasta              : ex03/
-Arquivo            : lista_c.sh
-Funções permitidas : ls, grep, sed, cut, sort, find
+Exercise 03: lista_c
+Folder             : ex03/
+File               : lista_c.sh
+Allowed functions  : ls, grep, sed, cut, sort, find
 ```
 
-Crie um script que liste, um por linha e em ordem alfabética, os nomes dos arquivos **da pasta atual** (sem entrar em subpastas) que terminam em `.c`, **sem** a extensão `.c`.
+Create a script that lists, one per line and in alphabetical order, the names of the files **in the current folder** (without entering subfolders) that end in `.c`, **without** the `.c` extension.
 
 ```
 $> ls
@@ -130,33 +130,33 @@ ft_strlen
 main
 ```
 
-`velho.c.bak` **não** termina em `.c`. O conteúdo de `sub/` não deve aparecer.
+`velho.c.bak` does **not** end in `.c`. The contents of `sub/` must not appear.
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Em `grep`, o `.` significa "qualquer caractere" e o `$` significa "fim da linha". Para um ponto literal, use `\.`. Para remover um trecho do fim, procure o comando `s/.../.../` do `sed`.
+In `grep`, `.` means "any character" and `$` means "end of line". For a literal dot, use `\.`. To remove something from the end, look up `sed`'s `s/.../.../` command.
 
 </details>
 
 ---
 
-## Exercício 04: usuarios 🔴
+## Exercise 04: usuarios 🔴
 
 ```
-Exercício 04: usuarios
-Pasta              : ex04/
-Arquivo            : usuarios.sh
-Funções permitidas : grep, cut, sort
+Exercise 04: usuarios
+Folder             : ex04/
+File               : usuarios.sh
+Allowed functions  : grep, cut, sort
 ```
 
-O script recebe pela entrada padrão linhas no formato do arquivo `/etc/passwd`:
+The script receives on standard input lines in the format of the `/etc/passwd` file:
 
 ```
 login:x:uid:gid:info:home:shell
 ```
 
-Imprima, um por linha e em ordem alfabética, o **login** de cada usuário cujo shell é **exatamente** `/bin/bash`.
+Print, one per line and in alphabetical order, the **login** of each user whose shell is **exactly** `/bin/bash`.
 
 ```
 $> cat contas.txt
@@ -171,11 +171,11 @@ root
 zelia
 ```
 
-`carla` não aparece: o shell dela não é exatamente `/bin/bash`.
+`carla` doesn't appear: their shell is not exactly `/bin/bash`.
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Três comandos ligados por pipes: um filtra as linhas (atenção ao fim da linha), outro recorta a primeira coluna (o separador é `:`), o último ordena.
+Three commands connected by pipes: one filters the lines (watch the end of the line), another cuts out the first column (the separator is `:`), the last one sorts.
 
 </details>

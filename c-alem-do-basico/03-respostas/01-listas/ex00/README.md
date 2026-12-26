@@ -1,6 +1,6 @@
-# Resposta — listas/ex00: ft_lista_novo
+# Answer — lists/ex00: ft_lista_novo
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -19,27 +19,27 @@ t_no	*ft_lista_novo(int valor)
 }
 ```
 
-Arquivo: [`ft_lista_novo.c`](ft_lista_novo.c)
+File: [`ft_lista_novo.c`](ft_lista_novo.c)
 
-## Raciocínio
+## Reasoning
 
-1. Um nó é uma `t_no` inteira, então o tamanho é `sizeof(t_no)` (não `sizeof(t_no *)`, que é só o tamanho de um ponteiro).
-2. Confere o retorno do `malloc` antes de usar.
-3. Preenche `valor` e deixa `prox = NULL`: o nó novo ainda não está ligado a nada.
+1. A node is a whole `t_no`, so the size is `sizeof(t_no)` (not `sizeof(t_no *)`, which is only the size of a pointer).
+2. It checks the return value of `malloc` before using it.
+3. It fills in `valor` and leaves `prox = NULL`: the new node isn't linked to anything yet.
 
-## Erros comuns
+## Common mistakes
 
-- `malloc(sizeof(t_no *))`: aloca 8 bytes em vez de 16. O `valgrind` acusa `Invalid write`.
-- Esquecer `prox = NULL`: o campo fica com lixo, e quem percorrer a lista segue um endereço inválido.
+- `malloc(sizeof(t_no *))`: allocates 8 bytes instead of 16. `valgrind` reports `Invalid write`.
+- Forgetting `prox = NULL`: the field holds garbage, and whoever walks the list follows an invalid address.
 
-## Casos extremos
+## Edge cases
 
-- Qualquer `int`, inclusive 0 e negativos: o valor é só copiado.
+- Any `int`, including 0 and negatives: the value is just copied.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_lista_novo
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

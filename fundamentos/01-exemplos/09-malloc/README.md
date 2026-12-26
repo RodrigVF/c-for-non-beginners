@@ -1,40 +1,40 @@
-# Aula 09 — `malloc`, `free`, leaks e `valgrind`
+# Lesson 09 — `malloc`, `free`, leaks and `valgrind`
 
-⏱️ ~10 minutos · Arquivos: [`dup.c`](dup.c), [`vazamento.c`](vazamento.c)
+⏱️ ~10 minutes · Files: [`dup.c`](dup.c), [`vazamento.c`](vazamento.c)
 
-## A ideia central: C não tem garbage collector
+## The core idea: C has no garbage collector
 
-Em Python, Java ou JS, você cria objetos e um **coletor de lixo** (*garbage collector*) apaga sozinho o que ninguém usa mais.
+In Python, Java or JS, you create objects and a **garbage collector** automatically deletes whatever nobody uses anymore.
 
-**C não tem isso.** Se você pede memória, você devolve. Se não devolver, ela fica ocupada até o programa terminar. Isso é um **leak** (vazamento de memória).
+**C doesn't have that.** If you ask for memory, you give it back. If you don't, it stays taken until the program ends. That's a memory **leak**.
 
-Por que C é assim? Porque o garbage collector custa tempo e imprevisibilidade (ele pausa o programa quando quer). C foi feita para sistemas operacionais e programas onde **você** decide tudo.
+Why is C like this? Because a garbage collector costs time and predictability (it pauses the program whenever it wants). C was made for operating systems and programs where **you** decide everything.
 
-## Stack contra heap
+## Stack versus heap
 
-Até agora, toda variável estava na **stack**: criada quando a função começa, destruída quando ela termina. Rápida e automática, mas com dois limites:
+So far, every variable was on the **stack**: created when the function starts, destroyed when it ends. Fast and automatic, but with two limits:
 
-1. O tamanho precisa ser conhecido na compilação (`char buf[64]`).
-2. Ela morre no fim da função.
+1. The size must be known at compile time (`char buf[64]`).
+2. It dies at the end of the function.
 
-E se você precisa de uma string cujo tamanho só sabe na hora de rodar? Ou de algo que sobreviva ao fim da função? Aí entra o **heap**.
+What if you need a string whose size you only know at run time? Or something that survives the end of the function? That's where the **heap** comes in.
 
 ```
-┌──────────────────────────────────────┐ endereços altos
-│ STACK  (variáveis locais)            │  automática: some no fim da função
+┌──────────────────────────────────────┐ high addresses
+│ STACK  (local variables)             │  automatic: gone when the function ends
 │   main: c = 0x55...2a0 ──────┐       │
 │                              │       │
-│          ↓ cresce            │       │
+│          ↓ grows             │       │
 │                              │       │
-│          ↑ cresce            │       │
-│ HEAP   (malloc / free)       ▼       │  manual: você pede e devolve
+│          ↑ grows             │       │
+│ HEAP   (malloc / free)       ▼       │  manual: you ask and give back
 │   [V][i][v][o][ ][n][o]...[\0]       │
 ├──────────────────────────────────────┤
-│ literais ("ola"), código             │  só leitura
-└──────────────────────────────────────┘ endereços baixos
+│ literals ("ola"), code               │  read-only
+└──────────────────────────────────────┘ low addresses
 ```
 
-## `malloc`: pedir memória
+## `malloc`: asking for memory
 
 ```c
 #include <stdlib.h>
@@ -46,29 +46,29 @@ if (nova == NULL)
 	return (NULL);
 ```
 
-- `malloc(n)` reserva **n bytes** no heap e devolve o endereço do começo.
-- A memória vem com **lixo** (não é zerada).
-- Se não houver memória, devolve `NULL`. **Sempre teste.** Esquecer isso é um erro clássico.
-- `sizeof(char) * (len + 1)`: o `+ 1` é para o `'\0'`. Esquecer o `+ 1` é o bug número 1 do `ft_strdup`.
+- `malloc(n)` reserves **n bytes** on the heap and returns the address of the beginning.
+- The memory comes with **garbage** in it (it isn't zeroed).
+- If there is no memory, it returns `NULL`. **Always check.** Forgetting this is a classic mistake.
+- `sizeof(char) * (len + 1)`: the `+ 1` is for the `'\0'`. Forgetting the `+ 1` is the number 1 bug in `ft_strdup`.
 
-Para ints: `malloc(sizeof(int) * quantidade)`. Nunca escreva `malloc(quantidade)` para ints: seria 1 byte por elemento.
+For ints: `malloc(sizeof(int) * count)`. Never write `malloc(count)` for ints: that would be 1 byte per element.
 
-## `free`: devolver
+## `free`: giving it back
 
 ```c
 free(nova);
 ```
 
-- Devolve o bloco para o sistema. Depois disso, **não use mais** `nova` (o ponteiro ainda guarda o endereço, mas a memória não é mais sua: *use after free*).
-- Só dê `free` em endereços que vieram de `malloc`. `free` em literal ou em array da stack quebra o programa.
-- `free` duas vezes no mesmo bloco (*double free*) também quebra.
-- `free(NULL)` é permitido e não faz nada.
+- Gives the block back to the system. After that, **don't use** `nova` anymore (the pointer still holds the address, but the memory is no longer yours: *use after free*).
+- Only `free` addresses that came from `malloc`. Calling `free` on a literal or a stack array crashes the program.
+- Calling `free` twice on the same block (*double free*) crashes it too.
+- `free(NULL)` is allowed and does nothing.
 
-Regra de ouro: **para cada `malloc`, exatamente um `free`.**
+Golden rule: **for each `malloc`, exactly one `free`.**
 
-Quem dá o `free`? Quem recebeu o ponteiro. No `ft_strdup`, a função dá `malloc` e **quem chama** é responsável pelo `free`. Por isso os `main.c` deste repositório fazem `free` depois de cada teste.
+Who calls `free`? Whoever received the pointer. In `ft_strdup`, the function calls `malloc` and **the caller** is responsible for the `free`. That's why this repository's `main.c` files call `free` after each test.
 
-## Exemplo correto: [`dup.c`](dup.c)
+## A correct example: [`dup.c`](dup.c)
 
 ```bash
 cc -Wall -Wextra -Werror dup.c ../util/ft_util.c && ./a.out
@@ -78,18 +78,18 @@ cc -Wall -Wextra -Werror dup.c ../util/ft_util.c && ./a.out
 Vivo no heap
 ```
 
-Repare que a função `copia` termina, mas a memória continua válida na `main`. Isso é impossível com um array local.
+(The message means "I live on the heap".) Notice that the `copia` ("copy") function ends, but the memory is still valid in `main`. That's impossible with a local array.
 
-## Encontrando leaks com `valgrind`
+## Finding leaks with `valgrind`
 
-`valgrind` roda seu programa "dentro" de um fiscal que anota cada `malloc` e `free`. Compile com `-g` para ele mostrar números de linha:
+`valgrind` runs your program under an inspector that writes down every `malloc` and `free`. Compile with `-g` so it can show line numbers:
 
 ```bash
 cc -Wall -Wextra -Werror -g vazamento.c ../util/ft_util.c -o vazamento
 valgrind --leak-check=full ./vazamento
 ```
 
-O final da saída:
+The end of the output:
 
 ```
 ==6911== 120 bytes in 3 blocks are definitely lost in loss record 1 of 1
@@ -100,12 +100,12 @@ O final da saída:
 ==6911==    definitely lost: 120 bytes in 3 blocks
 ```
 
-Como ler:
-- **definitely lost**: memória que ninguém mais aponta. Leak certo.
-- `main (vazamento.c:24)`: a linha do `malloc` que vazou. Vá lá e descubra onde deveria ter um `free`.
-- 120 bytes = 3 blocos × `sizeof(int) * 10`.
+How to read it:
+- **definitely lost**: memory nobody points to anymore. A sure leak.
+- `main (vazamento.c:24)`: the line of the `malloc` that leaked. Go there and find out where a `free` should be.
+- 120 bytes = 3 blocks × `sizeof(int) * 10`.
 
-Agora o programa correto:
+Now the correct program:
 
 ```bash
 cc -Wall -Wextra -Werror -g dup.c ../util/ft_util.c -o dup
@@ -117,44 +117,44 @@ valgrind --leak-check=full ./dup
 ==6920== ERROR SUMMARY: 0 errors from 0 contexts
 ```
 
-`valgrind` também acusa escrita fora do bloco. Se você esquecer o `+ 1`:
+`valgrind` also reports writes outside the block. If you forget the `+ 1`:
 
 ```
 Invalid write of size 1
-   at ...: ft_strdup (ft_strdup.c:<linha do erro>)
+   at ...: ft_strdup (ft_strdup.c:<error line>)
 Address 0x4a75043 is 0 bytes after a block of size 3 alloc'd
 ```
 
-"0 bytes after a block of size 3" = você escreveu exatamente um byte depois do fim. Clássico `'\0'` sem espaço.
+"0 bytes after a block of size 3" = you wrote exactly one byte past the end. The classic `'\0'` with no room.
 
-O [`run.sh`](../../run.sh) roda o `valgrind` sozinho nos exercícios que usam `malloc`.
+[`run.sh`](../../run.sh) runs `valgrind` by itself on the exercises that use `malloc`.
 
-## É normal estranhar
+## It's normal to find this odd
 
-"Mas o sistema não libera tudo quando o programa termina?" Sim. Mas programas de verdade (servidores, jogos, o shell) rodam por horas, e um leak dentro de um laço come toda a memória. Nos exercícios com `malloc` deste material, todo leak conta como erro. Crie o hábito agora.
+"Doesn't the system free everything when the program ends?" Yes. But real programs (servers, games, the shell) run for hours, and a leak inside a loop eats all the memory. In this material's `malloc` exercises, every leak counts as an error. Build the habit now.
 
-## Mini-exercício
+## Mini exercise
 
-Corrija [`vazamento.c`](vazamento.c) para que o `valgrind` mostre `All heap blocks were freed`. Dica: o `free` deve ficar dentro do laço.
+Fix [`vazamento.c`](vazamento.c) so that `valgrind` shows `All heap blocks were freed`. Hint: the `free` must go inside the loop.
 
-## Perguntas de fixação
+## Check yourself
 
-1. Por que C não libera a memória do `malloc` sozinho?
-2. Por que `ft_strdup` precisa de `len + 1` bytes?
-3. O que fazer logo depois de chamar `malloc`?
-4. Uma função pode devolver um array local (`char buf[10]`)? E um ponteiro vindo de `malloc`?
-5. O que significa "definitely lost" no `valgrind`?
+1. Why doesn't C free `malloc` memory by itself?
+2. Why does `ft_strdup` need `len + 1` bytes?
+3. What should you do right after calling `malloc`?
+4. Can a function return a local array (`char buf[10]`)? What about a pointer from `malloc`?
+5. What does "definitely lost" mean in `valgrind`?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Porque C não tem garbage collector: a linguagem entrega o controle total (e a responsabilidade) ao programador.
-2. Um byte a mais para o `'\0'` que termina a string.
-3. Testar se o retorno é `NULL` e, se for, tratar a falha (geralmente devolvendo `NULL`).
-4. Array local: não, ele é destruído no `return`. Ponteiro de `malloc`: sim, o heap continua válido até alguém dar `free`.
-5. Blocos alocados para os quais não existe mais nenhum ponteiro: impossível liberar. É leak com certeza.
+1. Because C has no garbage collector: the language gives full control (and responsibility) to the programmer.
+2. One extra byte for the `'\0'` that ends the string.
+3. Check whether the return value is `NULL` and, if so, handle the failure (usually by returning `NULL`).
+4. Local array: no, it is destroyed at the `return`. Pointer from `malloc`: yes, the heap stays valid until someone calls `free`.
+5. Allocated blocks that no pointer refers to anymore: impossible to free. It's certainly a leak.
 
-Mini-exercício: o `free` entra dentro do laço, depois do último uso do bloco e antes do próximo `malloc`, que sobrescreveria o ponteiro.
+Mini exercise: the `free` goes inside the loop, after the block's last use and before the next `malloc`, which would overwrite the pointer.
 ```c
 #include <stdlib.h>
 #include "../util/ft_util.h"
@@ -184,6 +184,6 @@ cc -Wall -Wextra -Werror -g vazamento.c ../util/ft_util.c -o vazamento
 valgrind --leak-check=full ./vazamento
 ```
 
-Resultado: `All heap blocks were freed -- no leaks are possible`.
+Result: `All heap blocks were freed -- no leaks are possible`.
 
 </details>

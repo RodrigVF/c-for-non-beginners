@@ -1,6 +1,6 @@
-# Resposta — básico/ex03: ft_is_negative
+# Answer — basics/ex03: ft_is_negative
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -14,24 +14,24 @@ void	ft_is_negative(int n)
 }
 ```
 
-Arquivo: [`ft_is_negative.c`](ft_is_negative.c)
+File: [`ft_is_negative.c`](ft_is_negative.c)
 
-## Raciocínio
+## Reasoning
 
-1. Uma string literal (`"N"`) já é um endereço (aula 07), então pode ir direto no `write`.
-2. Zero não é negativo: a condição é `n < 0`, e o resto cai no `else`.
+1. A string literal (`"N"`) is already an address (lesson 07), so it can go straight into `write`.
+2. Zero is not negative: the condition is `n < 0`, and everything else falls into the `else`.
 
-## Erros comuns
+## Common mistakes
 
-- `if (n <= 0)`: imprime `N` para zero.
-- `write(1, 'N', 1)`: aspas simples são um `char` (um número), não um endereço. Não compila com as flags.
-- Usar o ternário (`n < 0 ? ... : ...`): proibido pela convenção.
+- `if (n <= 0)`: prints `N` for zero.
+- `write(1, 'N', 1)`: single quotes make a `char` (a number), not an address. It doesn't compile with the flags.
+- Using the ternary (`n < 0 ? ... : ...`): forbidden by the style guide.
 
-## Casos extremos
+## Edge cases
 
 - `0` → `P`. `INT_MIN` → `N`. `INT_MAX` → `P`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_is_negative

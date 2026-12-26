@@ -1,6 +1,6 @@
-# Resposta — programas/ex00: ft_show_name
+# Answer — programs/ex00: ft_show_name
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -19,26 +19,26 @@ int	main(int argc, char **argv)
 }
 ```
 
-Arquivo: [`ft_show_name.c`](ft_show_name.c)
+File: [`ft_show_name.c`](ft_show_name.c)
 
-## Raciocínio
+## Reasoning
 
-1. O nome do programa, do jeito que foi digitado, está em `argv[0]`.
-2. Mede a string com um laço até o `'\0'` e escreve tudo com um `write` só. Depois, o `\n`.
-3. `argc` não é usado. Sem o `(void)argc;`, o `-Wextra` acusa `unused parameter 'argc'` e o `-Werror` transforma isso em erro.
+1. The program's name, just as it was typed, is in `argv[0]`.
+2. It measures the string with a loop up to the `'\0'` and writes everything with a single `write`. Then the `\n`.
+3. `argc` isn't used. Without `(void)argc;`, `-Wextra` reports `unused parameter 'argc'` and `-Werror` turns that into an error.
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o `(void)argc;` e o código não compilar com as flags.
-- Imprimir `argv[1]` (o primeiro argumento) em vez de `argv[0]`.
-- Esperar só o nome "limpo" (`ft_show_name`): o `argv[0]` é exatamente o que foi digitado, então vem com o `./`.
+- Forgetting `(void)argc;`, so the code doesn't compile with the flags.
+- Printing `argv[1]` (the first argument) instead of `argv[0]`.
+- Expecting only the "clean" name (`ft_show_name`): `argv[0]` is exactly what was typed, so it comes with the `./`.
 
-## Casos extremos
+## Edge cases
 
-- Com argumentos: eles são ignorados, e a saída continua sendo o nome.
-- Chamado por outro caminho (`../ex00/ft_show_name`): a saída muda junto, porque é o que está em `argv[0]`.
+- With arguments: they are ignored, and the output is still the name.
+- Called through another path (`../ex00/ft_show_name`): the output changes too, because it's whatever is in `argv[0]`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_show_name

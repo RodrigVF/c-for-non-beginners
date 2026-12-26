@@ -1,28 +1,28 @@
 {
   "ordem": 2,
-  "titulo": "C além do básico",
-  "curto": "Além do básico",
-  "descricao": "Vários arquivos, struct, Makefile, listas ligadas e árvores binárias: 5 aulas e 14 exercícios testados.",
+  "titulo": "C Beyond the Basics",
+  "curto": "Beyond the Basics",
+  "descricao": "Multiple files, struct, Makefile, linked lists and binary trees: 5 lessons and 14 tested exercises.",
   "etapas": [
     {
-      "titulo": "Organizando o código",
+      "titulo": "Organizing the code",
       "aulas": ["01", "02", "03"]
     },
     {
-      "titulo": "Listas ligadas",
+      "titulo": "Linked lists",
       "aulas": ["04"],
       "exercicios": ["01-listas"]
     },
     {
-      "titulo": "Árvores binárias",
+      "titulo": "Binary trees",
       "aulas": ["05"],
       "exercicios": ["02-arvores"]
     }
   ],
-  "en": {
-    "titulo": "C Beyond the Basics",
-    "curto": "Beyond the Basics",
-    "descricao": "Multiple files, struct, Makefile, linked lists and binary trees: 5 lessons and 14 tested exercises.",
-    "etapas": ["Organizing the code", "Linked lists", "Binary trees"]
+  "pt": {
+    "titulo": "C além do básico",
+    "curto": "Além do básico",
+    "descricao": "Vários arquivos, struct, Makefile, listas ligadas e árvores binárias: 5 aulas e 14 exercícios testados.",
+    "etapas": ["Organizando o código", "Listas ligadas", "Árvores binárias"]
   }
 }

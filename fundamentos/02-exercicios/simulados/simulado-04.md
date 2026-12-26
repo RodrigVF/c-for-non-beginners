@@ -1,11 +1,11 @@
-# Simulado 04 com programas (40 minutos)
+# Mock exam 04 with programs (40 minutes)
 
-> Sem consulta, na ordem, com o cronômetro ligado.
-> Antes: aula [14 (`argc` e `argv`)](../../01-exemplos/14-argc-argv/) e o módulo [programas](../07-programas/).
+> No notes, in order, with the timer running.
+> Before this: lesson [14 (`argc` and `argv`)](../../01-exemplos/14-argc-argv/) and the [programs](../07-programas/) module.
 
-Todos os exercícios deste simulado são **programas**: o arquivo tem `main`.
+All the exercises in this mock exam are **programs**: the file has a `main`.
 
-| Nível | Exercício | Tempo sugerido |
+| Level | Exercise | Suggested time |
 |---|---|---|
 | 0 | `ft_last_arg` 🟢 | 6 min |
 | 1 | `ft_show_args` 🟢 | 6 min |
@@ -14,15 +14,15 @@ Todos os exercícios deste simulado são **programas**: o arquivo tem `main`.
 
 ---
 
-## Nível 0
+## Level 0
 
 ```
-Exercício          : ft_last_arg
-Arquivo            : ft_last_arg.c
-Funções permitidas : write
+Exercise          : ft_last_arg
+File               : ft_last_arg.c
+Allowed functions  : write
 ```
 
-Escreva um programa que mostre o **último** argumento recebido, seguido de `\n`. Sem argumentos, mostra só o `\n`.
+Write a program that displays the **last** argument it receives, followed by `\n`. With no arguments, it displays only the `\n`.
 
 ```
 $> ./ft_last_arg um dois tres
@@ -32,47 +32,47 @@ $> ./ft_last_arg "Abc 123"
 Abc 123
 ```
 
-(Na segunda chamada, a saída é uma linha vazia.)
+(In the second call, the output is an empty line.)
 
 ---
 
-## Nível 1
+## Level 1
 
 ```
-Exercício          : ft_show_args
-Arquivo            : ft_show_args.c
-Funções permitidas : write
+Exercise          : ft_show_args
+File               : ft_show_args.c
+Allowed functions  : write
 ```
 
-Mostre cada argumento, um por linha, sem o nome do programa.
+Display each argument, one per line, without the program's name.
 
 ---
 
-## Nível 2
+## Level 2
 
 ```
-Exercício          : ft_rev_args
-Arquivo            : ft_rev_args.c
-Funções permitidas : write
+Exercise          : ft_rev_args
+File               : ft_rev_args.c
+Allowed functions  : write
 ```
 
-Mostre os argumentos em ordem inversa, um por linha, sem o nome do programa.
+Display the arguments in reverse order, one per line, without the program's name.
 
 ---
 
-## Nível 3
+## Level 3
 
 ```
-Exercício          : ft_sort_args
-Arquivo            : ft_sort_args.c
-Funções permitidas : write
+Exercise          : ft_sort_args
+File               : ft_sort_args.c
+Allowed functions  : write
 ```
 
-Mostre os argumentos em ordem ASCII crescente (a ordem do `strcmp`), um por linha, sem o nome do programa.
+Display the arguments in ascending ASCII order (the order of `strcmp`), one per line, without the program's name.
 
 ---
 
-Ao terminar:
+When you finish:
 
 ```bash
 ./run.sh ft_last_arg

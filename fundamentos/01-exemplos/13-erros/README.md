@@ -1,18 +1,18 @@
-# Aula 13 — Lendo erros do compilador e crashes
+# Lesson 13 — Reading compiler errors and crashes
 
-⏱️ ~9 minutos · Arquivos: pasta [`quebrados/`](quebrados/) (eles **não compilam ou quebram de propósito**)
+⏱️ ~9 minutes · Files: [`quebrados/`](quebrados/) folder (they **don't compile or they crash on purpose**)
 
-## A ideia central
+## The core idea
 
-Mensagem de erro em C assusta, mas tem uma estrutura fixa. A primeira pergunta é sempre: **qual etapa reclamou?** (aula 02)
+Error messages in C are scary, but they have a fixed structure. The first question is always: **which step complained?** (lesson 02)
 
-| Quem reclama | Cara da mensagem | Significa |
+| Who complains | What the message looks like | Means |
 |---|---|---|
-| Compilador | `arquivo.c:17:28: error: ...` | problema de sintaxe ou tipo **no seu arquivo** |
-| Linker | `undefined reference to ...`, `ld returned 1 exit status` | uma peça está **faltando** na hora de juntar |
-| Execução | `Segmentation fault`, `echo $?` = `139` | compilou, mas o programa acessou memória proibida |
+| Compiler | `file.c:17:28: error: ...` | a syntax or type problem **in your file** |
+| Linker | `undefined reference to ...`, `ld returned 1 exit status` | a piece is **missing** when joining everything |
+| Execution | `Segmentation fault`, `echo $?` = `139` | it compiled, but the program accessed forbidden memory |
 
-## Anatomia de uma mensagem do compilador
+## Anatomy of a compiler message
 
 ```bash
 cd quebrados
@@ -28,13 +28,15 @@ falta_ponto_virgula.c:17:28: error: expected ';' before 'return'
    18 |         return (0);
 ```
 
-- `falta_ponto_virgula.c:17:28` = **arquivo:linha:coluna**. No VS Code, `Ctrl+G` vai direto para a linha.
-- `error:` + a descrição.
-- O `^` aponta o lugar exato, e às vezes ele até sugere a correção (`;`).
+(`falta_ponto_virgula` = "missing semicolon".)
 
-> 💡 Regras de ouro:
-> 1. **Leia o primeiro erro e ignore o resto.** Um erro costuma causar uma cascata de outros. Corrija o primeiro e compile de novo.
-> 2. O erro às vezes aparece **na linha seguinte** ao problema real (como acima: o `;` faltou na 17, e ele percebeu ao ver o `return`).
+- `falta_ponto_virgula.c:17:28` = **file:line:column**. In VS Code, `Ctrl+G` goes straight to the line.
+- `error:` + the description.
+- The `^` points to the exact spot, and sometimes it even suggests the fix (`;`).
+
+> 💡 Golden rules:
+> 1. **Read the first error and ignore the rest.** One error often causes a cascade of others. Fix the first one and compile again.
+> 2. The error sometimes shows up **on the line after** the real problem (as above: the `;` was missing on line 17, and the compiler noticed when it saw the `return`).
 
 ## `implicit declaration of function`
 
@@ -48,14 +50,14 @@ implicit_declaration.c:15:9: error: implicit declaration of function 'ft_putchar
 cc1: all warnings being treated as errors
 ```
 
-**Tradução:** "você chamou `ft_putchar`, mas eu nunca vi a declaração dela **até esta linha**."
+**Translation:** "you called `ft_putchar`, but I've never seen its declaration **up to this line**."
 
-Causas:
-- A função está definida **depois** de quem chama e não tem protótipo (aula 02).
-- Faltou um `#include` (por exemplo, usar `write` sem `#include <unistd.h>`, ou `malloc` sem `<stdlib.h>`).
-- Erro de digitação no nome (`ft_putchr`).
+Causes:
+- The function is defined **after** its caller and has no prototype (lesson 02).
+- A missing `#include` (for example, using `write` without `#include <unistd.h>`, or `malloc` without `<stdlib.h>`).
+- A typo in the name (`ft_putchr`).
 
-`cc1: all warnings being treated as errors`: era um aviso, mas o `-Werror` transformou em erro.
+`cc1: all warnings being treated as errors`: it was a warning, but `-Werror` turned it into an error.
 
 ## `undefined reference to`
 
@@ -69,16 +71,16 @@ undefined_reference.c:(.text+0xe): undefined reference to `ft_putchar'
 collect2: error: ld returned 1 exit status
 ```
 
-`ld` é o linker. **Tradução:** "a declaração existe (o protótipo), mas a função de verdade não está em nenhum arquivo que você me passou."
+`ld` is the linker. **Translation:** "the declaration exists (the prototype), but the real function isn't in any file you gave me."
 
-Causas:
-- Esqueceu de passar o arquivo `.c` da função no comando `cc`.
-- Nome diferente entre o protótipo e a definição.
-- `undefined reference to 'main'`: você compilou um arquivo de função **sozinho**, sem um `main.c`. Isso é normal nos exercícios: compile junto com o seu teste.
+Causes:
+- You forgot to pass the function's `.c` file to the `cc` command.
+- The name differs between the prototype and the definition.
+- `undefined reference to 'main'`: you compiled a function file **alone**, without a `main.c`. That's normal in the exercises: compile it together with your test.
 
-O inverso também acontece: `multiple definition of 'main'` (ou de outra função) = a mesma função existe em dois arquivos.
+The opposite also happens: `multiple definition of 'main'` (or of another function) = the same function exists in two files.
 
-## Avisos que viram erro com `-Werror`
+## Warnings that become errors with `-Werror`
 
 ```bash
 cc -Wall -Wextra -Werror variavel_nao_usada.c
@@ -88,20 +90,20 @@ cc -Wall -Wextra -Werror variavel_nao_usada.c
 variavel_nao_usada.c:15:17: error: unused variable 'nao_uso' [-Werror=unused-variable]
 ```
 
-Os mais comuns:
+The most common ones:
 
-| Mensagem | Causa |
+| Message | Cause |
 |---|---|
-| `unused variable 'x'` | declarou e não usou: apague |
-| `unused parameter 'x'` | parâmetro não usado (`-Wextra`) |
-| `'x' is used uninitialized` | leu antes de dar valor |
-| `control reaches end of non-void function` | função `int` sem `return` em algum caminho |
-| `suggest parentheses around assignment` | `=` no lugar de `==` |
-| `comparison between pointer and integer` | ex.: `str[i] == "a"` (aspas duplas). Use `'a'` |
+| `unused variable 'x'` | declared but not used: delete it |
+| `unused parameter 'x'` | unused parameter (`-Wextra`) |
+| `'x' is used uninitialized` | read before being given a value |
+| `control reaches end of non-void function` | an `int` function with no `return` on some path |
+| `suggest parentheses around assignment` | `=` instead of `==` |
+| `comparison between pointer and integer` | e.g. `str[i] == "a"` (double quotes). Use `'a'` |
 
-## `Segmentation fault`: compilou, mas quebrou
+## `Segmentation fault`: it compiled, but crashed
 
-*Segmentation fault* (*segfault*) = o programa tentou acessar memória que não é dele, e o sistema o matou.
+*Segmentation fault* (*segfault*) = the program tried to access memory that isn't its own, and the system killed it.
 
 ```bash
 cc -Wall -Wextra -Werror segfault.c && ./a.out ; echo "codigo: $?"
@@ -113,6 +115,8 @@ Segmentation fault (core dumped)
 codigo: 139
 ```
 
+(`vou tentar mudar um literal` = "I'll try to change a literal".)
+
 ```bash
 cc -Wall -Wextra -Werror null.c && ./a.out ; echo "codigo: $?"
 ```
@@ -123,65 +127,65 @@ Segmentation fault (core dumped)
 codigo: 139
 ```
 
-Causas clássicas:
-1. Escrever num literal (`str = "abc"; str[0] = 'x';`).
-2. Acessar `NULL` (`*p` com `p == NULL`; `ft_strlen(NULL)`).
-3. Índice fora do array, ou string sem `'\0'` (o laço passa do fim).
-4. Usar memória depois do `free`.
-5. Recursão sem caso base (estouro da stack).
+Classic causes:
+1. Writing to a literal (`str = "abc"; str[0] = 'x';`).
+2. Accessing `NULL` (`*p` with `p == NULL`; `ft_strlen(NULL)`).
+3. An index outside the array, or a string without `'\0'` (the loop runs past the end).
+4. Using memory after `free`.
+5. Recursion without a base case (stack overflow).
 
-### Como achar a linha do segfault
+### How to find the line of the segfault
 
-Com `-g` e o `valgrind`:
+With `-g` and `valgrind`:
 
 ```bash
 cc -Wall -Wextra -Werror -g null.c && valgrind ./a.out
 ```
 
-O `valgrind` mostra algo como `Invalid read of size 1 ... at ft_strlen (null.c:<linha>)` e `Address 0x0 is not stack'd, malloc'd or (recently) free'd`. **Address 0x0** = você acessou `NULL`.
+`valgrind` shows something like `Invalid read of size 1 ... at ft_strlen (null.c:<line>)` and `Address 0x0 is not stack'd, malloc'd or (recently) free'd`. **Address 0x0** = you accessed `NULL`.
 
-Outra opção rápida: compilar com `-fsanitize=address -g`. O programa para no erro e mostra a linha.
+Another quick option: compile with `-fsanitize=address -g`. The program stops at the error and shows the line.
 
-## E nos testes deste material?
+## What about this material's tests?
 
-Se seu código não compila com as flags, ou dá segfault, o `run.sh` marca o exercício como errado. Por isso: **compile sempre com `-Wall -Wextra -Werror`**, desde o primeiro exercício.
+If your code doesn't compile with the flags, or segfaults, `run.sh` marks the exercise as wrong. So: **always compile with `-Wall -Wextra -Werror`**, from the very first exercise.
 
-## É normal estranhar
+## It's normal to find this odd
 
-As mensagens parecem escritas para máquinas. Em poucos dias você vai bater o olho e reconhecer: "ah, implicit declaration, faltou include". Aqui vai um atalho: copie a parte em inglês do erro (sem nomes de arquivo) e procure no `man` ou nas suas anotações.
+The messages look like they were written for machines. In a few days you'll recognize them at a glance: "ah, implicit declaration, missing include". A shortcut: copy the general part of the error (without file names) and look it up in `man` or in your notes.
 
-## Mini-exercício
+## Mini exercise
 
-Corrija os 6 arquivos de [`quebrados/`](quebrados/) **numa cópia** (não altere os originais), sem apagar a intenção de cada um, até todos compilarem com as flags e rodarem sem segfault.
+Fix the 6 files in [`quebrados/`](quebrados/) **in a copy** (don't change the originals), without erasing what each one is trying to do, until they all compile with the flags and run without a segfault.
 
-## Perguntas de fixação
+## Check yourself
 
-1. `undefined reference` vem do compilador ou do linker?
-2. Qual a causa mais provável de `implicit declaration of function 'write'`?
-3. O que significa o código de saída `139`?
-4. Num erro `x.c:42:5`, o que são 42 e 5?
-5. Por que corrigir só o primeiro erro e recompilar?
+1. Does `undefined reference` come from the compiler or the linker?
+2. What's the most likely cause of `implicit declaration of function 'write'`?
+3. What does exit code `139` mean?
+4. In an error `x.c:42:5`, what are 42 and 5?
+5. Why fix only the first error and recompile?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Do linker (`ld`).
-2. Faltou `#include <unistd.h>`.
-3. O programa foi morto por *segmentation fault* (128 + sinal 11).
-4. Linha 42, coluna 5.
-5. Porque um erro costuma gerar vários outros em cascata; corrigido o primeiro, muitos dos seguintes somem.
+1. From the linker (`ld`).
+2. A missing `#include <unistd.h>`.
+3. The program was killed by a *segmentation fault* (128 + signal 11).
+4. Line 42, column 5.
+5. Because one error often triggers several others in a cascade; once the first is fixed, many of the following ones disappear.
 
-Mini-exercício:
+Mini exercise:
 
-| Arquivo | Correção |
+| File | Fix |
 |---|---|
-| `falta_ponto_virgula.c` | `;` no fim do `write(...)` |
-| `implicit_declaration.c` | `#include <unistd.h>` e definir `ft_putchar` **antes** da `main` |
-| `undefined_reference.c` | escrever a definição de `ft_putchar` (o protótipo sozinho não basta) |
-| `variavel_nao_usada.c` | apagar a variável (e a linha em branco depois dela, se não sobrar declaração) |
-| `segfault.c` | usar um array em vez de literal: `char str[9];`, copiar as letras e o `'\0'`, e só então alterar `str[0]` |
-| `null.c` | não passar `NULL`; ou proteger a função com `if (str == NULL) return (0);` no início |
+| `falta_ponto_virgula.c` | `;` at the end of `write(...)` |
+| `implicit_declaration.c` | `#include <unistd.h>` and define `ft_putchar` **before** `main` |
+| `undefined_reference.c` | write the definition of `ft_putchar` (the prototype alone isn't enough) |
+| `variavel_nao_usada.c` | delete the variable (and the blank line after it, if no declaration is left) |
+| `segfault.c` | use an array instead of a literal: `char str[9];`, copy the letters and the `'\0'`, and only then change `str[0]` |
+| `null.c` | don't pass `NULL`; or protect the function with `if (str == NULL) return (0);` at the start |
 
 </details>
 
-Próximo passo: a [aula 15](../15-gdb/) mostra como usar o `gdb` para achar a linha exata de um segfault e seguir o programa linha por linha.
+Next step: [lesson 15](../15-gdb/) shows how to use `gdb` to find the exact line of a segfault and follow the program line by line.

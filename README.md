@@ -1,37 +1,37 @@
-# c-for-non-beginners — C para quem já programa
+# c-for-non-beginners — C for people who already program
 
-Material de estudo de C (e shell) para quem **já programa** em outra linguagem. O foco é o que é específico de C: a sintaxe, por que ela é assim e como a memória funciona. Lógica de programação não é explicada.
+Study material for C (and shell) aimed at people who **already program** in another language. The focus is on what is specific to C: the syntax, why it is the way it is, and how memory works. Programming logic is not explained.
 
 <!-- so-github -->
-**Idioma:** Português · [English](README.en.md)
+**Language:** English · [Português](README.pt-BR.md)
 <!-- /so-github -->
 
 **Site:** https://c-for-non-beginners.vercel.app
 
-## Por onde começar
+## Where to start
 
-1. **Comece pela trilha [Fundamentos de C](fundamentos/)** e leia o bloco "Antes de começar" dela: são 5 itens, incluindo o que instalar.
-2. **Siga os assuntos em ordem.** Em cada um, a aula vem primeiro e os exercícios logo depois, com a resposta comentada embaixo de cada enunciado.
-3. **Depois, siga para [C além do básico](c-alem-do-basico/):** vários arquivos, `struct`, `Makefile`, listas ligadas e árvores binárias.
+1. **Start with the [C Fundamentals](fundamentos/) track** and read its "Before you start" box: 5 items, including what to install.
+2. **Follow the topics in order.** In each one, the lesson comes first and the exercises right after, with a commented answer below each exercise.
+3. **Then move on to [C Beyond the Basics](c-alem-do-basico/):** multiple files, `struct`, `Makefile`, linked lists and binary trees.
 
-Para revisar, depois de estudar: o botão **Resumo** de cada aula mostra só o essencial, e a **Revisão rápida**, no fim de cada trilha, junta as perguntas de fixação em cartões.
+To review, after studying: the **Summary** button in each lesson shows only the essentials, and **Quick review**, in each track's guide, gathers the review questions into flashcards.
 
 <!-- so-github -->
-| Trilha | O que tem |
+| Track | What's in it |
 |---|---|
-| [Fundamentos de C](fundamentos/) | 15 aulas, 32 exercícios com teste automático e resposta comentada, 4 simulados |
-| [C além do básico](c-alem-do-basico/) | 5 aulas e 14 exercícios: headers, `struct`, `Makefile`, listas ligadas e árvores binárias |
+| [C Fundamentals](fundamentos/) | 15 lessons, 32 exercises with automated tests and commented answers, 4 mock exams |
+| [C Beyond the Basics](c-alem-do-basico/) | 5 lessons and 14 exercises: headers, `struct`, `Makefile`, linked lists and binary trees |
 <!-- /so-github -->
 
-## Apoie o projeto
+## Support the project
 
-O material é gratuito e open-source. Se ele te ajudou:
+The material is free and open source. If it helped you:
 
-- **Dê uma estrela** no repositório (botão *Star*, no topo da página do GitHub).
-- **Avise sobre erros** abrindo uma [issue](https://github.com/RodrigVF/c-for-non-beginners/issues).
-- **Contribua** com correções, exercícios ou trilhas novas: veja o [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Compartilhe** com quem está aprendendo C.
+- **Give it a star** (the *Star* button at the top of the GitHub page).
+- **Report mistakes** by opening an [issue](https://github.com/RodrigVF/c-for-non-beginners/issues).
+- **Contribute** fixes, exercises or new tracks: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Share it** with someone who is learning C.
 
-## Licença
+## License
 
-Código sob [MIT](LICENSE) e textos sob [CC BY 4.0](LICENSE-CONTEUDO.md): pode copiar e adaptar, desde que dê o crédito.
+Code under [MIT](LICENSE) and texts under [CC BY 4.0](LICENSE-CONTEUDO.md): you may copy and adapt them, as long as you give credit.

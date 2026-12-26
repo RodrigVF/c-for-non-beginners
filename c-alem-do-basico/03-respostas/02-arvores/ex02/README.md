@@ -1,6 +1,6 @@
-# Resposta — árvores/ex02: ft_arvore_contem
+# Answer — trees/ex02: ft_arvore_contem
 
-## Solução
+## Solution
 
 ```c
 #include "arvore.h"
@@ -20,26 +20,26 @@ int	ft_arvore_contem(t_arvore *raiz, int valor)
 }
 ```
 
-Arquivo: [`ft_arvore_contem.c`](ft_arvore_contem.c)
+File: [`ft_arvore_contem.c`](ft_arvore_contem.c)
 
-## Raciocínio
+## Reasoning
 
-1. Em cada nó: se é o valor, devolve 1.
-2. Senão, a regra diz de que lado ele estaria: esquerda se for menor, direita se for maior.
-3. Chegou a `NULL`: o valor não está na árvore.
+1. At each node: if it's the value, return 1.
+2. Otherwise, the rule says which side it would be on: left if smaller, right if larger.
+3. Reached `NULL`: the value isn't in the tree.
 
-## Erros comuns
+## Common mistakes
 
-- Procurar nos dois lados: funciona, mas visita a árvore toda e perde a vantagem da árvore de busca.
+- Searching both sides: it works, but it visits the whole tree and loses the advantage of a search tree.
 
-## Casos extremos
+## Edge cases
 
-- Árvore vazia → 0.
+- Empty tree → 0.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_arvore_contem
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

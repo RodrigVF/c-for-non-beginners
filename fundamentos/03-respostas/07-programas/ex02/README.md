@@ -1,6 +1,6 @@
-# Resposta — programas/ex02: ft_rev_args
+# Answer — programs/ex02: ft_rev_args
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -30,30 +30,30 @@ int	main(int argc, char **argv)
 }
 ```
 
-Arquivo: [`ft_rev_args.c`](ft_rev_args.c)
+File: [`ft_rev_args.c`](ft_rev_args.c)
 
-## Raciocínio
+## Reasoning
 
-O mesmo do `ft_show_args`, com o laço ao contrário:
+The same as `ft_show_args`, with the loop reversed:
 
 ```
 argv:  [0: ./ft_rev_args] [1: "1"] [2: "2"] [3: "3"]
-                                              ↑ começa aqui (argc - 1)
-                           ↑ último impresso (i > 0)
+                                              ↑ starts here (argc - 1)
+                           ↑ last one printed (i > 0)
 ```
 
-A condição `i > 0` para antes do índice `0`, que é o nome do programa.
+The condition `i > 0` stops before index `0`, which is the program's name.
 
-## Erros comuns
+## Common mistakes
 
-- `while (i >= 0)`: imprime o nome do programa no fim (o teste mostra exatamente isso).
-- Começar em `argc`: lê `argv[argc]`, que é `NULL`, e quebra.
+- `while (i >= 0)`: prints the program's name at the end (the test shows exactly that).
+- Starting at `argc`: reads `argv[argc]`, which is `NULL`, and crashes.
 
-## Casos extremos
+## Edge cases
 
-- Sem argumentos: `i` começa em `0`, a condição é falsa e nada é impresso.
+- No arguments: `i` starts at `0`, the condition is false and nothing is printed.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_rev_args

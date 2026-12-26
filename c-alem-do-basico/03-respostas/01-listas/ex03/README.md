@@ -1,6 +1,6 @@
-# Resposta — listas/ex03: ft_lista_add_fim
+# Answer — lists/ex03: ft_lista_add_fim
 
-## Solução
+## Solution
 
 ```c
 #include "lista.h"
@@ -23,28 +23,30 @@ void	ft_lista_add_fim(t_no **lista, t_no *novo)
 }
 ```
 
-Arquivo: [`ft_lista_add_fim.c`](ft_lista_add_fim.c)
+File: [`ft_lista_add_fim.c`](ft_lista_add_fim.c)
 
-## Raciocínio
+(`atual` = "current".)
 
-1. Lista vazia: não existe último nó, então o novo vira o início (`*lista = novo`).
-2. Senão, desce até o nó com `prox == NULL`. A condição é `atual->prox != NULL`, para parar **no** último, e não depois dele.
-3. Liga: `atual->prox = novo`. O início da lista não muda.
+## Reasoning
 
-## Erros comuns
+1. Empty list: there is no last node, so the new one becomes the start (`*lista = novo`).
+2. Otherwise, it goes down to the node with `prox == NULL`. The condition is `atual->prox != NULL`, to stop **at** the last one, not after it.
+3. It links: `atual->prox = novo`. The start of the list doesn't change.
 
-- Andar com `*lista` em vez de uma variável `atual`: quem chamou fica apontando para o último nó, e o começo da lista se perde (leak).
-- Parar em `atual == NULL`: aí já passou do último, e não há onde ligar o novo.
+## Common mistakes
 
-## Casos extremos
+- Walking with `*lista` instead of an `atual` variable: the caller ends up pointing to the last node, and the beginning of the list is lost (leak).
+- Stopping at `atual == NULL`: by then you're past the last one, and there's nowhere to link the new node.
 
-- Lista vazia → o novo vira o primeiro.
-- `novo == NULL` ou `lista == NULL` → não faz nada.
+## Edge cases
 
-## Testando
+- Empty list → the new node becomes the first.
+- `novo == NULL` or `lista == NULL` → does nothing.
+
+## How to test
 
 ```bash
 ./run.sh ft_lista_add_fim
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

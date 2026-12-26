@@ -1,6 +1,6 @@
-# Resposta — ponteiros/ex00: ft_swap
+# Answer — pointers/ex00: ft_swap
 
-## Solução
+## Solution
 
 ```c
 void	ft_swap(int *a, int *b)
@@ -13,31 +13,31 @@ void	ft_swap(int *a, int *b)
 }
 ```
 
-Arquivo: [`ft_swap.c`](ft_swap.c)
+File: [`ft_swap.c`](ft_swap.c)
 
-## Raciocínio
+## Reasoning
 
-1. C passa tudo por valor. Para alterar as variáveis de quem chamou, recebemos os **endereços** (aula 08).
-2. `*a` é "o int que está no endereço `a`". Ler e escrever `*a` mexe no original.
-3. A troca precisa de um terceiro lugar: se fizer `*a = *b` direto, o valor antigo de `*a` se perde.
+1. C passes everything by value. To change the caller's variables, we receive their **addresses** (lesson 08).
+2. `*a` is "the int at address `a`". Reading and writing `*a` touches the original.
+3. The swap needs a third place: if you do `*a = *b` directly, the old value of `*a` is lost.
 
 ```
-antes:    x=1  y=2      tmp=?
+before:   x=1  y=2      tmp=?
 tmp = *a  x=1  y=2      tmp=1
 *a = *b   x=2  y=2      tmp=1
 *b = tmp  x=2  y=1      tmp=1
 ```
 
-## Erros comuns
+## Common mistakes
 
-- Trocar os ponteiros em vez dos valores (`tmp = a; a = b; b = tmp;` com `int *tmp`): troca só as cópias locais dos endereços. Nada muda fora.
-- `int	tmp;` com `tmp = a;` (sem `*`): não compila com as flags (atribuir ponteiro a int).
+- Swapping the pointers instead of the values (`tmp = a; a = b; b = tmp;` with `int *tmp`): it only swaps the local copies of the addresses. Nothing changes outside.
+- `int	tmp;` with `tmp = a;` (without `*`): doesn't compile with the flags (assigning a pointer to an int).
 
-## Casos extremos
+## Edge cases
 
-- `ft_swap(&x, &x)`: funciona (o valor continua o mesmo). O truque "sem variável temporária" com XOR **zeraria** `x` neste caso; prefira a versão com `tmp`.
+- `ft_swap(&x, &x)`: works (the value stays the same). The "no temporary variable" XOR trick **would zero** `x` in this case; prefer the version with `tmp`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_swap

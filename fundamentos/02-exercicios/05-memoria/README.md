@@ -1,53 +1,53 @@
-# Memória — alocação dinâmica
+# Memory — dynamic allocation
 
-> Antes: aula [09](../../01-exemplos/09-malloc/).
+> Before this: lesson [09](../../01-exemplos/09-malloc/).
 
-Mesmas regras gerais do Básico. Além disso:
-- Sempre verifique o retorno do `malloc`.
-- Quem chama a sua função é responsável pelo `free` (os testes fazem isso).
-- O `run.sh` roda o `valgrind`: qualquer leak ou acesso inválido conta como erro.
+Same general rules as Basics. Also:
+- Always check the return value of `malloc`.
+- Whoever calls your function is responsible for the `free` (the tests do that).
+- `run.sh` runs `valgrind`: any leak or invalid access counts as an error.
 
 ---
 
-## Exercício 00: ft_strdup 🟡
+## Exercise 00: ft_strdup 🟡
 
 ```
-Exercício 00: ft_strdup
-Pasta              : ex00/
-Arquivo            : ft_strdup.c
-Funções permitidas : malloc
+Exercise 00: ft_strdup
+Folder             : ex00/
+File               : ft_strdup.c
+Allowed functions  : malloc
 ```
 
-Reproduza o comportamento da função `strdup` (`man 3 strdup`): aloque memória suficiente para uma cópia de `src`, copie e devolva o endereço da cópia. Se a alocação falhar, devolva `NULL`.
+Reproduce the behavior of the `strdup` function (`man 3 strdup`): allocate enough memory for a copy of `src`, copy it and return the address of the copy. If the allocation fails, return `NULL`.
 
 ```c
 char	*ft_strdup(char *src);
 ```
 
 ```
-char *c = ft_strdup("Ola");   →   c contém "Ola", c != endereço do literal
+char *c = ft_strdup("Ola");   →   c contains "Ola", c != address of the literal
 free(c);
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Tamanho + 1. Por quê? (Aula 09.)
+Length + 1. Why? (Lesson 09.)
 
 </details>
 
 ---
 
-## Exercício 01: ft_range 🟡
+## Exercise 01: ft_range 🟡
 
 ```
-Exercício 01: ft_range
-Pasta              : ex01/
-Arquivo            : ft_range.c
-Funções permitidas : malloc
+Exercise 01: ft_range
+Folder             : ex01/
+File               : ft_range.c
+Allowed functions  : malloc
 ```
 
-Escreva uma função que devolva um array de `int` alocado com todos os valores de `min` (incluído) até `max` (excluído). Se `min >= max`, devolva `NULL`.
+Write a function that returns an allocated array of `int` with all the values from `min` (included) to `max` (excluded). If `min >= max`, return `NULL`.
 
 ```c
 int	*ft_range(int min, int max);
@@ -60,26 +60,26 @@ ft_range(5, 5)    →   NULL
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Quantos elementos? `max - min`. Quantos **bytes**? Multiplique por `sizeof(int)`. Cuidado com `max - min` para valores extremos (ex.: `min = -2147483648`): faça a conta em `long`.
+How many elements? `max - min`. How many **bytes**? Multiply by `sizeof(int)`. Be careful with `max - min` for extreme values (e.g. `min = -2147483648`): do the math in `long`.
 
 </details>
 
 ---
 
-## Exercício 02: ft_strjoin 🔴
+## Exercise 02: ft_strjoin 🔴
 
 ```
-Exercício 02: ft_strjoin
-Pasta              : ex02/
-Arquivo            : ft_strjoin.c
-Funções permitidas : malloc
+Exercise 02: ft_strjoin
+Folder             : ex02/
+File               : ft_strjoin.c
+Allowed functions  : malloc
 ```
 
-Escreva uma função que junte as `size` strings do array `strs` numa única string nova, alocada, colocando `sep` **entre** elas (não antes da primeira, nem depois da última).
+Write a function that joins the `size` strings of the array `strs` into a single new allocated string, placing `sep` **between** them (not before the first or after the last).
 
-Se `size` for `0` (ou negativo), devolva uma string vazia **alocada** (que possa receber `free`).
+If `size` is `0` (or negative), return an **allocated** empty string (one that can be passed to `free`).
 
 ```c
 char	*ft_strjoin(int size, char **strs, char *sep);
@@ -93,15 +93,15 @@ ft_strjoin(0, strs, ", ")   →   ""
 ```
 
 <details>
-<summary>Dica 1</summary>
+<summary>Hint 1</summary>
 
-Duas fases: (1) calcule o tamanho total (soma dos tamanhos + `sep` × (`size` − 1) + 1 para o `'\0'`); (2) aloque e copie.
+Two phases: (1) compute the total length (sum of the lengths + `sep` × (`size` − 1) + 1 for the `'\0'`); (2) allocate and copy.
 
 </details>
 
 <details>
-<summary>Dica 2 (convenção)</summary>
+<summary>Hint 2 (style guide)</summary>
 
-Vai passar de 25 linhas se fizer tudo numa função. Crie auxiliares: `ft_strlen`, uma que calcula o tamanho total e uma que copia uma string e devolve onde parou. Máximo de 5 funções no arquivo.
+It will go over 25 lines if you do everything in one function. Create helpers: `ft_strlen`, one that computes the total length and one that copies a string and returns where it stopped. At most 5 functions in the file.
 
 </details>

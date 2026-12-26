@@ -1,34 +1,34 @@
-# Resposta — shell/ex00: ola
+# Answer — shell/ex00: ola
 
-## Solução
+## Solution
 
 ```sh
 #!/bin/sh
 echo "Ola, mundo C!"
 ```
 
-Arquivo: [`ola.sh`](ola.sh)
+File: [`ola.sh`](ola.sh)
 
-E as permissões:
+And the permissions:
 
 ```bash
 chmod 755 ola.sh
 ```
 
-## Raciocínio
+## Reasoning
 
-1. `#!/bin/sh` (o *shebang*) diz ao sistema que programa deve executar o arquivo quando você roda `./ola.sh`.
-2. `echo` imprime o texto e já acrescenta a quebra de linha.
+1. `#!/bin/sh` (the *shebang*) tells the system which program should run the file when you type `./ola.sh`.
+2. `echo` prints the text and already adds the line break.
 3. `rwxr-xr-x` → `rwx` = 4+2+1 = **7**, `r-x` = 4+0+1 = **5**, `r-x` = **5** → `755`.
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o `chmod`: `./ola.sh` responde `Permission denied`.
-- Texto diferente (`Olá`, sem vírgula, sem `!`, espaço sobrando). Correção automática compara **byte a byte**.
-- Usar `echo -n` e perder a quebra de linha.
-- Escrever o arquivo no Windows (fora do WSL): as quebras de linha viram `\r\n` e o shell reclama de `/bin/sh^M`. Crie os arquivos dentro do Linux.
+- Forgetting `chmod`: `./ola.sh` answers `Permission denied`.
+- Different text (`Olá`, no comma, no `!`, a stray space). Automated checking compares **byte by byte**.
+- Using `echo -n` and losing the line break.
+- Writing the file on Windows (outside WSL): line breaks become `\r\n` and the shell complains about `/bin/sh^M`. Create the files inside Linux.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ola

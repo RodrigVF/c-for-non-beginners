@@ -1,6 +1,6 @@
-# Resposta — simulado 03, nível 2: ft_atoi
+# Answer — mock exam 03, level 2: ft_atoi
 
-## Solução
+## Solution
 
 ```c
 int	ft_atoi(char *str)
@@ -29,39 +29,39 @@ int	ft_atoi(char *str)
 }
 ```
 
-Arquivo: [`ft_atoi.c`](ft_atoi.c)
+File: [`ft_atoi.c`](ft_atoi.c)
 
-## Raciocínio
+## Reasoning
 
-São três laços, um para cada regra do enunciado, **na ordem**:
+There are three loops, one for each rule in the exercise, **in order**:
 
-1. **Espaços:** `' '` e os caracteres de `'\t'` (9) a `'\r'` (13), que são consecutivos na tabela ASCII: `\t \n \v \f \r`.
-2. **Sinais:** cada `-` inverte o sinal (`sinal = -sinal`). Número ímpar de `-` → negativo.
-3. **Dígitos:** a construção clássica `resultado = resultado * 10 + dígito`:
+1. **Spaces:** `' '` and the characters from `'\t'` (9) to `'\r'` (13), which are consecutive in the ASCII table: `\t \n \v \f \r`.
+2. **Signs:** each `-` flips the sign (`sinal = -sinal`). An odd number of `-` → negative.
+3. **Digits:** the classic construction `result = result * 10 + digit`:
 
 ```
 "427"
-resultado = 0
+result = 0
 '4': 0 * 10 + 4 = 4
 '2': 4 * 10 + 2 = 42
 '7': 42 * 10 + 7 = 427
 ```
 
-**Por que `long`?** Para `"-2147483648"`, o valor sem sinal (`2147483648`) não cabe num `int`. Em `long` (8 bytes), cabe; multiplicado pelo sinal, vira `-2147483648`, que cabe no `int` de retorno.
+**Why `long`?** For `"-2147483648"`, the value without its sign (`2147483648`) doesn't fit in an `int`. It fits in a `long` (8 bytes); multiplied by the sign, it becomes `-2147483648`, which fits in the returned `int`.
 
-## Erros comuns
+## Common mistakes
 
-- Aceitar espaços **depois** dos sinais (`"- 3"` deve dar `0`).
-- Aceitar sinais depois dos espaços... e espaços de novo. A ordem é fixa: espaços → sinais → dígitos.
-- Esquecer `'\v'` e `'\f'` na lista de espaços.
-- `str[i] - 48` funciona, mas `str[i] - '0'` é mais claro.
-- Acumular em `int`: `INT_MIN` estoura no último dígito.
+- Accepting spaces **after** the signs (`"- 3"` must give `0`).
+- Accepting signs after the spaces... and then spaces again. The order is fixed: spaces → signs → digits.
+- Forgetting `'\v'` and `'\f'` in the list of spaces.
+- `str[i] - 48` works, but `str[i] - '0'` is clearer.
+- Accumulating in an `int`: `INT_MIN` overflows on the last digit.
 
-## Casos extremos
+## Edge cases
 
 `""` → 0, `"abc"` → 0, `"0042"` → 42, `" 1 2"` → 1, `"--+-5"` → -5, `"2147483647"`, `"-2147483648"`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_atoi

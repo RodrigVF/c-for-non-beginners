@@ -1,30 +1,32 @@
-# Aula 10 — Recursão
+# Lesson 10 — Recursion
 
-⏱️ ~6 minutos · Arquivo: [`contagem.c`](contagem.c)
+⏱️ ~6 minutes · File: [`contagem.c`](contagem.c)
 
-Você já sabe o que é recursão. Aqui vai o que é específico de C: **como ela usa a memória**.
+You already know what recursion is. Here is what is specific to C: **how it uses memory**.
 
-## Cada chamada ganha uma caixa nova na stack
+## Each call gets a new box on the stack
 
-Toda chamada de função cria um bloco na stack (*stack frame*) com seus parâmetros e variáveis locais. Na recursão, cada chamada tem **o seu próprio** `n`, independente dos outros.
+Every function call creates a block on the stack (a *stack frame*) with its parameters and local variables. In recursion, each call has **its own** `n`, independent of the others.
 
 ```c
 void	contagem(int n)
 {
 	if (n == 0)
-		return ;          /* caso base */
-	/* ida */
+		return ;          /* base case */
+	/* going down */
 	contagem(n - 1);
-	/* volta */
+	/* coming back */
 }
 ```
+
+(`contagem` = "count".)
 
 ```
 contagem(3)
    │
    ▼
 ┌─────────────┐
-│ contagem    │ n = 0   ← caso base: retorna, e a stack "desempilha"
+│ contagem    │ n = 0   ← base case: returns, and the stack "unwinds"
 ├─────────────┤
 │ contagem    │ n = 1
 ├─────────────┤
@@ -51,57 +53,59 @@ volta n = 3
 soma_ate(4) = 10
 ```
 
-O que vem **antes** da chamada recursiva roda na ida. O que vem **depois** roda na volta, em ordem inversa. É assim que `ft_putnbr` imprime os dígitos na ordem certa: chama para `nb / 10` primeiro e imprime o seu dígito na volta.
+(`ida` = "going down", `volta` = "coming back", `soma_ate(4)` = "sum up to 4".)
+
+What comes **before** the recursive call runs on the way down. What comes **after** runs on the way back, in reverse order. That's how `ft_putnbr` prints the digits in the right order: it calls itself with `nb / 10` first and prints its own digit on the way back.
 
 ```
 ft_putnbr(123)
   └─ ft_putnbr(12)
        └─ ft_putnbr(1)
-            imprime '1'          (volta)
-       imprime '2'
-  imprime '3'
+            prints  '1'          (coming back)
+       prints  '2'
+  prints  '3'
 ```
 
-## Sem caso base = *segmentation fault*
+## No base case = *segmentation fault*
 
-A stack tem tamanho limitado (no Linux, normalmente 8 MB; veja com `ulimit -s`). Uma recursão sem fim enche a stack e o sistema mata o programa:
+The stack has a limited size (on Linux, usually 8 MB; check with `ulimit -s`). Endless recursion fills the stack and the system kills the program:
 
 ```
 Segmentation fault (core dumped)
 ```
 
-Isso é o *stack overflow* (sim, o nome do site vem daqui).
+That's a *stack overflow* (yes, that's where the website's name comes from).
 
-## Recursão e a convenção
+## Recursion and the style guide
 
-- Funciona bem para exercícios como `ft_factorial` e `ft_power`, e simplifica muito o `ft_putnbr`.
-- Cuidado com os casos extremos: números negativos e o caso `0`. Pense neles **antes** de escrever.
-- Não há otimização garantida: uma recursão de 1 milhão de níveis pode estourar a stack. Para laços grandes, prefira `while`.
+- It works well for exercises like `ft_factorial` and `ft_power`, and greatly simplifies `ft_putnbr`.
+- Watch out for edge cases: negative numbers and `0`. Think about them **before** writing.
+- Optimization isn't guaranteed: a recursion 1 million levels deep can overflow the stack. For big loops, prefer `while`.
 
-## É normal estranhar
+## It's normal to find this odd
 
-Em C, a recursão não é "mágica": é a mesma pilha de chamadas de sempre. Desenhar a pilha (como acima) com 3 ou 4 níveis resolve qualquer dúvida.
+In C, recursion isn't "magic": it's the same old call stack. Drawing the stack (as above) with 3 or 4 levels clears up any doubt.
 
-## Mini-exercício
+## Mini exercise
 
-Escreva `int	ft_sum_digits(int n)` recursiva, que devolve a soma dos dígitos de um número positivo (`1234` → `10`). Dica: `n % 10` e `n / 10`.
+Write a recursive `int	ft_sum_digits(int n)` that returns the sum of the digits of a positive number (`1234` → `10`). Hint: `n % 10` and `n / 10`.
 
-## Perguntas de fixação
+## Check yourself
 
-1. Onde ficam os parâmetros de cada chamada recursiva?
-2. Em `contagem`, por que "volta" aparece em ordem crescente?
-3. O que acontece sem caso base?
-4. Por que `ft_putnbr` recursivo imprime os dígitos na ordem certa?
+1. Where are each recursive call's parameters stored?
+2. In `contagem`, why does "volta" appear in ascending order?
+3. What happens without a base case?
+4. Why does a recursive `ft_putnbr` print the digits in the right order?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Na stack, cada chamada no seu próprio *stack frame*.
-2. Porque a chamada mais profunda (`n = 1`) é a primeira a terminar; as outras terminam depois, desempilhando.
-3. A recursão continua até estourar a stack, e o programa termina com *segmentation fault*.
-4. Porque ele resolve `nb / 10` (os dígitos da esquerda) antes e só imprime o último dígito na volta.
+1. On the stack, each call in its own *stack frame*.
+2. Because the deepest call (`n = 1`) is the first to finish; the others finish later, as the stack unwinds.
+3. The recursion goes on until it overflows the stack, and the program ends with a *segmentation fault*.
+4. Because it handles `nb / 10` (the digits on the left) first and only prints the last digit on the way back.
 
-Mini-exercício:
+Mini exercise:
 ```c
 int	ft_sum_digits(int n)
 {

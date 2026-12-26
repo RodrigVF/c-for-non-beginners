@@ -1,6 +1,6 @@
-# Resposta — simulado 01, nível 0: ft_print_reverse_alphabet
+# Answer — mock exam 01, level 0: ft_print_reverse_alphabet
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -18,18 +18,18 @@ void	ft_print_reverse_alphabet(void)
 }
 ```
 
-Arquivo: [`ft_print_reverse_alphabet.c`](ft_print_reverse_alphabet.c)
+File: [`ft_print_reverse_alphabet.c`](ft_print_reverse_alphabet.c)
 
-## Raciocínio
+## Reasoning
 
-O espelho do `ft_print_alphabet`: começa em `'z'`, decrementa (`c--`) e para depois do `'a'`.
+The mirror image of `ft_print_alphabet`: it starts at `'z'`, decrements (`c--`) and stops after `'a'`.
 
-## Erros comuns
+## Common mistakes
 
-- `while (c > 'a')`: esquece o `a`.
-- Começar em `'a'` e somar: imprime na ordem errada.
+- `while (c > 'a')`: misses the `a`.
+- Starting at `'a'` and adding: prints in the wrong order.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_print_reverse_alphabet

@@ -1,65 +1,65 @@
-# Aula 11 — Terminal e shell
+# Lesson 11 — Terminal and shell
 
-⏱️ ~10 minutos · Arquivo: [`treino.sh`](treino.sh) (cria uma pasta para treinar)
+⏱️ ~10 minutes · File: [`treino.sh`](treino.sh) (creates a folder to practice in)
 
-## Por que isso importa
+## Why this matters
 
-Programando em C, você trabalha **o tempo todo no terminal**: navega, cria pastas `ex00/`, compila, usa git. Quanto mais rápido no terminal, mais tempo sobra para o C.
+When you program in C, you work **in the terminal all the time**: navigating, creating `ex00/` folders, compiling, using git. The faster you are in the terminal, the more time is left for C.
 
-Prepare o terreno:
+Set things up:
 
 ```bash
 sh treino.sh
 cd sandbox
 ```
 
-## Navegar
+## Navigating
 
-| Comando | Faz | Exemplo |
+| Command | Does | Example |
 |---|---|---|
-| `pwd` | mostra onde você está | `pwd` |
-| `ls` | lista arquivos | `ls -la` (`-l` detalhes, `-a` inclui ocultos) |
-| `cd` | muda de pasta | `cd projeto/src`, `cd ..` (sobe), `cd ~` (home), `cd -` (volta à anterior) |
+| `pwd` | shows where you are | `pwd` |
+| `ls` | lists files | `ls -la` (`-l` details, `-a` includes hidden ones) |
+| `cd` | changes folder | `cd projeto/src`, `cd ..` (up), `cd ~` (home), `cd -` (back to the previous one) |
 
-Caminhos: `.` é a pasta atual, `..` é a de cima, `~` é a sua home, `/` é a raiz. Use **Tab** para completar nomes: digite `cd pro` e aperte Tab.
+Paths: `.` is the current folder, `..` is the one above, `~` is your home, `/` is the root. Use **Tab** to complete names: type `cd pro` and press Tab.
 
-## Criar, copiar, mover, apagar
+## Creating, copying, moving, deleting
 
-| Comando | Faz |
+| Command | Does |
 |---|---|
-| `mkdir ex00` | cria pasta (`mkdir -p a/b/c` cria o caminho todo) |
-| `touch arquivo.c` | cria arquivo vazio (ou atualiza a data, se existir) |
-| `cp origem destino` | copia (`cp -r` para pastas) |
-| `mv origem destino` | move **ou renomeia** |
-| `rm arquivo` | apaga (`rm -r pasta` para pastas) |
-| `cat arquivo` | mostra o conteúdo |
+| `mkdir ex00` | creates a folder (`mkdir -p a/b/c` creates the whole path) |
+| `touch file.c` | creates an empty file (or updates the date, if it exists) |
+| `cp source target` | copies (`cp -r` for folders) |
+| `mv source target` | moves **or renames** |
+| `rm file` | deletes (`rm -r folder` for folders) |
+| `cat file` | shows the contents |
 
-> ⚠️ `rm` **não tem lixeira**. Apagou, perdeu. Cuidado redobrado com `rm -rf` e com `*`.
+> ⚠️ `rm` **has no trash bin**. Once deleted, it's gone. Be extra careful with `rm -rf` and with `*`.
 
-## Permissões e `chmod`
+## Permissions and `chmod`
 
 ```bash
 ls -l script.sh
 ```
 ```
--rw-r--r-- 1 voce voce 35 nov 10 10:00 script.sh
+-rw-r--r-- 1 you you 35 Nov 10 10:00 script.sh
 ```
 
-Leia os 10 primeiros caracteres assim:
+Read the first 10 characters like this:
 
 ```
  -    rw-     r--     r--
- │    │       │       └── outros (others)
- │    │       └────────── grupo (group)
- │    └────────────────── dono (user)
- └─────────────────────── tipo: - arquivo, d pasta, l link
+ │    │       │       └── others
+ │    │       └────────── group
+ │    └────────────────── owner (user)
+ └─────────────────────── type: - file, d folder, l link
 ```
 
-`r` = ler, `w` = escrever, `x` = executar (para pastas, `x` = poder entrar).
+`r` = read, `w` = write, `x` = execute (for folders, `x` = being able to enter).
 
-### Notação numérica
+### Numeric notation
 
-Cada permissão tem um peso. Some os pesos de cada grupo:
+Each permission has a weight. Add up the weights in each group:
 
 ```
 r = 4    w = 2    x = 1
@@ -71,106 +71,108 @@ r-- = 4+0+0 = 4
 --- = 0
 ```
 
-Então `chmod 754 arquivo` é:
+So `chmod 754 file` is:
 
 ```
   7     5     4
  rwx   r-x   r--
- dono  grupo outros
+ owner group others
 ```
 
-Os mais comuns:
+The most common ones:
 
-| Número | Significado | Uso típico |
+| Number | Meaning | Typical use |
 |---|---|---|
-| `755` | `rwxr-xr-x` | scripts e pastas |
-| `644` | `rw-r--r--` | arquivos comuns |
-| `600` | `rw-------` | arquivos privados |
-| `700` | `rwx------` | pasta privada |
+| `755` | `rwxr-xr-x` | scripts and folders |
+| `644` | `rw-r--r--` | ordinary files |
+| `600` | `rw-------` | private files |
+| `700` | `rwx------` | private folder |
 
-Treine:
+Practice:
 
 ```bash
-./script.sh           # Permission denied: não tem x
+./script.sh           # Permission denied: no x permission
 chmod 755 script.sh
-./script.sh           # agora roda
+./script.sh           # now it runs
 ```
 
-Também existe a forma simbólica: `chmod +x script.sh`, `chmod g-w arquivo`, `chmod u=rw,go=r arquivo`.
+There's also the symbolic form: `chmod +x script.sh`, `chmod g-w file`, `chmod u=rw,go=r file`.
 
-> 💡 No WSL, arquivos dentro de `/mnt/c/...` (o disco do Windows) não guardam permissões direito. **Trabalhe dentro da home do Linux** (`~`), não em `/mnt/c`.
+> 💡 On WSL, files inside `/mnt/c/...` (the Windows disk) don't store permissions properly. **Work inside the Linux home** (`~`), not in `/mnt/c`.
 
-## `grep`: procurar texto
+## `grep`: searching for text
 
 ```bash
-grep ERRO log.txt           # linhas que contêm ERRO
-grep -c ERRO log.txt        # quantas linhas (count)
-grep -v ERRO log.txt        # linhas que NÃO contêm (invert)
-grep -i erro log.txt        # ignora maiúsculas/minúsculas
-grep -n ERRO log.txt        # mostra o número da linha
-grep -r ft_ projeto/        # procura recursivamente em pastas
-grep '^INFO' log.txt        # ^ = começo da linha
-grep 'timeout$' log.txt     # $ = fim da linha
+grep ERRO log.txt           # lines containing ERRO
+grep -c ERRO log.txt        # how many lines (count)
+grep -v ERRO log.txt        # lines NOT containing it (invert)
+grep -i erro log.txt        # ignores upper/lower case
+grep -n ERRO log.txt        # shows the line number
+grep -r ft_ projeto/        # searches folders recursively
+grep '^INFO' log.txt        # ^ = start of line
+grep 'timeout$' log.txt     # $ = end of line
 ```
 
-## Redirecionamentos
+(`ERRO` = "ERROR", the word used in the sample log.)
 
-Lembra dos canais da aula 01? `0` = entrada, `1` = saída, `2` = erros.
+## Redirections
 
-| Símbolo | Faz |
+Remember the channels from lesson 01? `0` = input, `1` = output, `2` = errors.
+
+| Symbol | Does |
 |---|---|
-| `>` | manda a saída para um arquivo (**apaga** o conteúdo antigo) |
-| `>>` | **acrescenta** no fim do arquivo |
-| `<` | lê a entrada de um arquivo |
-| `2>` | manda os erros para um arquivo |
-| `2>&1` | manda os erros para onde está indo a saída |
+| `>` | sends the output to a file (**erases** the old contents) |
+| `>>` | **appends** to the end of the file |
+| `<` | reads the input from a file |
+| `2>` | sends the errors to a file |
+| `2>&1` | sends the errors wherever the output is going |
 
 ```bash
-ls > lista.txt
-echo "nova linha" >> lista.txt
-cc arquivo_que_nao_existe.c 2> erros.txt
+ls > list.txt
+echo "new line" >> list.txt
+cc file_that_does_not_exist.c 2> errors.txt
 ```
 
 ## Pipes: `|`
 
-O pipe liga a **saída** de um comando à **entrada** do próximo. É a ideia central do Unix: comandos pequenos, combinados.
+The pipe connects the **output** of one command to the **input** of the next. It's the central idea of Unix: small commands, combined.
 
 ```bash
-cat nomes.txt | sort                  # ordena
-cat nomes.txt | sort | uniq           # ordena e remove repetidos
-grep ERRO log.txt | wc -l             # conta linhas com ERRO
-ls -l | grep '\.c$'                   # só arquivos terminados em .c
-cut -d ' ' -f 1 log.txt | sort | uniq -c   # conta por tipo
+cat nomes.txt | sort                  # sorts
+cat nomes.txt | sort | uniq           # sorts and removes duplicates
+grep ERRO log.txt | wc -l             # counts lines with ERRO
+ls -l | grep '\.c$'                   # only files ending in .c
+cut -d ' ' -f 1 log.txt | sort | uniq -c   # counts by type
 ```
 
 ```
 cat nomes.txt ──> sort ──> uniq ──> terminal
-           (saída vira entrada)
+           (output becomes input)
 ```
 
-Outros comandos que combinam bem: `wc -l` (conta linhas), `sort`, `uniq`, `head -n 3`, `tail -n 3`, `cut -d ':' -f 1` (recorta colunas), `tr`, `sed`.
+Other commands that combine well: `wc -l` (counts lines), `sort`, `uniq`, `head -n 3`, `tail -n 3`, `cut -d ':' -f 1` (cuts columns), `tr`, `sed`.
 
-## `man`: o manual
+## `man`: the manual
 
-Sem internet na sua frente? `man` resolve. Ele é dividido em **seções**:
+No internet at hand? `man` has you covered. It is divided into **sections**:
 
-| Seção | Conteúdo | Exemplo |
+| Section | Contents | Example |
 |---|---|---|
-| 1 | comandos do shell | `man 1 ls`, `man chmod` |
-| 2 | chamadas de sistema (*syscalls*) | `man 2 write` |
-| 3 | funções da biblioteca C | `man 3 malloc`, `man 3 strlen` |
+| 1 | shell commands | `man 1 ls`, `man chmod` |
+| 2 | system calls (*syscalls*) | `man 2 write` |
+| 3 | C library functions | `man 3 malloc`, `man 3 strlen` |
 
-Por que o número importa? Porque há nomes repetidos: `man printf` mostra o **comando** `printf` (seção 1); `man 3 printf` mostra a **função** C.
+Why does the number matter? Because names repeat: `man printf` shows the `printf` **command** (section 1); `man 3 printf` shows the C **function**.
 
-Dentro do `man`: `/palavra` busca, `n` vai para a próxima ocorrência, `q` sai.
+Inside `man`: `/word` searches, `n` goes to the next match, `q` quits.
 
-Uma lista das páginas mais úteis para C está em [comandos `man` úteis para C](../../02-exercicios/comandos-man.md).
+There's a list of the most useful pages for C in [useful `man` commands for C](../../02-exercicios/comandos-man.md).
 
-> No Ubuntu/WSL, as seções 2 e 3 vêm no pacote `manpages-dev`. Se `man 2 write` disser que não existe, instale com `sudo apt install manpages-dev`.
+> On Ubuntu/WSL, sections 2 and 3 come in the `manpages-dev` package. If `man 2 write` says there's no such page, install it with `sudo apt install manpages-dev`.
 
-## Scripts de shell
+## Shell scripts
 
-Um script é um arquivo de texto com comandos:
+A script is a text file with commands:
 
 ```sh
 #!/bin/sh
@@ -178,46 +180,46 @@ echo "Ola"
 ls -l | wc -l
 ```
 
-- A primeira linha (*shebang*) diz qual programa executa o arquivo.
-- Para rodar com `./script.sh`, ele precisa de permissão `x`. Sem ela, rode com `sh script.sh`.
-- `$1`, `$2`... são os argumentos. `$#` é a quantidade. `$?` é o código de saída do último comando.
+- The first line (*shebang*) says which program runs the file.
+- To run it with `./script.sh`, it needs the `x` permission. Without it, run `sh script.sh`.
+- `$1`, `$2`... are the arguments. `$#` is how many there are. `$?` is the exit code of the last command.
 
-## É normal estranhar
+## It's normal to find this odd
 
-Parece que o terminal é mais lento que clicar. Na primeira semana é. Depois de alguns dias usando Tab, setas para cima (histórico) e `Ctrl+R` (busca no histórico), ele fica muito mais rápido.
+The terminal seems slower than clicking. In the first week, it is. After a few days of using Tab, the up arrow (history) and `Ctrl+R` (history search), it gets much faster.
 
-## Mini-exercício (na sandbox)
+## Mini exercise (in the sandbox)
 
-1. Crie `ex00/` e `ex01/` e mova `script.sh` para `ex00/`.
-2. Deixe `ex00/script.sh` com permissão `rwxr-x---` (número?).
-3. Com um único pipeline, mostre os nomes de `nomes.txt` sem repetição e ordenados.
-4. Conte quantas linhas de `log.txt` **não** são `INFO`.
-5. Salve a lista de arquivos `.c` de `projeto/src` num arquivo `fontes.txt`.
+1. Create `ex00/` and `ex01/` and move `script.sh` to `ex00/`.
+2. Give `ex00/script.sh` the permission `rwxr-x---` (which number?).
+3. With a single pipeline, show the names in `nomes.txt` sorted and without duplicates.
+4. Count how many lines of `log.txt` are **not** `INFO`.
+5. Save the list of `.c` files in `projeto/src` to a file called `fontes.txt`.
 
-## Perguntas de fixação
+## Check yourself
 
-1. Qual o número de `rw-r-----`?
-2. Diferença entre `>` e `>>`?
-3. O que `ls | wc -l` mostra?
-4. Que seção do `man` documenta `malloc`? E `write`?
-5. Por que `./script.sh` pode dar "Permission denied"?
+1. What is the number for `rw-r-----`?
+2. What's the difference between `>` and `>>`?
+3. What does `ls | wc -l` show?
+4. Which section of `man` documents `malloc`? And `write`?
+5. Why can `./script.sh` give "Permission denied"?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
 1. `640`.
-2. `>` substitui o conteúdo do arquivo; `>>` acrescenta no fim.
-3. O número de linhas da saída do `ls`, ou seja, quantos itens há na pasta.
-4. `malloc`: seção 3 (biblioteca C). `write`: seção 2 (syscall).
-5. Porque o arquivo não tem permissão de execução (`x`). Resolve com `chmod +x script.sh` (ou `chmod 755`).
+2. `>` replaces the file's contents; `>>` appends to the end.
+3. The number of lines in the output of `ls`, that is, how many items are in the folder.
+4. `malloc`: section 3 (C library). `write`: section 2 (syscall).
+5. Because the file doesn't have the execute permission (`x`). Fix it with `chmod +x script.sh` (or `chmod 755`).
 
-Mini-exercício:
+Mini exercise:
 ```bash
 mkdir ex00 ex01
 mv script.sh ex00/
 chmod 750 ex00/script.sh
-sort nomes.txt | uniq          # ou: sort -u nomes.txt
-grep -v INFO log.txt | wc -l   # ou: grep -vc INFO log.txt
+sort nomes.txt | uniq          # or: sort -u nomes.txt
+grep -v INFO log.txt | wc -l   # or: grep -vc INFO log.txt
 ls projeto/src | grep '\.c$' > fontes.txt
 ```
 

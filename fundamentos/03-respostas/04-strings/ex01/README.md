@@ -1,6 +1,6 @@
-# Resposta — strings/ex01: ft_strcmp
+# Answer — strings/ex01: ft_strcmp
 
-## Solução
+## Solution
 
 ```c
 int	ft_strcmp(char *s1, char *s2)
@@ -14,36 +14,36 @@ int	ft_strcmp(char *s1, char *s2)
 }
 ```
 
-Arquivo: [`ft_strcmp.c`](ft_strcmp.c)
+File: [`ft_strcmp.c`](ft_strcmp.c)
 
-## Raciocínio
+## Reasoning
 
-1. Avança enquanto os caracteres são iguais **e** `s1` não acabou.
-2. Não precisa testar se `s2` acabou: se `s2[i]` for `'\0'` e `s1[i]` não, eles já são diferentes e o laço para.
-3. Ao parar, a diferença entre os caracteres atuais diz quem é "maior".
+1. It moves forward while the characters are equal **and** `s1` hasn't ended.
+2. No need to test whether `s2` has ended: if `s2[i]` is `'\0'` and `s1[i]` isn't, they already differ and the loop stops.
+3. When it stops, the difference between the current characters says which is "greater".
 
 ```
 "abc" vs "abd"         "abc" vs "ab"
-  a = a  → avança        a = a → avança
-  b = b  → avança        b = b → avança
-  c ≠ d  → para          c ≠ \0 → para
-  'c' - 'd' = -1         'c' - 0 = 99  (positivo)
+  a = a  → moves on        a = a → moves on
+  b = b  → moves on        b = b → moves on
+  c ≠ d  → stops          c ≠ \0 → stops
+  'c' - 'd' = -1         'c' - 0 = 99  (positive)
 ```
 
-4. **Por que `unsigned char`?** O `char` no Linux x86 tem sinal: o byte `0x80` vale `-128`. A `strcmp` padrão compara como `unsigned char` (`0x80` = `128`, maior que `'a'`). Sem o cast, o caso 9 do teste (`"\200"` contra `"a"`) dá o sinal errado.
+4. **Why `unsigned char`?** On x86 Linux, `char` is signed: the byte `0x80` is `-128`. The standard `strcmp` compares as `unsigned char` (`0x80` = `128`, greater than `'a'`). Without the cast, test case 9 (`"\200"` against `"a"`) gives the wrong sign.
 
-## Erros comuns
+## Common mistakes
 
-- Devolver só `-1`, `0` ou `1`: pela especificação (`man 3 strcmp`) só o sinal importa, e o teste deste repositório compara só o **sinal**. Mas não dá para saber de antemão como uma correção vai comparar; devolver a diferença, como a função original costuma fazer, é o mais seguro.
-- Condição `s1[i] && s2[i] && s1[i] == s2[i]`: funciona, só é redundante.
-- Comparar ponteiros (`s1 == s2`): compara endereços, não conteúdo.
+- Returning only `-1`, `0` or `1`: by the specification (`man 3 strcmp`) only the sign matters, and this repository's test compares only the **sign**. But you can't know in advance how a checker will compare; returning the difference, as the original function usually does, is the safest choice.
+- The condition `s1[i] && s2[i] && s1[i] == s2[i]`: it works, it's just redundant.
+- Comparing pointers (`s1 == s2`): compares addresses, not contents.
 
-## Casos extremos
+## Edge cases
 
-- `""` vs `""` → 0; `""` vs `"a"` → negativo; `"a"` vs `""` → positivo.
-- Prefixo: `"ab"` vs `"abc"` → negativo.
+- `""` vs `""` → 0; `""` vs `"a"` → negative; `"a"` vs `""` → positive.
+- Prefix: `"ab"` vs `"abc"` → negative.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_strcmp

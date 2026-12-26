@@ -1,6 +1,6 @@
-# Resposta — básico/ex06: ft_putnbr
+# Answer — basics/ex06: ft_putnbr
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -28,30 +28,30 @@ void	ft_putnbr(int nb)
 }
 ```
 
-Arquivo: [`ft_putnbr.c`](ft_putnbr.c)
+File: [`ft_putnbr.c`](ft_putnbr.c)
 
-## Raciocínio
+## Reasoning
 
-**1. Separar dígitos.** `% 10` dá o último dígito, `/ 10` remove o último dígito (aula 04).
+**1. Splitting digits.** `% 10` gives the last digit, `/ 10` removes the last digit (lesson 04).
 
-**2. Ordem.** Pegando `% 10` primeiro, os dígitos saem de trás para frente (`3`, `2`, `1`). A recursão resolve: imprime o "resto da esquerda" (`nb / 10`) **antes** do último dígito.
+**2. Order.** Taking `% 10` first, the digits come out backwards (`3`, `2`, `1`). Recursion solves it: it prints the "rest on the left" (`nb / 10`) **before** the last digit.
 
 ```
 ft_putnbr(123)
  ├─ ft_putnbr(12)
  │   ├─ ft_putnbr(1)
- │   │    └─ escreve '1'
- │   └─ escreve '2'
- └─ escreve '3'
+ │   │    └─ writes '1'
+ │   └─ writes '2'
+ └─ writes '3'
 ```
 
-**3. Dígito para caractere.** `nb % 10 + '0'`: `3 + 48 = 51 = '3'`.
+**3. Digit to character.** `nb % 10 + '0'`: `3 + 48 = 51 = '3'`.
 
-**4. Negativos.** Escreve `-` e trabalha com `-nb`.
+**4. Negatives.** It writes `-` and works with `-nb`.
 
-**5. INT_MIN.** `-(-2147483648)` = `2147483648`, que **não cabe** num `int` (máximo `2147483647`). É overflow e comportamento indefinido. Por isso o caso é tratado antes, escrevendo a string pronta.
+**5. INT_MIN.** `-(-2147483648)` = `2147483648`, which **doesn't fit** in an `int` (maximum `2147483647`). It's overflow and undefined behavior. That's why this case is handled first, by writing the ready-made string.
 
-## Alternativa sem caso especial: usar `long`
+## Alternative without a special case: using `long`
 
 ```c
 void	ft_putnbr(int nb)
@@ -70,20 +70,20 @@ void	ft_putnbr(int nb)
 }
 ```
 
-Cuidado: aqui `ft_putnbr(n / 10)` recebe um `long` e converte para `int`. Funciona porque `n / 10` sempre cabe num `int`. A versão de [`01-exemplos/util/ft_util.c`](../../../01-exemplos/util/ft_util.c) usa essa ideia.
+Careful: here `ft_putnbr(n / 10)` receives a `long` and converts it to `int`. It works because `n / 10` always fits in an `int`. The version in [`01-exemplos/util/ft_util.c`](../../../01-exemplos/util/ft_util.c) uses this idea.
 
-## Erros comuns
+## Common mistakes
 
-- Não tratar `INT_MIN`: imprime lixo como `-(` (o teste mostra exatamente isso).
-- Imprimir `nb % 10` sem somar `'0'`: sai um caractere de controle.
-- `if (nb > 10)` em vez de `>= 10`: `ft_putnbr(10)` imprime só `0`.
-- Usar `printf` ou `itoa`: proibidos.
+- Not handling `INT_MIN`: prints garbage like `-(` (the test shows exactly that).
+- Printing `nb % 10` without adding `'0'`: a control character comes out.
+- `if (nb > 10)` instead of `>= 10`: `ft_putnbr(10)` prints only `0`.
+- Using `printf` or `itoa`: forbidden.
 
-## Casos extremos testados
+## Edge cases tested
 
 `0`, `7`, `-7`, `10`, `42`, `-42`, `100000`, `INT_MAX`, `INT_MIN`, `INT_MIN + 1`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_putnbr

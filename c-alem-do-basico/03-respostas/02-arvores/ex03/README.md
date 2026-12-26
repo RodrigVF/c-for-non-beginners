@@ -1,6 +1,6 @@
-# Resposta — árvores/ex03: ft_arvore_conta
+# Answer — trees/ex03: ft_arvore_conta
 
-## Solução
+## Solution
 
 ```c
 #include "arvore.h"
@@ -13,25 +13,25 @@ int	ft_arvore_conta(t_arvore *raiz)
 }
 ```
 
-Arquivo: [`ft_arvore_conta.c`](ft_arvore_conta.c)
+File: [`ft_arvore_conta.c`](ft_arvore_conta.c)
 
-## Raciocínio
+## Reasoning
 
-1. Caso base: árvore vazia tem 0 nós.
-2. Senão: 1 (o próprio nó) + os nós da esquerda + os nós da direita. Cada subárvore é contada pela mesma função.
+1. Base case: an empty tree has 0 nodes.
+2. Otherwise: 1 (the node itself) + the nodes on the left + the nodes on the right. Each subtree is counted by the same function.
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o caso `NULL`: a recursão chega numa folha, chama para `esq == NULL` e faz `raiz->esq` com `raiz == NULL`.
+- Forgetting the `NULL` case: the recursion reaches a leaf, calls itself on `esq == NULL` and does `raiz->esq` with `raiz == NULL`.
 
-## Casos extremos
+## Edge cases
 
-- Árvore vazia → 0. Um nó só → 1.
+- Empty tree → 0. A single node → 1.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_arvore_conta
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

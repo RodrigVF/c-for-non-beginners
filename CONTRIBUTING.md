@@ -1,74 +1,74 @@
-# Como contribuir
+# How to contribute
 
-Este projeto é **open-source** e aceita contribuições: correções de texto, explicações melhores, exercícios novos ou trilhas inteiras.
+This project is **open source** and welcomes contributions: text fixes, better explanations, new exercises or whole new tracks.
 
-## Antes de abrir um pull request
+## Before opening a pull request
 
-1. **Código C** segue a [convenção deste material](fundamentos/convencao.md) e compila com `cc -Wall -Wextra -Werror`.
-2. **Exercício novo** precisa de teste em `<trilha>/testes/<nome>/` (`main.c` e `esperado.txt`) e de resposta em `<trilha>/03-respostas/`. Confira com:
+1. **C code** follows [this material's style guide](fundamentos/convencao.md) and compiles with `cc -Wall -Wextra -Werror`.
+2. **A new exercise** needs a test in `<track>/testes/<name>/` (`main.c` and `esperado.txt`) and an answer in `<track>/03-respostas/`. Check it with:
    ```bash
    cd fundamentos && ./testes/rodar_todos.sh --resposta
    cd ../c-alem-do-basico && ./testes/rodar_todos.sh --resposta
    ```
-3. **Tradução:** cada `README.md` tem uma versão em inglês ao lado, `README.en.md`. Se mudar um, mude o outro. Os textos da interface ficam em `site/locales/`.
-4. **Site:** gere de novo e inclua a pasta `docs/` no commit:
+3. **Translation:** the main text is in English. Each `README.md` has a Portuguese version next to it, `README.pt-BR.md`. If you change one, change the other. Interface texts live in `site/locales/`.
+4. **Site:** build it again and include the `docs/` folder in the commit:
    ```bash
    python3 site/build.py
    ```
-5. **Conteúdo próprio.** Escreva exercícios e textos seus; não copie material de cursos ou livros sem permissão.
+5. **Original content.** Write your own exercises and texts; don't copy material from courses or books without permission.
 
-## Estrutura do repositório
+## Repository structure
 
 ```
 c-for-non-beginners/
-├── README.md            ← página inicial
-├── fundamentos/         ← trilha "Fundamentos de C"
-├── c-alem-do-basico/    ← trilha "C além do básico"
-├── site/                ← código do site e o gerador (build.py)
-├── docs/                ← site pronto, gerado (não edite à mão)
-├── vercel.json          ← configuração da Vercel
-└── .vscode/             ← configuração do editor (tabs, régua de 80 colunas)
+├── README.md            ← home page
+├── fundamentos/         ← "C Fundamentals" track
+├── c-alem-do-basico/    ← "C Beyond the Basics" track
+├── site/                ← site code and generator (build.py)
+├── docs/                ← finished, generated site (don't edit by hand)
+├── vercel.json          ← Vercel configuration
+└── .vscode/             ← editor settings (tabs, 80-column ruler)
 ```
 
-Cada trilha segue o mesmo formato: `01-exemplos/` (aulas), `02-exercicios/` (enunciados), `03-respostas/` (uma pasta por exercício), `testes/` e `run.sh`.
+Every track has the same layout: `01-exemplos/` (lessons), `02-exercicios/` (exercises), `03-respostas/` (answers, one folder per exercise), `testes/` (tests) and `run.sh`.
 
-## Como adicionar uma trilha nova
+## How to add a new track
 
-1. Crie uma pasta na raiz, por exemplo `ponteiros-avancados/`, com um `README.md` curto (a página inicial da trilha) e um `trilha.json`:
+1. Create a folder at the root, for example `ponteiros-avancados/`, with a short `README.md` (the track's home page) and a `trilha.json`:
 
 ```json
 {
   "ordem": 3,
-  "titulo": "Ponteiros avançados",
-  "curto": "Ponteiros",
-  "descricao": "Uma frase sobre a trilha.",
+  "titulo": "Advanced pointers",
+  "curto": "Pointers",
+  "descricao": "One sentence about the track.",
   "guia": ["ambiente"],
   "etapas": [
-    {"titulo": "Ponteiros para função", "aulas": ["01", "02"], "exercicios": ["01-funcoes"]}
+    {"titulo": "Function pointers", "aulas": ["01", "02"], "exercicios": ["01-funcoes"]}
   ],
-  "en": {
-    "titulo": "Advanced pointers",
-    "curto": "Pointers",
-    "descricao": "One sentence about the track.",
-    "etapas": ["Function pointers"]
+  "pt": {
+    "titulo": "Ponteiros avançados",
+    "curto": "Ponteiros",
+    "descricao": "Uma frase sobre a trilha.",
+    "etapas": ["Ponteiros para função"]
   }
 }
 ```
 
-2. `etapas` monta o menu por assunto: as aulas (`01-exemplos/01-...`) e, logo depois, os módulos de exercício (`02-exercicios/01-funcoes/`). `guia` lista páginas `.md` da raiz da trilha que aparecem no começo do menu. Sem `etapas`, o menu lista as pastas em ordem alfabética. `en` guarda os títulos em inglês, com os assuntos na mesma ordem.
-3. Num módulo de exercícios, cada exercício começa com `## Exercício 00: nome` (`## Exercise 00: name` em inglês). A resposta em `03-respostas/<módulo>/ex00/README.md` aparece embutida, escondida, logo abaixo do enunciado.
-4. Num README, o que estiver entre `<!-- so-github -->` e `<!-- /so-github -->` aparece só no GitHub (no site, o menu e a lista de assuntos já fazem esse papel).
+2. `etapas` builds the menu by topic: the lessons (`01-exemplos/01-...`) and, right after them, the exercise modules (`02-exercicios/01-funcoes/`). `guia` lists `.md` pages from the track's root that appear at the start of the menu. Without `etapas`, the menu lists the folders in alphabetical order. `pt` holds the Portuguese titles, with the topics in the same order.
+3. In an exercise module, each exercise starts with `## Exercise 00: name` (`## Exercício 00: nome` in Portuguese). The answer in `03-respostas/<module>/ex00/README.md` is embedded, hidden, right below the exercise.
+4. In a README, anything between `<!-- so-github -->` and `<!-- /so-github -->` only shows on GitHub (on the site, the menu and the topic list already do that job).
 
-## O site
+## The site
 
-É **estático** (HTML, CSS e JavaScript, sem backend). O botão "Apoie o projeto" e o texto da licença do rodapé ficam em [`site/config.json`](site/config.json).
+It is **static** (HTML, CSS and JavaScript, no backend). The "Support the project" link and the license text in the footer are in [`site/config.json`](site/config.json).
 
 ```bash
-python3 site/build.py                       # gera docs/
-python3 -m http.server 8000 --directory docs # vê localmente
+python3 site/build.py                       # builds docs/
+python3 -m http.server 8000 --directory docs # view it locally
 ```
 
-**Vercel:** o [`vercel.json`](vercel.json) diz que não há framework e que os arquivos prontos estão em `docs/`. Se um deploy aparecer como **Blocked** (*"the commit author doesn't have permission"*), conecte a conta do GitHub à Vercel (Account Settings → Authentication). Enquanto isso, dá para publicar a partir de uma pasta sem git:
+**Vercel:** [`vercel.json`](vercel.json) says there is no framework and that the finished files are in `docs/`. If a deploy shows up as **Blocked** (*"the commit author doesn't have permission"*), connect your GitHub account to Vercel (Account Settings → Authentication). In the meantime, you can publish from a folder without git:
 
 ```bash
 python3 site/build.py
@@ -77,6 +77,6 @@ cp -r docs vercel.json .vercel /tmp/cfnb-deploy/
 cd /tmp/cfnb-deploy && npx vercel deploy --prod
 ```
 
-## Licença das contribuições
+## License of contributions
 
-Ao contribuir, você concorda que o seu código fica sob a licença [MIT](LICENSE) e os seus textos sob a [CC BY 4.0](LICENSE-CONTEUDO.md), como o resto do projeto.
+By contributing, you agree that your code is released under the [MIT](LICENSE) license and your texts under [CC BY 4.0](LICENSE-CONTEUDO.md), like the rest of the project.

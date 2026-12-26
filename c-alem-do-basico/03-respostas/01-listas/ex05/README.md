@@ -1,6 +1,6 @@
-# Resposta — listas/ex05: ft_lista_inverte
+# Answer — lists/ex05: ft_lista_inverte
 
-## Solução
+## Solution
 
 ```c
 #include "lista.h"
@@ -26,28 +26,30 @@ void	ft_lista_inverte(t_no **lista)
 }
 ```
 
-Arquivo: [`ft_lista_inverte.c`](ft_lista_inverte.c)
+File: [`ft_lista_inverte.c`](ft_lista_inverte.c)
 
-## Raciocínio
+(`anterior` = "previous"; `atual` = "current"; `seguinte` = "following".)
 
-1. Começa com `anterior = NULL`: o primeiro nó vai virar o último, e o último aponta para `NULL`.
-2. Em cada nó: guarda `seguinte`, vira a seta (`atual->prox = anterior`) e anda os dois ponteiros uma casa.
-3. Quando `atual` chega a `NULL`, `anterior` é o antigo último nó: o novo início.
-4. Desenhe três caixinhas no papel e faça o laço à mão: fica bem mais claro.
+## Reasoning
 
-## Erros comuns
+1. It starts with `anterior = NULL`: the first node will become the last, and the last one points to `NULL`.
+2. At each node: save `seguinte`, flip the arrow (`atual->prox = anterior`) and move both pointers one step.
+3. When `atual` reaches `NULL`, `anterior` is the old last node: the new start.
+4. Draw three boxes on paper and run the loop by hand: it becomes much clearer.
 
-- Não guardar `seguinte` antes de virar a seta: o resto da lista se perde.
-- Esquecer `*lista = anterior;` no fim: quem chamou continua apontando para o antigo primeiro, que agora é o último (a lista parece ter um nó só).
+## Common mistakes
 
-## Casos extremos
+- Not saving `seguinte` before flipping the arrow: the rest of the list is lost.
+- Forgetting `*lista = anterior;` at the end: the caller still points to the old first node, which is now the last (the list seems to have a single node).
 
-- Lista vazia e lista de um nó: o laço funciona sem caso especial.
+## Edge cases
 
-## Testando
+- Empty list and one-node list: the loop works without a special case.
+
+## How to test
 
 ```bash
 ./run.sh ft_lista_inverte
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

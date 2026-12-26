@@ -1,6 +1,6 @@
-# Resposta — simulado 04, nível 0: ft_last_arg
+# Answer — mock exam 04, level 0: ft_last_arg
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -21,25 +21,25 @@ int	main(int argc, char **argv)
 }
 ```
 
-Arquivo: [`ft_last_arg.c`](ft_last_arg.c)
+File: [`ft_last_arg.c`](ft_last_arg.c)
 
-## Raciocínio
+## Reasoning
 
-1. O último argumento está em `argv[argc - 1]`.
-2. Só existe argumento se `argc > 1`. Sem argumentos, `argv[argc - 1]` seria `argv[0]`, o nome do programa, que **não** deve ser impresso.
-3. O `\n` é impresso em todos os casos, por isso fica fora do `if`.
+1. The last argument is in `argv[argc - 1]`.
+2. There is only an argument if `argc > 1`. With no arguments, `argv[argc - 1]` would be `argv[0]`, the program's name, which must **not** be printed.
+3. The `\n` is printed in every case, so it stays outside the `if`.
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o `if (argc > 1)` e imprimir o nome do programa quando não há argumentos.
-- Colocar o `\n` dentro do `if`: sem argumentos, a saída fica vazia em vez de uma linha vazia.
+- Forgetting the `if (argc > 1)` and printing the program's name when there are no arguments.
+- Putting the `\n` inside the `if`: with no arguments, the output is empty instead of an empty line.
 
-## Casos extremos
+## Edge cases
 
-- Último argumento vazio (`./ft_last_arg x ""`): imprime só o `\n`.
-- Um argumento só: ele mesmo é o último.
+- Empty last argument (`./ft_last_arg x ""`): prints only the `\n`.
+- A single argument: it is itself the last one.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_last_arg

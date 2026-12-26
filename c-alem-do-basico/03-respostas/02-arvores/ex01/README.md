@@ -1,6 +1,6 @@
-# Resposta — árvores/ex01: ft_arvore_insere
+# Answer — trees/ex01: ft_arvore_insere
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -26,29 +26,29 @@ void	ft_arvore_insere(t_arvore **raiz, int valor)
 }
 ```
 
-Arquivo: [`ft_arvore_insere.c`](ft_arvore_insere.c)
+File: [`ft_arvore_insere.c`](ft_arvore_insere.c)
 
-## Raciocínio
+## Reasoning
 
-1. Caso base: `*raiz == NULL` é o lugar do valor. Aloca o nó e escreve o endereço **direto** em `*raiz`, que é a raiz de quem chamou ou o campo `esq`/`dir` do pai.
-2. Menor: desce para a esquerda passando `&(*raiz)->esq`, o endereço do campo. Maior: para a direita.
-3. Igual: não entra em nenhum `if`, e o valor repetido é ignorado.
+1. Base case: `*raiz == NULL` is the value's place. It allocates the node and writes the address **directly** into `*raiz`, which is the caller's root or the parent's `esq`/`dir` field.
+2. Smaller: go down to the left, passing `&(*raiz)->esq`, the address of the field. Larger: to the right.
+3. Equal: it doesn't enter any `if`, and the repeated value is ignored.
 
-## Erros comuns
+## Common mistakes
 
-- Passar `(*raiz)->esq` (sem `&`): a recursão recebe uma cópia, o nó novo não fica ligado e vaza.
-- Usar `<=` para ir à esquerda: os repetidos entram na árvore.
+- Passing `(*raiz)->esq` (without `&`): the recursion receives a copy, the new node isn't linked and leaks.
+- Using `<=` to go left: repeated values enter the tree.
 
-## Casos extremos
+## Edge cases
 
-- Árvore vazia → o nó vira a raiz.
-- Valores em ordem crescente → cada um vai para a direita do anterior, e a árvore vira uma "lista".
-- `raiz == NULL` → não faz nada.
+- Empty tree → the node becomes the root.
+- Values in ascending order → each one goes to the right of the previous one, and the tree becomes a "list".
+- `raiz == NULL` → does nothing.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_arvore_insere
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

@@ -1,43 +1,43 @@
-# Aula 08 — Ponteiros
+# Lesson 08 — Pointers
 
-⏱️ ~10 minutos · Arquivos: [`enderecos.c`](enderecos.c), [`swap.c`](swap.c), [`aritmetica.c`](aritmetica.c)
+⏱️ ~10 minutes · Files: [`enderecos.c`](enderecos.c), [`swap.c`](swap.c), [`aritmetica.c`](aritmetica.c)
 
-> Esta é a aula mais importante. Se precisar, leia duas vezes. **Todo mundo** acha ponteiro confuso no começo.
+> This is the most important lesson. Read it twice if you need to. **Everyone** finds pointers confusing at first.
 
-## A ideia central
+## The core idea
 
-A memória é uma rua enorme de casas numeradas. Cada casa guarda **1 byte**. O número da casa é o **endereço**.
+Memory is a huge street of numbered houses. Each house holds **1 byte**. The house number is the **address**.
 
-Um **ponteiro** é uma variável que guarda um endereço. Só isso.
+A **pointer** is a variable that holds an address. That's all.
 
 ```
-endereço:  ...  0x...55c  0x...55d  0x...55e  0x...55f  ...   0x...560
+address:   ...  0x...55c  0x...55d  0x...55e  0x...55f  ...   0x...560
                ┌─────────────────────────────────────────┐
-               │              n = 42                     │   (int: 4 casas)
+               │              n = 42                     │   (int: 4 houses)
                └─────────────────────────────────────────┘
                    ↑
-                   p guarda 0x...55c  ("o n mora aqui")
+                   p holds 0x...55c  ("n lives here")
 ```
 
-## Os dois operadores
+## The two operators
 
-| Operador | Lê-se | Faz |
+| Operator | Reads as | Does |
 |---|---|---|
-| `&x` | "endereço de x" | dá o endereço onde `x` mora |
-| `*p` | "o que está em p" | vai até o endereço guardado em `p` e acessa o valor |
+| `&x` | "address of x" | gives the address where `x` lives |
+| `*p` | "what is at p" | goes to the address stored in `p` and accesses the value |
 
-E na **declaração**, `*` significa "isto é um ponteiro":
+And in a **declaration**, `*` means "this is a pointer":
 
 ```c
 int	n;
-int	*p;     /* p é um ponteiro para int */
+int	*p;     /* p is a pointer to int */
 
 n = 42;
-p = &n;     /* p recebe o endereço de n */
-*p = 7;     /* vá até o endereço em p e escreva 7. Agora n vale 7 */
+p = &n;     /* p gets the address of n */
+*p = 7;     /* go to the address in p and write 7. Now n is 7 */
 ```
 
-> ⚠️ O mesmo símbolo `*` tem dois papéis: na declaração (`int *p;`) diz o tipo; numa expressão (`*p = 7;`) acessa o conteúdo. Isso confunde todo mundo no começo.
+> ⚠️ The same symbol `*` plays two roles: in the declaration (`int *p;`) it states the type; in an expression (`*p = 7;`) it accesses the contents. This confuses everyone at first.
 
 ```bash
 cc -Wall -Wextra -Werror enderecos.c ../util/ft_util.c && ./a.out
@@ -51,15 +51,15 @@ p            = 0x7ffd87c1f55c
 apos *p = 7, n = 7
 ```
 
-(Os endereços mudam a cada execução. Isso é normal: é uma proteção do sistema.)
+(`apos` = "after". The addresses change on every run. That's normal: it's a system protection.)
 
-## Por que o ponteiro tem tipo (`int *`, `char *`)?
+## Why does a pointer have a type (`int *`, `char *`)?
 
-Todo ponteiro guarda só um endereço (8 bytes). O tipo diz **o que tem lá**: quantos bytes ler com `*p` e como interpretar. `*p` com `int *` lê 4 bytes; com `char *`, 1 byte.
+Every pointer holds just an address (8 bytes). The type says **what is there**: how many bytes to read with `*p` and how to interpret them. `*p` with `int *` reads 4 bytes; with `char *`, 1 byte.
 
-## Passagem "por referência" (é por valor de um endereço)
+## Passing "by reference" (it's an address passed by value)
 
-Lembra que na aula 06 a função recebia uma cópia? O truque é **copiar o endereço**. A cópia do endereço ainda aponta para a casa original.
+Remember that in lesson 06 the function got a copy? The trick is to **copy the address**. The copy of the address still points to the original house.
 
 ```c
 void	troca(int *a, int *b)
@@ -74,10 +74,12 @@ void	troca(int *a, int *b)
 troca(&x, &y);
 ```
 
+(`troca` = "swap".)
+
 ```
  main                         troca
 ┌──────────┐               ┌──────────────┐
-│ x = 1    │ <──────────── │ a = &x       │   *a = *b  → muda o x de verdade
+│ x = 1    │ <──────────── │ a = &x       │   *a = *b  → changes the real x
 │ y = 2    │ <──────────── │ b = &y       │
 └──────────┘               └──────────────┘
 ```
@@ -91,15 +93,17 @@ depois de troca_errada(x, y): x=1 y=2
 depois de troca(&x, &y):      x=2 y=1
 ```
 
-É exatamente o exercício `ft_swap`. E é como uma função "devolve" vários valores: `ft_div_mod(a, b, &div, &mod)`.
+(`depois de` = "after"; `troca_errada` = "wrong swap".)
 
-## `NULL`: o ponteiro que não aponta para nada
+That's exactly the `ft_swap` exercise. And it's how a function "returns" several values: `ft_div_mod(a, b, &div, &mod)`.
 
-`NULL` é o endereço `0`, reservado para dizer "não aponta para lugar nenhum". Acessar `*p` com `p == NULL` causa *segmentation fault*. Funções que podem falhar (como `malloc`) devolvem `NULL`.
+## `NULL`: the pointer that points to nothing
 
-## Aritmética de ponteiros
+`NULL` is the address `0`, reserved to say "points nowhere". Accessing `*p` with `p == NULL` causes a *segmentation fault*. Functions that can fail (like `malloc`) return `NULL`.
 
-Somar `1` a um ponteiro avança **um elemento**, não um byte. O compilador multiplica pelo tamanho do tipo.
+## Pointer arithmetic
+
+Adding `1` to a pointer moves it forward by **one element**, not one byte. The compiler multiplies by the size of the type.
 
 ```bash
 cc -Wall -Wextra -Werror aritmetica.c ../util/ft_util.c && ./a.out
@@ -114,61 +118,61 @@ s + 1 = 0x561a0f97500a -> 98      ← +1 byte (char)
 a b c
 ```
 
-E aqui está o segredo dos arrays:
+And here is the secret of arrays:
 
-> **`tab[i]` é exatamente `*(tab + i)`.**
+> **`tab[i]` is exactly `*(tab + i)`.**
 
-O colchete é só uma forma mais bonita de escrever aritmética de ponteiros. Por isso arrays e ponteiros parecem a mesma coisa.
+The brackets are just a nicer way to write pointer arithmetic. That's why arrays and pointers look like the same thing.
 
-Percorrer uma string movendo o ponteiro (estilo muito comum):
+Walking through a string by moving the pointer (a very common style):
 
 ```c
 while (*str != '\0')
 {
 	ft_putchar(*str);
-	str++;           /* avança para o próximo char */
+	str++;           /* moves to the next char */
 }
 ```
 
-## Ponteiro para ponteiro (`int **`)
+## Pointer to pointer (`int **`)
 
-É só um ponteiro que guarda o endereço de outro ponteiro. Aparece em `char **strs` (array de strings) e em exercícios que encadeiam vários `*` (`int ***p`...). Leia de dentro para fora: `**p` é "o que está no endereço que está em p".
+It's just a pointer that holds the address of another pointer. It shows up in `char **strs` (array of strings) and in exercises that chain several `*` (`int ***p`...). Read it from the inside out: `**p` is "what is at the address that is at p".
 
-## Resumo visual
+## Visual summary
 
 ```
-int	n;     n  = 42           (um int)
-int	*p;    p  = &n           (endereço de n)
-           *p = 42           (o valor lá: o próprio n)
-           &p = endereço de p (p também mora em algum lugar!)
+int	n;     n  = 42           (an int)
+int	*p;    p  = &n           (address of n)
+           *p = 42           (the value there: n itself)
+           &p = address of p (p also lives somewhere!)
 ```
 
-## É normal estranhar
+## It's normal to find this odd
 
-Se você vem de Java/Python/JS, você **já usou** ponteiros sem saber: toda variável de objeto é um. A diferença é que C mostra o endereço e deixa você fazer contas com ele. Desenhar caixinhas e setas no papel resolve 90% das dúvidas. Faça isso em todo exercício de ponteiro.
+If you come from Java/Python/JS, you have **already used** pointers without knowing it: every object variable is one. The difference is that C shows you the address and lets you do math with it. Drawing boxes and arrows on paper solves 90% of the doubts. Do it in every pointer exercise.
 
-## Mini-exercício
+## Mini exercise
 
-Escreva `void	ft_set_zero(int *n)` que zera a variável de quem chamou. Depois `void	ft_inc_all(int *tab, int size)` que soma 1 em cada elemento do array usando só aritmética de ponteiros (sem `[ ]`).
+Write `void	ft_set_zero(int *n)`, which zeroes the caller's variable. Then `void	ft_inc_all(int *tab, int size)`, which adds 1 to each element of the array using only pointer arithmetic (no `[ ]`).
 
-## Perguntas de fixação
+## Check yourself
 
-1. O que guarda uma variável do tipo `int *`?
-2. Após `p = &n; *p = 3;`, quanto vale `n`?
-3. Se `p` é `int *` e vale `0x1000`, quanto vale `p + 2`?
-4. Escreva `tab[3]` usando só `*` e `+`.
-5. Por que `ft_swap` precisa receber ponteiros?
+1. What does a variable of type `int *` hold?
+2. After `p = &n; *p = 3;`, what is `n`?
+3. If `p` is an `int *` with the value `0x1000`, what is `p + 2`?
+4. Write `tab[3]` using only `*` and `+`.
+5. Why does `ft_swap` need to receive pointers?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Um endereço de memória onde há um `int`.
+1. A memory address where there is an `int`.
 2. `3`.
 3. `0x1008` (2 × 4 bytes).
 4. `*(tab + 3)`.
-5. Porque C passa argumentos por valor: com `int`, a função trocaria só cópias. Com os endereços, ela altera as variáveis originais.
+5. Because C passes arguments by value: with `int`, the function would only swap copies. With the addresses, it changes the original variables.
 
-Mini-exercício:
+Mini exercise:
 ```c
 #include "../util/ft_util.h"
 
@@ -212,6 +216,6 @@ int	main(void)
 cc -Wall -Wextra -Werror arquivo.c ../util/ft_util.c && ./a.out
 ```
 
-Saída: `0 9` (`x` foi zerado, e o array virou `{2, 3, 4}`). Em `ft_inc_all`, `fim` aponta para logo depois do último elemento, e `tab` avança até chegar nele.
+Output: `0 9` (`x` was zeroed, and the array became `{2, 3, 4}`). In `ft_inc_all`, `fim` ("end") points right past the last element, and `tab` advances until it gets there.
 
 </details>

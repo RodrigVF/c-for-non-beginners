@@ -1,14 +1,14 @@
-# Programas — argumentos da linha de comando
+# Programs — command-line arguments
 
-> Antes: aula [14 (`argc` e `argv`)](../../01-exemplos/14-argc-argv/).
+> Before this: lesson [14 (`argc` and `argv`)](../../01-exemplos/14-argc-argv/).
 
-Regras deste módulo:
-- Aqui você escreve um **programa**: o arquivo **tem `main`**, com o protótipo `int	main(int argc, char **argv)`.
-- Compilação com `cc -Wall -Wextra -Werror`, convenção, só as *funções permitidas* (nada de `printf`).
-- Cada linha impressa termina com `\n`.
-- Teste com `./run.sh <nome>`: o teste compila o seu arquivo sozinho e o executa com vários argumentos.
+Rules for this module:
+- Here you write a **program**: the file **has a `main`**, with the prototype `int	main(int argc, char **argv)`.
+- Compiled with `cc -Wall -Wextra -Werror`, style guide, only the *allowed functions* (no `printf`).
+- Every printed line ends with `\n`.
+- Test with `./run.sh <name>`: the test compiles your file alone and runs it with several arguments.
 
-Teste também à mão, sempre:
+Always test by hand as well:
 
 ```bash
 cc -Wall -Wextra -Werror ft_show_args.c -o ft_show_args
@@ -17,16 +17,16 @@ cc -Wall -Wextra -Werror ft_show_args.c -o ft_show_args
 
 ---
 
-## Exercício 00: ft_show_name 🟢
+## Exercise 00: ft_show_name 🟢
 
 ```
-Exercício 00: ft_show_name
-Pasta              : ex00/
-Arquivo            : ft_show_name.c
-Funções permitidas : write
+Exercise 00: ft_show_name
+Folder             : ex00/
+File               : ft_show_name.c
+Allowed functions  : write
 ```
 
-Escreva um programa que mostre o próprio nome (exatamente como foi chamado), seguido de `\n`. Os argumentos, se houver, são ignorados.
+Write a program that displays its own name (exactly as it was called), followed by `\n`. Any arguments are ignored.
 
 ```
 $> ./ft_show_name
@@ -36,24 +36,24 @@ $> ./ft_show_name um dois
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-O nome está em `argv[0]`. Como `argc` não é usado, o compilador vai reclamar: veja a aula 14.
+The name is in `argv[0]`. Since `argc` isn't used, the compiler will complain: see lesson 14.
 
 </details>
 
 ---
 
-## Exercício 01: ft_show_args 🟢
+## Exercise 01: ft_show_args 🟢
 
 ```
-Exercício 01: ft_show_args
-Pasta              : ex01/
-Arquivo            : ft_show_args.c
-Funções permitidas : write
+Exercise 01: ft_show_args
+Folder             : ex01/
+File               : ft_show_args.c
+Allowed functions  : write
 ```
 
-Escreva um programa que mostre cada argumento recebido, um por linha, na ordem em que foram passados. O nome do programa **não** é mostrado. Sem argumentos, não mostra nada.
+Write a program that displays each argument it receives, one per line, in the order they were passed. The program's name is **not** displayed. With no arguments, it displays nothing.
 
 ```
 $> ./ft_show_args Ola "Abc 123" ""
@@ -64,27 +64,27 @@ $> ./ft_show_args
 $>
 ```
 
-(O argumento vazio `""` gera uma linha vazia.)
+(The empty argument `""` produces an empty line.)
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Comece o índice em `1`. Uma função auxiliar que escreve uma string e o `\n` deixa a `main` curta.
+Start the index at `1`. A helper function that writes a string and the `\n` keeps `main` short.
 
 </details>
 
 ---
 
-## Exercício 02: ft_rev_args 🟢
+## Exercise 02: ft_rev_args 🟢
 
 ```
-Exercício 02: ft_rev_args
-Pasta              : ex02/
-Arquivo            : ft_rev_args.c
-Funções permitidas : write
+Exercise 02: ft_rev_args
+Folder             : ex02/
+File               : ft_rev_args.c
+Allowed functions  : write
 ```
 
-Escreva um programa que mostre os argumentos **em ordem inversa**, um por linha. O nome do programa não é mostrado.
+Write a program that displays the arguments **in reverse order**, one per line. The program's name is not displayed.
 
 ```
 $> ./ft_rev_args 1 2 3
@@ -94,24 +94,24 @@ $> ./ft_rev_args 1 2 3
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Comece em `argc - 1` e pare **antes** de chegar ao `0`.
+Start at `argc - 1` and stop **before** reaching `0`.
 
 </details>
 
 ---
 
-## Exercício 03: ft_sort_args 🟡
+## Exercise 03: ft_sort_args 🟡
 
 ```
-Exercício 03: ft_sort_args
-Pasta              : ex03/
-Arquivo            : ft_sort_args.c
-Funções permitidas : write
+Exercise 03: ft_sort_args
+Folder             : ex03/
+File               : ft_sort_args.c
+Allowed functions  : write
 ```
 
-Escreva um programa que mostre os argumentos **em ordem crescente da tabela ASCII** (a mesma ordem do `strcmp`), um por linha. O nome do programa não é mostrado.
+Write a program that displays the arguments **in ascending ASCII order** (the same order as `strcmp`), one per line. The program's name is not displayed.
 
 ```
 $> ./ft_sort_args b a C aa
@@ -121,18 +121,18 @@ aa
 b
 ```
 
-`C` vem antes de `a` porque, na tabela ASCII, as maiúsculas (65 a 90) vêm antes das minúsculas (97 a 122).
+`C` comes before `a` because, in the ASCII table, uppercase letters (65 to 90) come before lowercase ones (97 to 122).
 
 <details>
-<summary>Dica 1</summary>
+<summary>Hint 1</summary>
 
-Você já tem o `ft_strcmp` (strings). Um algoritmo simples de ordenação, como o *bubble sort*, resolve: percorra a lista trocando vizinhos fora de ordem até passar uma vez inteira sem trocas.
+You already have `ft_strcmp` (strings). A simple sorting algorithm, like *bubble sort*, does the job: go through the list swapping neighbors that are out of order until a full pass makes no swaps.
 
 </details>
 
 <details>
-<summary>Dica 2</summary>
+<summary>Hint 2</summary>
 
-Não precisa copiar strings: troque os **ponteiros** dentro do `argv`. E `argv + 1` é uma lista que já começa no primeiro argumento de verdade.
+You don't need to copy strings: swap the **pointers** inside `argv`. And `argv + 1` is a list that already starts at the first real argument.
 
 </details>

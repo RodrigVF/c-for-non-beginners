@@ -1,48 +1,50 @@
-# Aula 07 — Arrays e strings
+# Lesson 07 — Arrays and strings
 
-⏱️ ~10 minutos · Arquivos: [`array_int.c`](array_int.c), [`strings.c`](strings.c)
+⏱️ ~10 minutes · Files: [`array_int.c`](array_int.c), [`strings.c`](strings.c)
 
-## Array = caixas iguais, lado a lado
+## Array = identical boxes, side by side
 
 ```c
 int	notas[3];
 ```
 
-Reserva **3 ints consecutivos** (12 bytes). O tamanho é fixo, decidido na compilação.
+Reserves **3 consecutive ints** (12 bytes). The size is fixed, decided at compile time. (`notas` = "grades".)
 
 ```
 notas:   [  10  ][  7   ][  25  ]
-índice:     0       1       2
+index:      0       1       2
 bytes:   0-3     4-7     8-11
 ```
 
-- Índices começam em `0`.
-- **C não confere os limites.** `notas[5] = 1;` compila e escreve em memória que não é sua. Pode não acontecer nada, pode corromper outra variável, pode dar *segmentation fault*. O C confia em você.
+- Indexes start at `0`.
+- **C doesn't check bounds.** `notas[5] = 1;` compiles and writes to memory that isn't yours. Maybe nothing happens, maybe it corrupts another variable, maybe you get a *segmentation fault*. C trusts you.
 
-> 💡 Por que C não confere? Conferir custa uma comparação a cada acesso. C prefere ser rápido e deixar a responsabilidade com o programador.
+> 💡 Why doesn't C check? Checking costs one comparison per access. C prefers to be fast and leave the responsibility to the programmer.
 
-Arrays não sabem o próprio tamanho quando são passados para funções. Por isso a função recebe o tamanho junto, como em [`array_int.c`](array_int.c):
+Arrays don't know their own size when passed to functions. That's why the function also receives the size, as in [`array_int.c`](array_int.c):
 
 ```c
 int	soma(int *tab, int tamanho)
 ```
 
-## String = array de `char` terminado em `'\0'`
+(`soma` = "sum"; `tamanho` = "size".)
 
-C não tem um tipo "string". Uma string é **uma sequência de `char` que termina com o byte zero** (`'\0'`).
+## String = array of `char` ending in `'\0'`
+
+C has no "string" type. A string is **a sequence of `char` that ends with the zero byte** (`'\0'`).
 
 ```c
 "ola"
 ```
 
-ocupa **4 bytes**:
+takes **4 bytes**:
 
 ```
 [ 'o' ][ 'l' ][ 'a' ][ '\0' ]
   111    108    97     0
 ```
 
-O `'\0'` é a **única** forma de saber onde a string termina. Toda função de string (`ft_strlen`, `ft_putstr`, `ft_strcpy`...) é um laço "ande até achar `'\0'`":
+The `'\0'` is the **only** way to know where the string ends. Every string function (`ft_strlen`, `ft_putstr`, `ft_strcpy`...) is a loop that says "walk until you find `'\0'`":
 
 ```c
 i = 0;
@@ -53,42 +55,44 @@ while (str[i] != '\0')
 }
 ```
 
-> ⚠️ Se você montar uma string e esquecer o `'\0'`, as funções vão continuar lendo memória até achar um zero por acaso. É um dos bugs mais comuns em C (o `ft_strcpy` sem `dest[i] = '\0'`).
+> ⚠️ If you build a string and forget the `'\0'`, functions will keep reading memory until they happen to hit a zero. It's one of the most common bugs in C (`ft_strcpy` without `dest[i] = '\0'`).
 
-`'\0'` (char nulo, valor 0) não é `'0'` (o caractere zero, valor 48).
+`'\0'` (null char, value 0) is not `'0'` (the character zero, value 48).
 
-## Literal contra array
+## Literal versus array
 
-Existem dois jeitos de ter uma string, e eles **não são iguais**:
+There are two ways to have a string, and they are **not the same**:
 
 ```c
 char	*literal;
 char	palavra[4];
 
-literal = "ola";        /* aponta para um texto fixo do programa */
-palavra[0] = 'o';       /* array seu, na stack */
+literal = "ola";        /* points to fixed text in the program */
+palavra[0] = 'o';       /* your own array, on the stack */
 palavra[1] = 'l';
 palavra[2] = 'a';
 palavra[3] = '\0';
 ```
 
-(Em muito código C você veria `char palavra[] = "ola";`, que faz a mesma coisa em uma linha. Na convenção, a inicialização na declaração é proibida.)
+(`palavra` = "word".)
+
+(In a lot of C code you'd see `char palavra[] = "ola";`, which does the same in one line. The style guide forbids initializing in the declaration.)
 
 ```
- STACK (suas variáveis)                     ÁREA SÓ-LEITURA DO PROGRAMA
+ STACK (your variables)                     PROGRAM'S READ-ONLY AREA
 ┌───────────────────────────┐              ┌──────────────────────────┐
-│ palavra: [o][l][a][\0]    │              │ "ola\0"  ← o literal     │
-│ literal: [ endereço ] ────┼─────────────>│                          │
+│ palavra: [o][l][a][\0]    │              │ "ola\0"  ← the literal   │
+│ literal: [ address ]  ────┼─────────────>│                          │
 └───────────────────────────┘              └──────────────────────────┘
 ```
 
 | | `palavra` (array) | `literal` (`char *`) |
 |---|---|---|
-| O que é | 4 bytes de chars | 8 bytes guardando um endereço |
+| What it is | 4 bytes of chars | 8 bytes holding an address |
 | `sizeof` | 4 | 8 |
-| Pode mudar letras? | Sim | **Não** (crash: *segmentation fault*) |
+| Can you change letters? | Yes | **No** (crash: *segmentation fault*) |
 
-Rode [`strings.c`](strings.c):
+Run [`strings.c`](strings.c):
 
 ```bash
 cc -Wall -Wextra -Werror strings.c ../util/ft_util.c && ./a.out
@@ -101,57 +105,59 @@ sizeof(palavra) = 4 | sizeof(literal) = 8
 [o][l][a][\0]
 ```
 
-> ⚠️ Nos testes de `ft_strrev`, `ft_strcpy` e `ft_strcat`, **nunca** passe um literal como destino. Use um array (`char buf[64];`). Escrever num literal dá *segmentation fault*.
+> ⚠️ When testing `ft_strrev`, `ft_strcpy` and `ft_strcat`, **never** pass a literal as the destination. Use an array (`char buf[64];`). Writing to a literal causes a *segmentation fault*.
 
-## `char *` e `char[]` em parâmetros
+## `char *` and `char[]` in parameters
 
-Quando você passa um array para uma função, o que vai é o **endereço do primeiro elemento**. Por isso estes protótipos são equivalentes:
+When you pass an array to a function, what goes in is the **address of the first element**. That's why these prototypes are equivalent:
 
 ```c
 void	ft_putstr(char *str);
 void	ft_putstr(char str[]);
 ```
 
-Neste material usa-se `char *str`. E é por isso que `ft_strcpy` consegue alterar o `dest` de quem chamou: recebeu o endereço dele.
+This material uses `char *str`. And that's why `ft_strcpy` can change the caller's `dest`: it received its address.
 
-## Array de strings: `char **`
+## Array of strings: `char **`
 
 ```c
-char	*nomes[3];      /* 3 ponteiros para char */
+char	*nomes[3];      /* 3 pointers to char */
 
 nomes[0] = "Ana";
 nomes[1] = "Bia";
 nomes[2] = "Caio";
 ```
 
-Passado para função, vira `char **strs`. É o que `ft_strjoin` recebe. `strs[1][0]` é `'B'`.
+(`nomes` = "names".)
 
-## É normal estranhar
+Passed to a function, it becomes `char **strs`. That's what `ft_strjoin` receives. `strs[1][0]` is `'B'`.
 
-"String é um array, mas às vezes é um ponteiro?" Sim, e essa é a parte mais confusa de C para todo mundo. A regra: **na maioria das expressões, o nome de um array vira o endereço do primeiro elemento**. A aula 08 deixa isso mais claro.
+## It's normal to find this odd
 
-## Mini-exercício
+"A string is an array, but sometimes it's a pointer?" Yes, and that's the most confusing part of C for everyone. The rule: **in most expressions, an array's name turns into the address of its first element**. Lesson 08 makes this clearer.
 
-Escreva `int	ft_count_char(char *str, char c)` que devolve quantas vezes `c` aparece em `str`. Teste com `"banana"` e `'a'` (deve dar 3).
+## Mini exercise
 
-## Perguntas de fixação
+Write `int	ft_count_char(char *str, char c)`, which returns how many times `c` appears in `str`. Test it with `"banana"` and `'a'` (it should give 3).
 
-1. Quantos bytes ocupa `"Memoria"`?
-2. O que acontece se você acessar `tab[10]` num `int tab[3]`?
-3. Por que mudar `literal[0]` dá erro, mas mudar `palavra[0]` não?
-4. Qual a diferença entre `'\0'` e `'0'`?
-5. Por que funções que recebem arrays precisam de um parâmetro de tamanho (exceto strings)?
+## Check yourself
+
+1. How many bytes does `"Memoria"` take?
+2. What happens if you access `tab[10]` in an `int tab[3]`?
+3. Why does changing `literal[0]` crash, but changing `palavra[0]` doesn't?
+4. What's the difference between `'\0'` and `'0'`?
+5. Why do functions that receive arrays need a size parameter (except for strings)?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. 8 bytes: 7 letras mais o `'\0'`.
-2. Comportamento indefinido: o C não verifica. Pode ler lixo, corromper outra variável ou dar *segmentation fault*.
-3. O literal fica numa área de memória só-leitura do programa; `palavra` é um array seu, na stack, que você pode alterar.
-4. `'\0'` é o byte de valor 0 (fim de string). `'0'` é o caractere do dígito zero (valor 48).
-5. Porque a função só recebe o endereço do primeiro elemento e não tem como saber o tamanho. Strings não precisam porque terminam em `'\0'`.
+1. 8 bytes: 7 letters plus the `'\0'`.
+2. Undefined behavior: C doesn't check. It may read garbage, corrupt another variable or cause a *segmentation fault*.
+3. The literal lives in a read-only memory area of the program; `palavra` is your own array, on the stack, which you can change.
+4. `'\0'` is the byte with value 0 (end of string). `'0'` is the character for the digit zero (value 48).
+5. Because the function only receives the address of the first element and has no way to know the size. Strings don't need it because they end in `'\0'`.
 
-Mini-exercício:
+Mini exercise:
 ```c
 #include "../util/ft_util.h"
 

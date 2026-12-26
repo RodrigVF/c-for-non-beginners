@@ -1,36 +1,36 @@
-# 02 — Exercícios
+# 02 — Exercises
 
-Exercícios curtos, em ordem de dificuldade, cada um com teste automático e resposta comentada.
+Short exercises, in order of difficulty, each with an automated test and a commented answer.
 
-| Módulo | Tema | Exercícios |
+| Module | Topic | Exercises |
 |---|---|---|
-| [01-listas](01-listas/) | listas ligadas | 7 |
-| [02-arvores](02-arvores/) | árvores binárias de busca | 7 |
+| [01-listas](01-listas/) | linked lists | 7 |
+| [02-arvores](02-arvores/) | binary search trees | 7 |
 
-## Como fazer cada exercício
+## How to do each exercise
 
-1. Leia o enunciado **inteiro**, duas vezes.
-2. Crie o arquivo dentro de `minha-versao/`, com uma pasta por exercício:
+1. Read the **whole** exercise, twice.
+2. Create the file inside `minha-versao/` ("my version"), with one folder per exercise:
    ```
    c-alem-do-basico/minha-versao/01-listas/ex00/ft_lista_novo.c
    ```
-3. Comece o arquivo com o include do header do módulo, que já tem a `struct`:
+3. Start the file by including the module's header, which already has the `struct`:
    ```c
    #include "lista.h"
    ```
-4. Teste, de dentro de `c-alem-do-basico/`:
+4. Test it, from inside `c-alem-do-basico/`:
    ```bash
    ./run.sh ft_lista_novo
    ```
-   O script compila com `cc -Wall -Wextra -Werror -I include` junto com `testes/ft_lista_novo/main.c`, compara a saída e roda o `valgrind`.
-5. Só depois de passar (ou de travar por uns 20 minutos), abra a resposta em `03-respostas/`.
+   The script compiles with `cc -Wall -Wextra -Werror -I include` together with `testes/ft_lista_novo/main.c`, compares the output and runs `valgrind`.
+5. Only after passing (or being stuck for about 20 minutes), open the answer in `03-respostas/`.
 
-## Desenhe antes de programar
+## Draw before you code
 
-Quase todo erro com listas e árvores é uma seta trocada. Antes de escrever o código, desenhe as caixinhas e as setas no papel e simule o laço (ou a recursão) à mão com 3 nós. Depois, desenhe de novo para a lista vazia e para um nó só.
+Almost every mistake with lists and trees is a misplaced arrow. Before writing the code, draw the boxes and arrows on paper and simulate the loop (or the recursion) by hand with 3 nodes. Then draw it again for the empty list and for a single node.
 
-## Legenda
+## Legend
 
-- **Dificuldade**: indicada ao lado do título de cada exercício (fácil, médio ou difícil).
-- **Funções permitidas**: só essas funções externas podem ser usadas.
-- As dicas ficam escondidas em blocos "Dica". Tente sem elas primeiro.
+- **Difficulty**: shown next to each exercise's title (easy, medium or hard).
+- **Allowed functions**: only these external functions may be used.
+- The hints are hidden in "Hint" blocks. Try without them first.

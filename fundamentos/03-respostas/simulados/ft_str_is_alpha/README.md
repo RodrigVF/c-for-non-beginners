@@ -1,6 +1,6 @@
-# Resposta — simulado 02, nível 0: ft_str_is_alpha
+# Answer — mock exam 02, level 0: ft_str_is_alpha
 
-## Solução
+## Solution
 
 ```c
 int	ft_str_is_alpha(char *str)
@@ -19,24 +19,24 @@ int	ft_str_is_alpha(char *str)
 }
 ```
 
-Arquivo: [`ft_str_is_alpha.c`](ft_str_is_alpha.c)
+File: [`ft_str_is_alpha.c`](ft_str_is_alpha.c)
 
-## Raciocínio
+## Reasoning
 
-1. Mesmo esqueleto do `ft_str_is_numeric`: procura **um** caractere inválido.
-2. "É letra" = minúscula **ou** maiúscula. Nega-se a condição inteira com `!( ... )`.
-3. A condição longa foi quebrada em duas linhas para respeitar as 80 colunas (a convenção pede a quebra com indentação extra).
+1. Same skeleton as `ft_str_is_numeric`: it looks for **one** invalid character.
+2. "Is a letter" = lowercase **or** uppercase. The whole condition is negated with `!( ... )`.
+3. The long condition was broken into two lines to respect the 80 columns (the style guide asks for extra indentation on the continuation).
 
-## Erros comuns
+## Common mistakes
 
-- `str[i] < 'A' || str[i] > 'z'`: aceita os 6 símbolos que ficam **entre** `'Z'` (90) e `'a'` (97) na tabela ASCII: `[`, `]`, `^`, `_`, a barra invertida e o acento grave. O último caso do teste (com `@`, `[`, acento grave e `{`, os vizinhos das letras) existe para pegar isso.
-- Esquecer as maiúsculas.
+- `str[i] < 'A' || str[i] > 'z'`: accepts the 6 symbols that sit **between** `'Z'` (90) and `'a'` (97) in the ASCII table: `[`, `]`, `^`, `_`, the backslash and the backtick. The test's last case (with `@`, `[`, backtick and `{`, the neighbors of the letters) exists to catch this.
+- Forgetting the uppercase letters.
 
-## Casos extremos
+## Edge cases
 
-- `""` → 1. `"a b"` → 0 (espaço não é letra). `"Ola!"` → 0.
+- `""` → 1. `"a b"` → 0 (a space isn't a letter). `"Ola!"` → 0.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_str_is_alpha

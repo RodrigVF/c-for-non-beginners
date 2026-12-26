@@ -1,6 +1,6 @@
-# Resposta — programas/ex03: ft_sort_args
+# Answer — programs/ex03: ft_sort_args
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -66,45 +66,45 @@ int	main(int argc, char **argv)
 }
 ```
 
-Arquivo: [`ft_sort_args.c`](ft_sort_args.c)
+File: [`ft_sort_args.c`](ft_sort_args.c)
 
-## Raciocínio
+## Reasoning
 
-São três passos, e cada um virou uma função (assim cada função fica dentro das 25 linhas):
+There are three steps, and each became a function (so each one stays within 25 lines):
 
-1. **Comparar** (`ft_strcmp`): igual ao exercício do strings, comparando como `unsigned char`.
-2. **Ordenar** (`ft_sort`): *bubble sort*. Percorre a lista trocando vizinhos fora de ordem e repete enquanto tiver havido alguma troca na passada.
-3. **Imprimir** (`ft_putendl`): um argumento por linha.
+1. **Comparing** (`ft_strcmp`): same as in the strings exercise, comparing as `unsigned char`.
+2. **Sorting** (`ft_sort`): *bubble sort*. It goes through the list swapping neighbors that are out of order, and repeats as long as the last pass made a swap.
+3. **Printing** (`ft_putendl`): one argument per line.
 
-O truque está em `ft_sort(argv + 1, argc - 1)`: `argv + 1` é o endereço do segundo elemento, então a função recebe uma lista que já começa no primeiro argumento de verdade e não mexe no nome do programa.
+The trick is in `ft_sort(argv + 1, argc - 1)`: `argv + 1` is the address of the second element, so the function receives a list that already starts at the first real argument and doesn't touch the program's name.
 
-As trocas mudam só os **ponteiros**, nunca as strings:
+The swaps only change the **pointers**, never the strings:
 
 ```
-antes:  [ "b" ][ "a" ][ "C" ]
-troca:  [ "a" ][ "b" ][ "C" ]   ← "b" > "a"
-troca:  [ "a" ][ "C" ][ "b" ]   ← "b" > "C"
-troca:  [ "C" ][ "a" ][ "b" ]   ← "a" > "C" (passada seguinte)
+before: [ "b" ][ "a" ][ "C" ]
+swap:   [ "a" ][ "b" ][ "C" ]   ← "b" > "a"
+swap:   [ "a" ][ "C" ][ "b" ]   ← "b" > "C"
+swap:   [ "C" ][ "a" ][ "b" ]   ← "a" > "C" (next pass)
 ```
 
-## Erros comuns
+## Common mistakes
 
-- Ordenar `argv` inteiro (a partir do `0`): o nome do programa entra na ordenação e pode aparecer no meio da saída.
-- Trocar os **caracteres** das strings em vez dos ponteiros: dá muito mais trabalho, e strings de tamanhos diferentes se corrompem.
-- Achar que `"C"` vem depois de `"a"`: na tabela ASCII, todas as maiúsculas vêm antes das minúsculas.
-- Passar de 5 funções por arquivo ou 25 linhas por função.
+- Sorting the whole `argv` (from `0`): the program's name joins the sort and may show up in the middle of the output.
+- Swapping the **characters** of the strings instead of the pointers: much more work, and strings of different lengths get corrupted.
+- Thinking that `"C"` comes after `"a"`: in the ASCII table, all uppercase letters come before the lowercase ones.
+- Going over 5 functions per file or 25 lines per function.
 
-## Casos extremos
+## Edge cases
 
-- Sem argumentos: `ft_sort` recebe tamanho `0`, o laço de dentro não roda e nada é impresso.
-- Argumentos repetidos aparecem repetidos.
-- Argumento vazio (`""`) é o "menor" de todos e sai primeiro.
+- No arguments: `ft_sort` receives size `0`, the inner loop doesn't run and nothing is printed.
+- Repeated arguments appear repeated.
+- An empty argument (`""`) is the "smallest" of all and comes out first.
 
-## Para ir além
+## Going further
 
-O *bubble sort* é lento para listas grandes, mas para argumentos de linha de comando é mais do que suficiente, e é fácil de escrever sem erro, mesmo com pressa.
+*Bubble sort* is slow for large lists, but for command-line arguments it's more than enough, and it's easy to write without mistakes, even in a hurry.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_sort_args

@@ -1,10 +1,10 @@
-# 04 — Listas ligadas
+# 04 — Linked lists
 
-⏱️ ~12 minutos · Arquivos: [`lista.h`](exemplo/lista.h), [`lista.c`](exemplo/lista.c), [`main.c`](exemplo/main.c)
+⏱️ ~12 minutes · Files: [`lista.h`](exemplo/lista.h), [`lista.c`](exemplo/lista.c), [`main.c`](exemplo/main.c)
 
-## A ideia central
+## The core idea
 
-Um array é um bloco só, com tamanho fixo. Para "crescer", é preciso alocar outro bloco maior e copiar tudo. Uma **lista ligada** resolve isso de outro jeito: cada elemento é um bloco separado (um **nó**), e cada nó guarda o endereço do próximo.
+An array is a single block with a fixed size. To "grow" it, you have to allocate a larger block and copy everything. A **linked list** solves this another way: each element is a separate block (a **node**), and each node stores the address of the next one.
 
 ```c
 typedef struct s_no
@@ -14,7 +14,7 @@ typedef struct s_no
 }	t_no;
 ```
 
-Repare que, dentro da struct, o campo é `struct s_no *` e não `t_no *`: nessa linha o `typedef` ainda não terminou, então o apelido `t_no` ainda não existe.
+(`no` = "node"; `valor` = "value"; `prox`, short for *próximo* = "next".) Notice that, inside the struct, the field is `struct s_no *` and not `t_no *`: on that line the `typedef` hasn't finished yet, so the nickname `t_no` doesn't exist yet.
 
 ```
 lista
@@ -25,23 +25,23 @@ lista
 └────┴──────┘    └────┴──────┘    └────┴──────┘
 ```
 
-- A variável `lista` é só um ponteiro para o **primeiro** nó.
-- O último nó tem `prox = NULL`: é assim que se sabe que a lista acabou.
-- Uma lista **vazia** é `lista = NULL`.
-- Os nós podem estar em qualquer lugar da memória: cada um vem de um `malloc` diferente.
+- The variable `lista` ("list") is just a pointer to the **first** node.
+- The last node has `prox = NULL`: that's how you know the list has ended.
+- An **empty** list is `lista = NULL`.
+- The nodes can be anywhere in memory: each one comes from a different `malloc`.
 
-> 💡 Analogia: uma caça ao tesouro. Cada pista diz onde está a próxima. Para chegar na quinta, é preciso passar pelas quatro primeiras.
+> 💡 Analogy: a treasure hunt. Each clue tells you where the next one is. To reach the fifth, you have to go through the first four.
 
-## Array ou lista?
+## Array or list?
 
-| | Array | Lista ligada |
+| | Array | Linked list |
 |---|---|---|
-| Pegar o elemento `i` | na hora: `tab[i]` | percorre `i` nós |
-| Pôr no início | move todos os elementos | só troca dois ponteiros |
-| Crescer | realoca e copia tudo | um `malloc` por nó |
-| Memória extra | nenhuma | um ponteiro por nó |
+| Get element `i` | instantly: `tab[i]` | walks through `i` nodes |
+| Insert at the start | moves every element | just changes two pointers |
+| Grow | reallocates and copies everything | one `malloc` per node |
+| Extra memory | none | one pointer per node |
 
-## Criando um nó
+## Creating a node
 
 ```c
 t_no	*ft_novo(int valor)
@@ -57,9 +57,9 @@ t_no	*ft_novo(int valor)
 }
 ```
 
-Sempre deixe `prox = NULL` num nó novo. Lixo nesse campo vira um ponteiro para lugar nenhum.
+Always leave `prox = NULL` in a new node. Garbage in that field becomes a pointer to nowhere.
 
-## Percorrendo: o laço que você vai escrever mil vezes
+## Walking the list: the loop you'll write a thousand times
 
 ```c
 while (lista != NULL)
@@ -69,43 +69,43 @@ while (lista != NULL)
 }
 ```
 
-`lista` aqui é uma **cópia** do ponteiro (parâmetro da função), então andar com ela não estraga a lista de quem chamou.
+Here `lista` is a **copy** of the pointer (a function parameter), so moving it along doesn't damage the caller's list.
 
-## Por que `t_no **lista` para mudar o início?
+## Why `t_no **lista` to change the start?
 
-Para pôr um nó no começo, o ponteiro `lista` de quem chamou precisa mudar: ele vai apontar para o nó novo. Lembra da [aula de ponteiros](../../../fundamentos/01-exemplos/08-ponteiros/)? Para uma função mudar uma variável, ela recebe o **endereço** da variável. A variável aqui já é um ponteiro, então a função recebe um ponteiro para ponteiro.
+To put a node at the beginning, the caller's `lista` pointer has to change: it will point to the new node. Remember the [pointers lesson](../../../fundamentos/01-exemplos/08-ponteiros/)? For a function to change a variable, it receives the variable's **address**. Here the variable is already a pointer, so the function receives a pointer to a pointer.
 
 ```c
 void	ft_add_inicio(t_no **lista, t_no *novo)
 {
-	novo->prox = *lista;   /* o novo aponta para o antigo primeiro */
-	*lista = novo;         /* quem chamou passa a apontar para o novo */
+	novo->prox = *lista;   /* the new one points to the old first one */
+	*lista = novo;         /* the caller now points to the new one */
 }
 ```
 
 ```
-antes:   lista ──> [20] ──> [30] ──> NULL        novo ──> [10]
+before:  lista ──> [20] ──> [30] ──> NULL        novo ──> [10]
 
 1. novo->prox = *lista;      novo ──> [10] ──> [20] ──> [30] ──> NULL
 2. *lista = novo;            lista ──> [10] ──> [20] ──> [30] ──> NULL
 ```
 
-A ordem importa: se você fizer o passo 2 primeiro, perde o endereço do `[20]`.
+Order matters: if you do step 2 first, you lose the address of `[20]`.
 
-## Liberando: guarde o próximo antes do `free`
+## Freeing: save the next one before the `free`
 
 ```c
 while (*lista != NULL)
 {
-	seguinte = (*lista)->prox;   /* depois do free, não dá mais para ler */
+	seguinte = (*lista)->prox;   /* after the free, you can't read it anymore */
 	free(*lista);
 	*lista = seguinte;
 }
 ```
 
-Depois de `free(no)`, ler `no->prox` é acesso a memória liberada (o `valgrind` acusa "Invalid read"). Por isso o endereço do próximo é guardado **antes**. No fim, `*lista` vale `NULL`, e quem chamou não fica com um ponteiro solto.
+After `free(no)`, reading `no->prox` is an access to freed memory (`valgrind` reports "Invalid read"). That's why the address of the next one (`seguinte` = "following") is saved **before**. At the end, `*lista` is `NULL`, and the caller isn't left with a dangling pointer.
 
-## Rodando o exemplo
+## Running the example
 
 ```bash
 cd exemplo
@@ -120,39 +120,39 @@ primeiro: 10, segundo: 20
 NULL
 ```
 
-Os nós foram postos na ordem 30, 20, 10, sempre no início, por isso a lista sai `10 -> 20 -> 30`. Rode também com `valgrind ./a.out`: nenhum leak.
+The nodes were added in the order 30, 20, 10, always at the start, so the list comes out as `10 -> 20 -> 30`. (`primeiro` = "first"; `segundo` = "second".) Also run it with `valgrind ./a.out`: no leaks.
 
-## Erros comuns
+## Common mistakes
 
-| Erro | O que acontece |
+| Mistake | What happens |
 |---|---|
-| Esquecer `prox = NULL` no nó novo | o laço segue um endereço de lixo: segmentation fault |
-| Andar com `*lista` em vez de uma cópia | quem chamou perde o início da lista |
-| `free(no)` e depois `no->prox` | leitura de memória liberada |
-| Não tratar a lista vazia | `lista->valor` com `lista == NULL`: segmentation fault |
+| Forgetting `prox = NULL` in the new node | the loop follows a garbage address: segmentation fault |
+| Walking with `*lista` instead of a copy | the caller loses the start of the list |
+| `free(no)` and then `no->prox` | reading freed memory |
+| Not handling the empty list | `lista->valor` with `lista == NULL`: segmentation fault |
 
-## Mini-exercício
+## Mini exercise
 
-Escreva `int	ft_soma(t_no *lista)`, que devolve a soma dos valores da lista (0 para a lista vazia). Teste com a lista do exemplo: deve dar 60.
+Write `int	ft_soma(t_no *lista)`, which returns the sum of the list's values (0 for the empty list). Test it with the example's list: it should give 60.
 
-## Perguntas de fixação
+## Check yourself
 
-1. Como se sabe que uma lista ligada acabou?
-2. Como se representa uma lista vazia?
-3. Por que `ft_add_inicio` recebe `t_no **` e não `t_no *`?
-4. Por que guardar `prox` numa variável antes do `free`?
-5. Por que o campo dentro da struct é `struct s_no *` e não `t_no *`?
+1. How do you know a linked list has ended?
+2. How do you represent an empty list?
+3. Why does `ft_add_inicio` receive `t_no **` and not `t_no *`?
+4. Why save `prox` in a variable before the `free`?
+5. Why is the field inside the struct `struct s_no *` and not `t_no *`?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. O último nó tem `prox == NULL`.
-2. Com o ponteiro do início valendo `NULL`.
-3. Porque a função precisa mudar o ponteiro de quem chamou (o início da lista). Para mudar uma variável, a função recebe o endereço dela, e o endereço de um `t_no *` é um `t_no **`.
-4. Depois do `free`, o nó não pode mais ser lido. Sem guardar antes, o resto da lista se perde (e vaza).
-5. Porque, naquela linha, o `typedef` ainda não terminou: o nome `t_no` só existe depois do `}	t_no;`.
+1. The last node has `prox == NULL`.
+2. With the start pointer equal to `NULL`.
+3. Because the function needs to change the caller's pointer (the start of the list). To change a variable, the function receives its address, and the address of a `t_no *` is a `t_no **`.
+4. After the `free`, the node can't be read anymore. Without saving it first, the rest of the list is lost (and leaks).
+5. Because, on that line, the `typedef` hasn't finished yet: the name `t_no` only exists after `}	t_no;`.
 
-Mini-exercício:
+Mini exercise:
 
 ```c
 int	ft_soma(t_no *lista)
@@ -171,4 +171,4 @@ int	ft_soma(t_no *lista)
 
 </details>
 
-Para praticar: [exercícios de listas ligadas](../../02-exercicios/01-listas/).
+To practice: [linked list exercises](../../02-exercicios/01-listas/).

@@ -1,6 +1,6 @@
-# Resposta — básico/ex05: ft_strlen
+# Answer — basics/ex05: ft_strlen
 
-## Solução
+## Solution
 
 ```c
 int	ft_strlen(char *str)
@@ -14,31 +14,31 @@ int	ft_strlen(char *str)
 }
 ```
 
-Arquivo: [`ft_strlen.c`](ft_strlen.c)
+File: [`ft_strlen.c`](ft_strlen.c)
 
-## Raciocínio
+## Reasoning
 
 ```
 str:   [ O ][ l ][ a ][\0]
-índice:  0    1    2    3
-                        ↑ o laço para aqui: i = 3 = tamanho
+index:   0    1    2    3
+                        ↑ the loop stops here: i = 3 = length
 ```
 
-O índice onde está o `'\0'` é exatamente a quantidade de caracteres antes dele.
+The index where the `'\0'` sits is exactly the number of characters before it.
 
-## Erros comuns
+## Common mistakes
 
-- Devolver `i + 1` ("contando o `\0`"): errado; `strlen` não conta.
-- Começar `i` em 1.
-- Esquecer `return (i);` ou escrever `return i;` (válido em C, mas a convenção exige parênteses).
+- Returning `i + 1` ("counting the `\0`"): wrong; `strlen` doesn't count it.
+- Starting `i` at 1.
+- Forgetting `return (i);` or writing `return i;` (valid C, but the style guide requires parentheses).
 
-## Casos extremos
+## Edge cases
 
 - `""` → `0`.
-- `"tem\0coisa"` → `3`: a string "acaba" no primeiro `'\0'`.
-- `NULL` → segfault (igual à `strlen` padrão).
+- `"tem\0coisa"` → `3`: the string "ends" at the first `'\0'`.
+- `NULL` → segfault (same as the standard `strlen`).
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_strlen

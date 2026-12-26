@@ -1,8 +1,8 @@
-# Simulado 02 (40 minutos)
+# Mock exam 02 (40 minutes)
 
-> Sem consulta, na ordem, com o cronômetro ligado.
+> No notes, in order, with the timer running.
 
-| Nível | Exercício | Tempo sugerido |
+| Level | Exercise | Suggested time |
 |---|---|---|
 | 0 | `ft_str_is_alpha` 🟢 | 5 min |
 | 1 | `ft_strcmp` 🟡 | 8 min |
@@ -11,15 +11,15 @@
 
 ---
 
-## Nível 0
+## Level 0
 
 ```
-Exercício          : ft_str_is_alpha
-Arquivo            : ft_str_is_alpha.c
-Funções permitidas : nenhuma
+Exercise          : ft_str_is_alpha
+File               : ft_str_is_alpha.c
+Allowed functions  : none
 ```
 
-Escreva uma função que devolva `1` se a string contém **apenas** letras (`a` a `z` ou `A` a `Z`), e `0` caso contrário. A string vazia devolve `1`.
+Write a function that returns `1` if the string contains **only** letters (`a` to `z` or `A` to `Z`), and `0` otherwise. The empty string returns `1`.
 
 ```c
 int	ft_str_is_alpha(char *str);
@@ -35,15 +35,15 @@ int	ft_str_is_alpha(char *str);
 
 ---
 
-## Nível 1
+## Level 1
 
 ```
-Exercício          : ft_strcmp
-Arquivo            : ft_strcmp.c
-Funções permitidas : nenhuma
+Exercise          : ft_strcmp
+File               : ft_strcmp.c
+Allowed functions  : none
 ```
 
-Reproduza o comportamento de `strcmp`: devolva negativo, zero ou positivo conforme `s1` seja menor, igual ou maior que `s2`, comparando os caracteres como `unsigned char`.
+Reproduce the behavior of `strcmp`: return negative, zero or positive depending on whether `s1` is less than, equal to or greater than `s2`, comparing the characters as `unsigned char`.
 
 ```c
 int	ft_strcmp(char *s1, char *s2);
@@ -51,15 +51,15 @@ int	ft_strcmp(char *s1, char *s2);
 
 ---
 
-## Nível 2
+## Level 2
 
 ```
-Exercício          : ft_putnbr
-Arquivo            : ft_putnbr.c
-Funções permitidas : write
+Exercise          : ft_putnbr
+File               : ft_putnbr.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre o inteiro recebido, para todos os valores possíveis de `int`.
+Write a function that displays the integer it receives, for all possible `int` values.
 
 ```c
 void	ft_putnbr(int nb);
@@ -72,15 +72,15 @@ void	ft_putnbr(int nb);
 
 ---
 
-## Nível 3
+## Level 3
 
 ```
-Exercício          : ft_range
-Arquivo            : ft_range.c
-Funções permitidas : malloc
+Exercise          : ft_range
+File               : ft_range.c
+Allowed functions  : malloc
 ```
 
-Devolva um array alocado com os inteiros de `min` (incluído) a `max` (excluído). Se `min >= max`, devolva `NULL`.
+Return an allocated array with the integers from `min` (included) to `max` (excluded). If `min >= max`, return `NULL`.
 
 ```c
 int	*ft_range(int min, int max);
@@ -88,7 +88,7 @@ int	*ft_range(int min, int max);
 
 ---
 
-Ao terminar:
+When you finish:
 
 ```bash
 ./run.sh ft_str_is_alpha

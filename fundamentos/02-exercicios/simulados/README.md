@@ -1,24 +1,24 @@
-# Simulados cronometrados
+# Timed mock exams
 
-Treinos com tempo marcado, para praticar escrever código sob pressão e sem consulta, como numa prova ou entrevista técnica.
+Timed practice sessions, to train writing code under pressure and without notes, as in an exam or a technical interview.
 
-> Antes de simular, veja os [comandos `man` úteis para C](../comandos-man.md).
+> Before you start, look at the [useful `man` commands for C](../comandos-man.md).
 
-## Como simular
+## How to do a mock exam
 
-1. Escolha um simulado e marque o tempo sugerido num cronômetro.
-2. **Sem internet, sem anotações, sem abrir `01-exemplos/` nem `03-respostas/`.** Só o terminal, o editor e o `man`.
-3. Faça os exercícios **na ordem**. A dificuldade sobe a cada nível; não pule.
-4. Escreva em `minha-versao/simulados/` (qualquer subpasta serve) e só rode `./run.sh <nome>` quando achar que terminou o exercício. Trate cada execução como uma tentativa: se falhar, anote e corrija, mas conte quantas tentativas usou.
-5. No fim, compare com `03-respostas/` e anote o que errou.
+1. Pick a mock exam and set the suggested time on a timer.
+2. **No internet, no notes, no opening `01-exemplos/` or `03-respostas/`.** Only the terminal, the editor and `man`.
+3. Do the exercises **in order**. The difficulty goes up with each level; don't skip.
+4. Write in `minha-versao/simulados/` (any subfolder works) and only run `./run.sh <name>` when you think you've finished the exercise. Treat each run as an attempt: if it fails, note it and fix it, but count how many attempts you used.
+5. At the end, compare with `03-respostas/` and write down what you got wrong.
 
-> Dica: testar sem `run.sh` faz parte do treino. Escreva seu próprio `main.c` rapidinho para cada função; fora deste material, ninguém vai te dar os testes prontos.
+> Tip: testing without `run.sh` is part of the training. Quickly write your own `main.c` for each function; outside this material, nobody will hand you ready-made tests.
 
-| Simulado | Tempo | Exercícios |
+| Mock exam | Time | Exercises |
 |---|---|---|
-| [Simulado 01](simulado-01.md) | 30 min | `ft_print_reverse_alphabet`, `ft_strlen`, `ft_swap`, `ft_strrev` |
-| [Simulado 02](simulado-02.md) | 40 min | `ft_str_is_alpha`, `ft_strcmp`, `ft_putnbr`, `ft_range` |
-| [Simulado 03](simulado-03.md) | 45 min | `ft_power`, `ft_strdup`, `ft_atoi`, `ft_strjoin` |
-| [Simulado 04](simulado-04.md) | 40 min | só programas: `ft_last_arg`, `ft_show_args`, `ft_rev_args`, `ft_sort_args` |
+| [Mock exam 01](simulado-01.md) | 30 min | `ft_print_reverse_alphabet`, `ft_strlen`, `ft_swap`, `ft_strrev` |
+| [Mock exam 02](simulado-02.md) | 40 min | `ft_str_is_alpha`, `ft_strcmp`, `ft_putnbr`, `ft_range` |
+| [Mock exam 03](simulado-03.md) | 45 min | `ft_power`, `ft_strdup`, `ft_atoi`, `ft_strjoin` |
+| [Mock exam 04](simulado-04.md) | 40 min | programs only: `ft_last_arg`, `ft_show_args`, `ft_rev_args`, `ft_sort_args` |
 
-Os exercícios novos (que não estão nos módulos) são `ft_print_reverse_alphabet`, `ft_str_is_alpha`, `ft_atoi` e `ft_last_arg`. As respostas deles estão em [`03-respostas/simulados/`](../../03-respostas/simulados/).
+The new exercises (not in the modules) are `ft_print_reverse_alphabet`, `ft_str_is_alpha`, `ft_atoi` and `ft_last_arg`. Their answers are in [`03-respostas/simulados/`](../../03-respostas/simulados/).

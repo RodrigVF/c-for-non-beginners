@@ -1,98 +1,98 @@
-# Aula 02 — Compilação e por que a ordem das funções importa
+# Lesson 02 — Compilation, and why function order matters
 
-⏱️ ~9 minutos · Arquivos: [`prototipo.c`](prototipo.c), [`com_util.c`](com_util.c), [`../util/ft_util.h`](../util/ft_util.h), [`../util/ft_util.c`](../util/ft_util.c)
+⏱️ ~9 minutes · Files: [`prototipo.c`](prototipo.c), [`com_util.c`](com_util.c), [`../util/ft_util.h`](../util/ft_util.h), [`../util/ft_util.c`](../util/ft_util.c)
 
-## A ideia central
+## The core idea
 
-O comando `cc` parece fazer uma coisa só, mas faz **três etapas**. Cada tipo de erro que você vai ver vem de uma etapa diferente. Saber qual é qual economiza muito tempo.
+The `cc` command looks like it does one thing, but it does **three steps**. Each kind of error you'll see comes from a different step. Knowing which is which saves a lot of time.
 
 ```
- arquivo.c
+ file.c
     │
     ▼
-┌───────────────────┐  resolve #include e #define
-│ 1. PRÉ-PROCESSADOR│  (copia e cola texto)
+┌───────────────────┐  resolves #include and #define
+│ 1. PREPROCESSOR   │  (copies and pastes text)
 └───────────────────┘
-    │  arquivo.i (C "puro")
+    │  file.i ("pure" C)
     ▼
-┌───────────────────┐  verifica sintaxe e tipos,
-│ 2. COMPILADOR     │  gera código de máquina
+┌───────────────────┐  checks syntax and types,
+│ 2. COMPILER       │  generates machine code
 └───────────────────┘
-    │  arquivo.o (objeto: código de máquina com "buracos")
+    │  file.o (object: machine code with "holes")
     ▼
-┌───────────────────┐  junta todos os .o e as bibliotecas,
-│ 3. LINKER         │  preenche os "buracos"
+┌───────────────────┐  joins all the .o files and libraries,
+│ 3. LINKER         │  fills in the "holes"
 └───────────────────┘
     │
     ▼
-  a.out (executável)
+  a.out (executable)
 ```
 
-## Etapa 1 — Pré-processador: copia e cola
+## Step 1 — Preprocessor: copy and paste
 
-Tudo que começa com `#` é para ele. `#include <unistd.h>` significa literalmente: **"cole aqui o conteúdo do arquivo unistd.h"**.
+Everything that starts with `#` is for it. `#include <unistd.h>` literally means: **"paste the contents of the file unistd.h here"**.
 
-Veja com seus olhos:
+See it with your own eyes:
 
 ```bash
 cc -E prototipo.c | tail -20
 ```
 
-`-E` para depois do pré-processador. Você vai ver seu código com centenas de linhas coladas antes dele.
+`-E` stops after the preprocessor. You'll see your code with hundreds of lines pasted before it.
 
-- `<arquivo.h>` (sinais de menor e maior): procura nas pastas do sistema.
-- `"arquivo.h"` (aspas): procura primeiro na pasta do seu arquivo.
+- `<file.h>` (angle brackets): looks in the system folders.
+- `"file.h"` (quotes): looks first in your file's folder.
 
-## Etapa 2 — Compilador: lê de cima para baixo, uma vez
+## Step 2 — Compiler: reads top to bottom, once
 
-Aqui está o ponto mais importante desta aula:
+This is the most important point of this lesson:
 
-> **O compilador lê o arquivo de cima para baixo, numa passada só. Ele só conhece o que já leu.**
+> **The compiler reads the file top to bottom, in a single pass. It only knows what it has already read.**
 
-Se `main` chama `ft_diz_oi` e `ft_diz_oi` só aparece **depois**, o compilador chega na chamada sem saber o que é aquilo. Ele não sabe o tipo de retorno nem os parâmetros, então não consegue gerar o código certo.
+If `main` calls `ft_diz_oi` and `ft_diz_oi` only appears **later**, the compiler reaches the call without knowing what that is. It knows neither the return type nor the parameters, so it can't generate the right code.
 
-Duas soluções:
+Two solutions:
 
-**A)** Definir a função antes de usar (o mais comum nos exercícios deste material).
+**A)** Define the function before using it (the most common in this material's exercises).
 
-**B)** Escrever um **protótipo**: uma "promessa" da função, só a assinatura com `;`.
+**B)** Write a **prototype**: a "promise" of the function, just the signature with a `;`.
 
 ```c
-void	ft_diz_oi(void);      /* protótipo: "existe, confia" */
+void	ft_diz_oi(void);      /* prototype: "it exists, trust me" */
 
 int	main(void)
 {
-	ft_diz_oi();              /* agora o compilador sabe o que é */
+	ft_diz_oi();              /* now the compiler knows what it is */
 	return (0);
 }
 
-void	ft_diz_oi(void)       /* a definição de verdade */
+void	ft_diz_oi(void)       /* the real definition */
 {
 	write(1, "oi!\n", 4);
 }
 ```
 
-É exatamente isso que tem em [`prototipo.c`](prototipo.c). Compile e rode:
+That's exactly what is in [`prototipo.c`](prototipo.c). Compile and run:
 
 ```bash
 cc -Wall -Wextra -Werror prototipo.c && ./a.out
 ```
 
-> 💡 Analogia: o protótipo é o cardápio. O garçom (compilador) só precisa saber que o prato existe e o que vem nele para anotar o pedido. Quem prepara (a definição) pode estar em outro lugar.
+> 💡 Analogy: the prototype is the menu. The waiter (compiler) only needs to know that the dish exists and what comes with it to take the order. Whoever cooks it (the definition) can be somewhere else.
 
-Para ver só a etapa 2:
+To see only step 2:
 
 ```bash
 cc -Wall -Wextra -Werror -c prototipo.c
 ```
 
-`-c` para antes do linker e gera `prototipo.o`.
+`-c` stops before the linker and creates `prototipo.o`.
 
-## Arquivos `.h` (headers) = coleção de protótipos
+## `.h` files (headers) = a collection of prototypes
 
-Um **header** é só um arquivo com protótipos para ser colado via `#include`. É o que `unistd.h` faz com `write`.
+A **header** is just a file with prototypes, made to be pasted via `#include`. That's what `unistd.h` does with `write`.
 
-Em [`../util/ft_util.h`](../util/ft_util.h):
+In [`../util/ft_util.h`](../util/ft_util.h):
 
 ```c
 #ifndef FT_UTIL_H
@@ -105,72 +105,72 @@ void	ft_putstr(char *str);
 #endif
 ```
 
-O `#ifndef / #define / #endif` é a **include guard**: se o header for incluído duas vezes, a segunda vez é ignorada. Sem isso, os protótipos seriam colados duas vezes.
+The `#ifndef / #define / #endif` is the **include guard**: if the header is included twice, the second time is ignored. Without it, the prototypes would be pasted twice.
 
-## Etapa 3 — Linker: liga as peças
+## Step 3 — Linker: connects the pieces
 
-O protótipo é uma promessa. Quem confere se a promessa foi cumprida é o **linker**: ele procura a definição real em algum `.o` ou biblioteca.
+The prototype is a promise. The one who checks whether the promise was kept is the **linker**: it looks for the real definition in some `.o` or library.
 
-O exemplo [`com_util.c`](com_util.c) usa `ft_putstr`, que está definida em outro arquivo:
+The example [`com_util.c`](com_util.c) uses `ft_putstr`, which is defined in another file:
 
 ```bash
 cc -Wall -Wextra -Werror com_util.c ../util/ft_util.c
 ./a.out
 ```
 
-Se você esquecer de passar `../util/ft_util.c`, a compilação de `com_util.c` funciona (o protótipo está no header), mas o linker reclama:
+If you forget to pass `../util/ft_util.c`, compiling `com_util.c` works (the prototype is in the header), but the linker complains:
 
 ```
 undefined reference to `ft_putstr'
 ```
 
-Tradução: "você prometeu que existia, mas não achei em lugar nenhum". Mais na aula 13.
+Translation: "you promised it existed, but I couldn't find it anywhere". More in lesson 13.
 
-## Por que os exercícios daqui funcionam assim
+## Why the exercises here work this way
 
-Nos exercícios de função, você escreve **só o arquivo da função** (`ft_putchar.c`), sem `main`. O [`run.sh`](../../run.sh) deste repositório compila o seu arquivo junto com um `main.c` de teste:
+In the function exercises, you write **only the function's file** (`ft_putchar.c`), without a `main`. This repository's [`run.sh`](../../run.sh) compiles your file together with a test `main.c`:
 
 ```bash
 cc -Wall -Wextra -Werror ft_putchar.c main.c
 ```
 
-Por isso: se você deixar uma `main` no seu arquivo, vão existir **duas** `main` e o linker falha. Não escreva `main` quando o enunciado não pede.
+So if you leave a `main` in your file, there will be **two** `main`s and the linker fails. Don't write a `main` when the exercise doesn't ask for one.
 
-## É normal estranhar
+## It's normal to find this odd
 
-Quem vem de Python/JS nunca pensou em "ordem das funções". Lá, a função só precisa existir na hora em que é **chamada**. Em C, ela precisa ser conhecida na hora em que é **lida pelo compilador**. A diferença é que C decide tudo antes de rodar.
+People coming from Python/JS have never thought about "function order". There, a function only has to exist when it is **called**. In C, it has to be known when the call is **read by the compiler**. The difference is that C decides everything before running.
 
-## Mini-exercício
+## Mini exercise
 
-1. Em `prototipo.c`, apague a linha do protótipo e compile. Leia o erro.
-2. Compile `com_util.c` sem `../util/ft_util.c`. Leia o erro. Ele vem do compilador ou do linker?
+1. In `prototipo.c`, delete the prototype line and compile. Read the error.
+2. Compile `com_util.c` without `../util/ft_util.c`. Read the error. Does it come from the compiler or the linker?
 
-## Perguntas de fixação
+## Check yourself
 
-1. Quais são as três etapas do `cc`, na ordem?
-2. O que `#include` faz, literalmente?
-3. O que é um protótipo e quando ele é necessário?
-4. Para que serve a include guard (`#ifndef`)?
-5. Por que um arquivo de função com `main` pode quebrar os testes automáticos?
+1. What are the three steps of `cc`, in order?
+2. What does `#include` do, literally?
+3. What is a prototype and when is it needed?
+4. What is the include guard (`#ifndef`) for?
+5. Why can a function file with a `main` break the automated tests?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Pré-processador, compilador, linker.
-2. Copia o conteúdo do arquivo indicado e cola no lugar da linha.
-3. É a assinatura da função terminada em `;`. É necessário quando a função é usada antes da sua definição no arquivo, ou quando ela está definida em outro arquivo.
-4. Evitar que o mesmo header seja colado duas vezes no mesmo arquivo (o que causaria declarações repetidas).
-5. Porque o teste compila seu arquivo junto com a `main` dele. Duas `main` geram erro de linker (`multiple definition of 'main'`).
+1. Preprocessor, compiler, linker.
+2. It copies the contents of the given file and pastes them in place of the line.
+3. It's the function's signature followed by `;`. It's needed when the function is used before its definition in the file, or when it is defined in another file.
+4. To keep the same header from being pasted twice into the same file (which would cause repeated declarations).
+5. Because the test compiles your file together with its own `main`. Two `main`s cause a linker error (`multiple definition of 'main'`).
 
-Mini-exercício:
+Mini exercise:
 
-1. Sem o protótipo, o compilador reclama duas vezes:
+1. Without the prototype, the compiler complains twice:
 ```
 prototipo.c:18:9: error: implicit declaration of function 'ft_diz_oi'
 prototipo.c:22:9: error: conflicting types for 'ft_diz_oi'
 ```
-O primeiro erro é a chamada de uma função que ele ainda não viu. O segundo é consequência do primeiro: ao ver a chamada sem declaração, o compilador "inventou" uma assinatura antiga (que devolve `int`), e depois achou a definição com `void`. Corrija o primeiro e o segundo some.
+The first error is the call to a function it hasn't seen yet. The second is a consequence of the first: on seeing a call with no declaration, the compiler "made up" an old-style signature (returning `int`), and later found the definition with `void`. Fix the first and the second goes away.
 
-2. O erro é `undefined reference to 'ft_putstr'` (e das outras funções), seguido de `ld returned 1 exit status`. Vem do **linker** (`ld`): a compilação de `com_util.c` funcionou, mas faltou a peça com as definições.
+2. The error is `undefined reference to 'ft_putstr'` (and the other functions), followed by `ld returned 1 exit status`. It comes from the **linker** (`ld`): compiling `com_util.c` worked, but the piece with the definitions was missing.
 
 </details>

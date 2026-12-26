@@ -1,6 +1,6 @@
-# Resposta — shell/ex01: permissoes
+# Answer — shell/ex01: permissoes
 
-## Solução
+## Solution
 
 ```sh
 #!/bin/sh
@@ -12,36 +12,36 @@ chmod 755 script_vazio.sh
 chmod 750 pasta
 ```
 
-Arquivo: [`permissoes.sh`](permissoes.sh)
+File: [`permissoes.sh`](permissoes.sh)
 
-## Raciocínio
+## Reasoning
 
-1. `touch` cria os três arquivos de uma vez; `mkdir -p` cria a pasta (o `-p` não reclama se ela já existir).
-2. Converta cada permissão:
+1. `touch` creates all three files at once; `mkdir -p` creates the folder (`-p` doesn't complain if it already exists).
+2. Convert each permission:
 
-| Alvo | Simbólico | Conta | Número |
+| Target | Symbolic | Digits | Number |
 |---|---|---|---|
 | `publico.txt` | `rw-r--r--` | 6 4 4 | `644` |
 | `privado.txt` | `rw-------` | 6 0 0 | `600` |
 | `script_vazio.sh` | `rwxr-xr-x` | 7 5 5 | `755` |
 | `pasta` | `rwxr-x---` | 7 5 0 | `750` |
 
-3. Use `chmod` em todos. As permissões iniciais de um arquivo novo dependem do `umask` (geralmente `022`, que dá `644` para arquivos e `755` para pastas), e ele muda de máquina para máquina. Nunca confie nele.
+3. Use `chmod` on all of them. A new file's initial permissions depend on the `umask` (usually `022`, which gives `644` for files and `755` for folders), and it varies from machine to machine. Never rely on it.
 
-## Erros comuns
+## Common mistakes
 
-- Confiar no padrão e não dar `chmod` em `publico.txt`: funciona na sua máquina, quebra em outra.
-- Confundir a ordem: o primeiro dígito é o **dono**, depois grupo, depois outros.
-- Esquecer que, em pasta, `x` é "poder entrar" (`cd`).
+- Trusting the default and not running `chmod` on `publico.txt`: it works on your machine and breaks on another.
+- Mixing up the order: the first digit is the **owner**, then group, then others.
+- Forgetting that, on a folder, `x` means "being able to enter" (`cd`).
 
-## Casos extremos
+## Edge cases
 
-- Rodar duas vezes na mesma pasta: `touch` e `mkdir -p` não falham, e o `chmod` reaplica. O resultado é o mesmo.
+- Running it twice in the same folder: `touch` and `mkdir -p` don't fail, and `chmod` applies again. The result is the same.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh permissoes
 ```
 
-O teste roda seu script numa pasta temporária vazia e confere cada permissão com `stat -c %a`.
+The test runs your script in an empty temporary folder and checks each permission with `stat -c %a`.

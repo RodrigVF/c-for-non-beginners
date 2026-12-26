@@ -1,6 +1,6 @@
-# Resposta — desafios/ex02: ft_split
+# Answer — challenges/ex02: ft_split
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -94,57 +94,57 @@ char	**ft_split(char *str, char *charset)
 }
 ```
 
-Arquivo: [`ft_split.c`](ft_split.c)
+File: [`ft_split.c`](ft_split.c)
 
-## Raciocínio
+## Reasoning
 
-O exercício tem cinco pequenas tarefas, uma por função (o máximo da convenção):
+The exercise has five small tasks, one per function (the style guide's maximum):
 
-| Função | Faz |
+| Function | Does |
 |---|---|
-| `ft_eh_sep` | diz se um caractere está no `charset` |
-| `ft_conta_palavras` | conta as palavras, para saber o tamanho do array |
-| `ft_copia_palavra` | aloca e copia uma palavra (como o `ft_strdup`, mas parando no separador) |
-| `ft_libera` | se um `malloc` falhar no meio, libera tudo o que já foi alocado |
-| `ft_split` | junta tudo |
+| `ft_eh_sep` | says whether a character is in `charset` |
+| `ft_conta_palavras` | counts the words, to know the array's size |
+| `ft_copia_palavra` | allocates and copies a word (like `ft_strdup`, but stopping at the separator) |
+| `ft_libera` | if a `malloc` fails halfway, frees everything already allocated |
+| `ft_split` | puts it all together |
 
-Na memória, o resultado de `ft_split("Ola Memoria", " ")` fica assim:
+In memory, the result of `ft_split("Ola Memoria", " ")` looks like this:
 
 ```
-tab ──> [ ptr ][ ptr ][ NULL ]        ← 1 malloc: (2 palavras + 1) ponteiros
+tab ──> [ ptr ][ ptr ][ NULL ]        ← 1 malloc: (2 words + 1) pointers
           │      │
-          │      └──> "Memoria\0"     ← 1 malloc por palavra
+          │      └──> "Memoria\0"     ← 1 malloc per word
           └─────────> "Ola\0"
 ```
 
-Por isso quem chama dá `free` em cada palavra **e** no array: são 3 blocos, então 3 `free`.
+That's why the caller calls `free` on each word **and** on the array: 3 blocks, so 3 `free`s.
 
-O laço principal anda pela string. Se o caractere não é separador, começou uma palavra: copia, avança `i` e pula até o fim da palavra. Se é separador, só avança. Assim, separadores repetidos, no começo ou no fim, nunca geram palavras vazias.
+The main loop walks through the string. If the character isn't a separator, a word has started: copy it, advance `i` and skip to the end of the word. If it is a separator, just move on. This way, repeated separators, and separators at the start or end, never produce empty words.
 
-## Erros comuns
+## Common mistakes
 
-- Alocar o array sem o `+ 1` do `NULL` final: o `valgrind` acusa *invalid write*.
-- `sizeof(char)` em vez de `sizeof(char *)` no array: aloca 8 vezes menos memória do que o necessário.
-- Gerar palavras vazias com separadores seguidos (`"a,,b"`).
-- Não liberar as palavras já alocadas quando um `malloc` falha no meio (leak no caminho de erro).
-- Passar de 25 linhas no `ft_split`: separe a contagem e a cópia.
+- Allocating the array without the `+ 1` for the final `NULL`: `valgrind` reports an *invalid write*.
+- `sizeof(char)` instead of `sizeof(char *)` for the array: allocates 8 times less memory than needed.
+- Producing empty words with consecutive separators (`"a,,b"`).
+- Not freeing the words already allocated when a `malloc` fails halfway (a leak on the error path).
+- Going over 25 lines in `ft_split`: split out the counting and the copying.
 
-## Casos extremos
+## Edge cases
 
-String vazia ou só separadores (devolve `{NULL}`), `charset` vazio (a string inteira é uma palavra), separadores no começo e no fim.
+Empty string or only separators (returns `{NULL}`), empty `charset` (the whole string is one word), separators at the start and at the end.
 
-## Conferindo leaks
+## Checking for leaks
 
-O `run.sh` roda o `valgrind` sozinho. Manualmente:
+`run.sh` runs `valgrind` by itself. By hand:
 
 ```bash
 cc -Wall -Wextra -Werror -g minha-versao/08-desafios/ex02/ft_split.c testes/ft_split/main.c -o t
 valgrind --leak-check=full ./t
 ```
 
-Procure `All heap blocks were freed -- no leaks are possible`.
+Look for `All heap blocks were freed -- no leaks are possible`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_split

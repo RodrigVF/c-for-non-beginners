@@ -1,36 +1,36 @@
-# 01 — Exemplos (aulas)
+# 01 — Examples (lessons)
 
-Cada aula tem um `README.md` curto (5 a 10 minutos) e programas `.c` ao lado. Leia, **compile e rode** cada exemplo: ver a saída com seus olhos fixa muito mais do que só ler.
+Each lesson has a short `README.md` (5 to 10 minutes) with `.c` programs next to it. Read, then **compile and run** each example: seeing the output with your own eyes sticks far better than just reading.
 
-| # | Aula | Ideia |
+| # | Lesson | Idea |
 |---|---|---|
-| 01 | [Anatomia de um programa](01-anatomia/) | `main`, `write`, `return`, `echo $?` |
-| 02 | [Compilação](02-compilacao/) | pré-processador, compilador, linker, protótipos |
-| 03 | [Tipos e variáveis](03-tipos/) | tamanhos fixos, `char` é número, lixo |
-| 04 | [Operadores e armadilhas](04-operadores/) | divisão inteira, `=` vs `==`, 0 é falso |
-| 05 | [`if` e `while`](05-if-while/) | viver sem `for` |
-| 06 | [Funções e escopo](06-funcoes/) | stack, passagem por valor |
-| 07 | [Arrays e strings](07-arrays-strings/) | `'\0'`, literal vs array |
-| 08 | [Ponteiros](08-ponteiros/) | `&`, `*`, referência, aritmética |
-| 09 | [`malloc` e `free`](09-malloc/) | heap, leaks, `valgrind` |
-| 10 | [Recursão](10-recursao/) | a pilha de chamadas |
-| 11 | [Terminal e shell](11-shell/) | comandos, `chmod`, `grep`, pipes, `man` |
+| 01 | [Anatomy of a program](01-anatomia/) | `main`, `write`, `return`, `echo $?` |
+| 02 | [Compilation](02-compilacao/) | preprocessor, compiler, linker, prototypes |
+| 03 | [Types and variables](03-tipos/) | fixed sizes, `char` is a number, garbage |
+| 04 | [Operators and pitfalls](04-operadores/) | integer division, `=` vs `==`, 0 is false |
+| 05 | [`if` and `while`](05-if-while/) | living without `for` |
+| 06 | [Functions and scope](06-funcoes/) | stack, pass by value |
+| 07 | [Arrays and strings](07-arrays-strings/) | `'\0'`, literal vs array |
+| 08 | [Pointers](08-ponteiros/) | `&`, `*`, reference, arithmetic |
+| 09 | [`malloc` and `free`](09-malloc/) | heap, leaks, `valgrind` |
+| 10 | [Recursion](10-recursao/) | the call stack |
+| 11 | [Terminal and shell](11-shell/) | commands, `chmod`, `grep`, pipes, `man` |
 | 12 | [Git](12-git/) | clone, add, commit, push, `ex00/` |
-| 13 | [Erros](13-erros/) | ler mensagens do `cc`, segfault |
-| 14 | [`argc` e `argv`](14-argc-argv/) | programas que recebem argumentos |
-| 15 | [Depurando com `gdb -tui`](15-gdb/) | breakpoints, passo a passo, `print`, `watch`, `bt` |
+| 13 | [Errors](13-erros/) | reading `cc` messages, segfaults |
+| 14 | [`argc` and `argv`](14-argc-argv/) | programs that take arguments |
+| 15 | [Debugging with `gdb -tui`](15-gdb/) | breakpoints, step by step, `print`, `watch`, `bt` |
 
-## Sobre os comentários nos trechos de código
+## About the comments in the code snippets
 
-Nos `README.md`, alguns trechos têm comentários `/* ... */` **dentro** das funções, para explicar linha por linha. Isso é só anotação de aula: **a convenção proíbe comentários dentro de funções.** Os arquivos `.c` seguem a regra, e as suas soluções também devem seguir.
+In the `README.md` files, some snippets have `/* ... */` comments **inside** functions, to explain them line by line. That's only a lesson note: **the style guide forbids comments inside functions.** The `.c` files follow the rule, and so should your solutions.
 
-## A pasta `util/`
+## The `util/` folder
 
-A partir da aula 02, os exemplos usam funções de apoio (`ft_putchar`, `ft_putstr`, `ft_putendl`, `ft_putnbr`, `ft_putptr`) de [`util/ft_util.c`](util/ft_util.c), para não repetir código. Por isso o comando de compilação inclui esse arquivo:
+From lesson 02 on, the examples use helper functions (`ft_putchar`, `ft_putstr`, `ft_putendl`, `ft_putnbr`, `ft_putptr`) from [`util/ft_util.c`](util/ft_util.c), to avoid repeating code. That's why the compile command includes that file:
 
 ```bash
 cd 01-exemplos/03-tipos
 cc -Wall -Wextra -Werror tamanhos.c ../util/ft_util.c && ./a.out
 ```
 
-Todos os exemplos seguem a convenção de estilo do material, exceto os de [`13-erros/quebrados/`](13-erros/quebrados/), que são errados de propósito.
+All the examples follow this material's style guide, except the ones in [`13-erros/quebrados/`](13-erros/quebrados/), which are wrong on purpose.

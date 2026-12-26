@@ -1,6 +1,6 @@
-# Resposta — ponteiros/ex02: ft_ultimate_div_mod
+# Answer — pointers/ex02: ft_ultimate_div_mod
 
-## Solução
+## Solution
 
 ```c
 void	ft_ultimate_div_mod(int *a, int *b)
@@ -15,30 +15,32 @@ void	ft_ultimate_div_mod(int *a, int *b)
 }
 ```
 
-Arquivo: [`ft_ultimate_div_mod.c`](ft_ultimate_div_mod.c)
+File: [`ft_ultimate_div_mod.c`](ft_ultimate_div_mod.c)
 
-## Raciocínio
+(`quociente` = "quotient"; `resto` = "remainder".)
 
-Os dois resultados vão para as **mesmas** variáveis que são as entradas. Se escrever em `*a` primeiro, o valor original some:
+## Reasoning
+
+Both results go into the **same** variables that hold the inputs. If you write to `*a` first, the original value is gone:
 
 ```c
-*a = *a / *b;    /* *a agora é 4 */
-*b = *a % *b;    /* 4 % 10 = 4  ← ERRADO, devia ser 42 % 10 = 2 */
+*a = *a / *b;    /* *a is now 4 */
+*b = *a % *b;    /* 4 % 10 = 4  ← WRONG, should be 42 % 10 = 2 */
 ```
 
-Solução: calcular tudo primeiro em variáveis locais, depois escrever.
+Solution: compute everything into local variables first, then write.
 
-## Erros comuns
+## Common mistakes
 
-- A ordem acima (sobrescrever antes de usar).
-- Usar só uma variável temporária e trocar a ordem errada. Duas variáveis deixam tudo explícito.
+- The order above (overwriting before using).
+- Using only one temporary variable and getting the order wrong. Two variables make everything explicit.
 
-## Casos extremos
+## Edge cases
 
-- `*b == 0`: não precisa tratar (divisão por zero).
-- Negativos: mesmas regras do `ft_div_mod`.
+- `*b == 0`: no need to handle it (division by zero).
+- Negatives: same rules as `ft_div_mod`.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_ultimate_div_mod

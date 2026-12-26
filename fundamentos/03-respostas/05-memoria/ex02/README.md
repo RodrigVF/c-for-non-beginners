@@ -1,6 +1,6 @@
-# Resposta — memória/ex02: ft_strjoin
+# Answer — memory/ex02: ft_strjoin
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -67,58 +67,58 @@ char	*ft_strjoin(int size, char **strs, char *sep)
 }
 ```
 
-Arquivo: [`ft_strjoin.c`](ft_strjoin.c)
+File: [`ft_strjoin.c`](ft_strjoin.c)
 
-## Raciocínio
+## Reasoning
 
-O problema tem duas fases, e cada uma vira uma função (para caber nas 25 linhas):
+The problem has two phases, and each becomes a function (to fit in 25 lines):
 
-**Fase 1 — quanto alocar** (`ft_total_len`):
+**Phase 1 — how much to allocate** (`ft_total_len`):
 
 ```
-soma dos tamanhos de strs[0..size-1]
-+ tamanho de sep × (size - 1)        ← separadores só ENTRE as strings
-+ 1                                  ← o '\0' (somado na chamada do malloc)
+sum of the lengths of strs[0..size-1]
++ length of sep × (size - 1)         ← separators only BETWEEN the strings
++ 1                                  ← the '\0' (added in the malloc call)
 ```
 
-Para `size <= 0`, devolve `0`; o `malloc` aloca 1 byte e a função devolve `""`, que pode receber `free`.
+For `size <= 0`, it returns `0`; `malloc` allocates 1 byte and the function returns `""`, which can be passed to `free`.
 
-**Fase 2 — copiar** (`ft_append`):
+**Phase 2 — copying** (`ft_append`):
 
-`ft_append` copia uma string para `dest` e **devolve o ponteiro para onde parou**. Assim, cada cópia continua de onde a anterior terminou, sem recalcular tamanhos:
+`ft_append` copies a string to `dest` and **returns a pointer to where it stopped**. That way, each copy continues where the previous one ended, without recomputing lengths:
 
 ```
 res
  ↓
 [O][l][a][,][ ][M][e][m][o][r][i][a][\0]
-          ↑ fim depois de "Ola"
-                ↑ fim depois de ", "
-                                     ↑ fim no final → *fim = '\0'
+          ↑ fim after "Ola"
+                ↑ fim after ", "
+                                     ↑ fim at the end → *fim = '\0'
 ```
 
-O `if (i < size - 1)` evita o separador depois da última string.
+(`fim` = "end".) The `if (i < size - 1)` avoids the separator after the last string.
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o `+ 1` do `'\0'`.
-- Contar `size` separadores em vez de `size - 1`.
-- `size == 0` devolvendo `NULL` ou um literal `""`: o enunciado pede uma string **alocada** (quem chama vai dar `free`; `free` num literal quebra o programa).
-- Usar `ft_strcat` em laço: funciona, mas cada chamada percorre `res` desde o começo (fica lento com muitas strings). E exige `res[0] = '\0'` antes.
-- Passar de 5 funções ou 25 linhas no arquivo.
+- Forgetting the `+ 1` for the `'\0'`.
+- Counting `size` separators instead of `size - 1`.
+- `size == 0` returning `NULL` or a literal `""`: the exercise asks for an **allocated** string (the caller will `free` it; calling `free` on a literal crashes the program).
+- Using `ft_strcat` in a loop: it works, but each call walks `res` from the start (it gets slow with many strings). And it requires `res[0] = '\0'` first.
+- Going over 5 functions or 25 lines in the file.
 
-## Casos extremos
+## Edge cases
 
-- `size = 1` → só a primeira string, sem separador.
-- `sep = ""` → strings coladas.
-- Strings vazias no meio (`{"Ola", "Memoria", ""}` com `"+"`) → `"Ola+Memoria+"`.
+- `size = 1` → only the first string, no separator.
+- `sep = ""` → strings glued together.
+- Empty strings among them (`{"Ola", "Memoria", ""}` with `"+"`) → `"Ola+Memoria+"`.
 
-## Conferindo leaks
+## Checking for leaks
 
 ```bash
 ./run.sh ft_strjoin
 ```
 
-Manualmente:
+By hand:
 
 ```bash
 cc -Wall -Wextra -Werror -g minha-versao/05-memoria/ex02/ft_strjoin.c testes/ft_strjoin/main.c -o t

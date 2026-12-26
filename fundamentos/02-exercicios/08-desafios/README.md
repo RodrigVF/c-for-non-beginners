@@ -1,57 +1,57 @@
-# Desafios
+# Challenges
 
-> Antes: tudo até a aula [10](../../01-exemplos/10-recursao/). O ex02 usa `malloc` (aula [09](../../01-exemplos/09-malloc/)).
+> Before this: everything up to lesson [10](../../01-exemplos/10-recursao/). ex02 uses `malloc` (lesson [09](../../01-exemplos/09-malloc/)).
 
-Exercícios mais difíceis, que juntam o que você viu nos outros módulos. Mesmas regras gerais do Básico. Não tenha pressa: errar aqui é o normal.
+Harder exercises that combine what you saw in the other modules. Same general rules as Basics. Take your time: getting things wrong here is normal.
 
 ---
 
-## Exercício 00: ft_strncmp 🟡
+## Exercise 00: ft_strncmp 🟡
 
 ```
-Exercício 00: ft_strncmp
-Pasta              : ex00/
-Arquivo            : ft_strncmp.c
-Funções permitidas : nenhuma
+Exercise 00: ft_strncmp
+Folder             : ex00/
+File               : ft_strncmp.c
+Allowed functions  : none
 ```
 
-Reproduza o comportamento da função `strncmp` (`man 3 strncmp`): como o `ft_strcmp`, mas comparando **no máximo `n` caracteres**. Com `n == 0`, as strings são consideradas iguais.
+Reproduce the behavior of the `strncmp` function (`man 3 strncmp`): like `ft_strcmp`, but comparing **at most `n` characters**. With `n == 0`, the strings are considered equal.
 
 ```c
 int	ft_strncmp(char *s1, char *s2, unsigned int n);
 ```
 
 ```
-ft_strncmp("abc", "abd", 2)    →   0         (só "ab" é comparado)
-ft_strncmp("abc", "abd", 3)    →   negativo
-ft_strncmp("ab", "abc", 3)     →   negativo  ('\0' < 'c')
+ft_strncmp("abc", "abd", 2)    →   0         (only "ab" is compared)
+ft_strncmp("abc", "abd", 3)    →   negative
+ft_strncmp("ab", "abc", 3)     →   negative  ('\0' < 'c')
 ft_strncmp("abc", "xyz", 0)    →   0
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Parta do seu `ft_strcmp` e acrescente uma condição ao laço. Cuidado com `n == 0` e com o tipo `unsigned int`: `n - 1` com `n` valendo `0` não dá `-1`.
+Start from your `ft_strcmp` and add a condition to the loop. Be careful with `n == 0` and with the type `unsigned int`: `n - 1` when `n` is `0` is not `-1`.
 
 </details>
 
 ---
 
-## Exercício 01: ft_putnbr_base 🔴
+## Exercise 01: ft_putnbr_base 🔴
 
 ```
-Exercício 01: ft_putnbr_base
-Pasta              : ex01/
-Arquivo            : ft_putnbr_base.c
-Funções permitidas : write
+Exercise 01: ft_putnbr_base
+Folder             : ex01/
+File               : ft_putnbr_base.c
+Allowed functions  : write
 ```
 
-Escreva uma função que mostre o número `nbr` escrito na base dada pela string `base`. O tamanho da string é a base, e cada caractere é um "dígito": `"01"` é binário, `"0123456789ABCDEF"` é hexadecimal, `"abcdefgh"` é octal com outros símbolos.
+Write a function that displays the number `nbr` written in the base given by the string `base`. The string's length is the base, and each character is a "digit": `"01"` is binary, `"0123456789ABCDEF"` is hexadecimal, `"abcdefgh"` is octal with other symbols.
 
-A função não mostra nada se a base for **inválida**:
-- tem menos de 2 caracteres;
-- tem algum caractere repetido;
-- contém `+` ou `-`.
+The function displays nothing if the base is **invalid**:
+- it has fewer than 2 characters;
+- it has a repeated character;
+- it contains `+` or `-`.
 
 ```c
 void	ft_putnbr_base(int nbr, char *base);
@@ -61,37 +61,37 @@ void	ft_putnbr_base(int nbr, char *base);
 ft_putnbr_base(255, "0123456789ABCDEF")   →   FF
 ft_putnbr_base(-42, "01")                 →   -101010
 ft_putnbr_base(10, "abcdefgh")            →   bc
-ft_putnbr_base(42, "0120")                →   (nada: '0' repetido)
+ft_putnbr_base(42, "0120")                →   (nothing: repeated '0')
 ```
 
-Deve funcionar para todos os valores de `int`, inclusive `INT_MIN`.
+It must work for all `int` values, including `INT_MIN`.
 
 <details>
-<summary>Dica 1</summary>
+<summary>Hint 1</summary>
 
-É o `ft_putnbr` com `10` trocado pelo tamanho da base, e `'0' + dígito` trocado por `base[dígito]`.
+It's `ft_putnbr` with `10` replaced by the length of the base, and `'0' + digit` replaced by `base[digit]`.
 
 </details>
 
 <details>
-<summary>Dica 2</summary>
+<summary>Hint 2</summary>
 
-Separe em funções: uma valida a base e devolve o tamanho (ou `0` se for inválida), outra escreve o número recursivamente. Para o `INT_MIN`, trabalhe com `long`.
+Split it into functions: one validates the base and returns its length (or `0` if invalid), another writes the number recursively. For `INT_MIN`, work with `long`.
 
 </details>
 
 ---
 
-## Exercício 02: ft_split 🔴
+## Exercise 02: ft_split 🔴
 
 ```
-Exercício 02: ft_split
-Pasta              : ex02/
-Arquivo            : ft_split.c
-Funções permitidas : malloc, free
+Exercise 02: ft_split
+Folder             : ex02/
+File               : ft_split.c
+Allowed functions  : malloc, free
 ```
 
-Escreva uma função que quebre a string `str` em palavras, usando como separador **qualquer** caractere presente em `charset`. A função devolve um array de strings, alocado com `malloc`, terminado por um ponteiro `NULL`. Separadores seguidos, no começo ou no fim não geram palavras vazias.
+Write a function that splits the string `str` into words, using **any** character in `charset` as a separator. The function returns an array of strings, allocated with `malloc`, ending with a `NULL` pointer. Consecutive separators, and separators at the start or end, don't produce empty words.
 
 ```c
 char	**ft_split(char *str, char *charset);
@@ -103,18 +103,18 @@ ft_split("a,b;;c", ",;")              →   {"a", "b", "c", NULL}
 ft_split("    ", " ")                 →   {NULL}
 ```
 
-Quem chama dá `free` em cada palavra e depois no array. O teste confere leaks com o `valgrind`.
+The caller calls `free` on each word and then on the array. The test checks for leaks with `valgrind`.
 
 <details>
-<summary>Dica 1</summary>
+<summary>Hint 1</summary>
 
-Três etapas: (1) contar as palavras para saber o tamanho do array (+1 para o `NULL`); (2) para cada palavra, medir e copiar com `malloc` (como no `ft_strdup`); (3) colocar o `NULL` no fim.
+Three steps: (1) count the words to know the array's size (+1 for the `NULL`); (2) for each word, measure it and copy it with `malloc` (as in `ft_strdup`); (3) put the `NULL` at the end.
 
 </details>
 
 <details>
-<summary>Dica 2 (convenção)</summary>
+<summary>Hint 2 (style guide)</summary>
 
-Uma função `ft_eh_sep(char c, char *charset)` que diz se `c` é separador simplifica todo o resto. São 5 funções no máximo: planeje antes de escrever.
+A function `ft_eh_sep(char c, char *charset)` that says whether `c` is a separator simplifies everything else. The limit is 5 functions: plan before writing.
 
 </details>

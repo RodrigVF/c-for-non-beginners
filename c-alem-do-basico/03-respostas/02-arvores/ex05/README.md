@@ -1,6 +1,6 @@
-# Resposta — árvores/ex05: ft_arvore_em_ordem
+# Answer — trees/ex05: ft_arvore_em_ordem
 
-## Solução
+## Solution
 
 ```c
 #include "arvore.h"
@@ -16,27 +16,27 @@ void	ft_arvore_em_ordem(t_arvore *raiz, int *saida, int *pos)
 }
 ```
 
-Arquivo: [`ft_arvore_em_ordem.c`](ft_arvore_em_ordem.c)
+File: [`ft_arvore_em_ordem.c`](ft_arvore_em_ordem.c)
 
-## Raciocínio
+## Reasoning
 
-1. Caso base: árvore vazia, nada a escrever.
-2. Primeiro a subárvore esquerda inteira (os menores), depois o próprio nó, depois a direita (os maiores).
-3. `pos` é um ponteiro para que todas as chamadas compartilhem o mesmo contador. Com um `int pos` comum, cada chamada teria a sua cópia, e as da direita escreveriam por cima das da esquerda.
+1. Base case: empty tree, nothing to write.
+2. First the whole left subtree (the smaller ones), then the node itself, then the right one (the larger ones).
+3. `pos` is a pointer so that every call shares the same counter. With a plain `int pos`, each call would have its own copy, and the ones on the right would overwrite the ones on the left.
 
-## Erros comuns
+## Common mistakes
 
-- `*pos++`: pela precedência, avança o **ponteiro** e não o valor. O certo é `(*pos)++`.
-- Escrever o nó antes da esquerda: isso é pré-ordem, e a saída não fica ordenada.
+- `*pos++`: by precedence, it advances the **pointer** and not the value. The right form is `(*pos)++`.
+- Writing the node before the left side: that's pre-order, and the output isn't sorted.
 
-## Casos extremos
+## Edge cases
 
-- Árvore vazia → não escreve nada, e `*pos` continua igual.
+- Empty tree → writes nothing, and `*pos` stays the same.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_arvore_em_ordem
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

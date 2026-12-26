@@ -1,6 +1,6 @@
-# Resposta — árvores/ex00: ft_arvore_novo
+# Answer — trees/ex00: ft_arvore_novo
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -20,25 +20,25 @@ t_arvore	*ft_arvore_novo(int valor)
 }
 ```
 
-Arquivo: [`ft_arvore_novo.c`](ft_arvore_novo.c)
+File: [`ft_arvore_novo.c`](ft_arvore_novo.c)
 
-## Raciocínio
+## Reasoning
 
-1. `malloc(sizeof(t_arvore))` e confere o retorno.
-2. Preenche os três campos: o `malloc` não zera nada.
+1. `malloc(sizeof(t_arvore))`, then check the return value.
+2. Fill in all three fields: `malloc` doesn't zero anything.
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer de zerar `esq` ou `dir`: as funções recursivas seguem lixo.
+- Forgetting to set `esq` or `dir` to `NULL`: the recursive functions follow garbage.
 
-## Casos extremos
+## Edge cases
 
-- Qualquer `int`.
+- Any `int`.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_arvore_novo
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

@@ -1,6 +1,6 @@
-# Resposta — desafios/ex01: ft_putnbr_base
+# Answer — challenges/ex01: ft_putnbr_base
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -54,39 +54,39 @@ void	ft_putnbr_base(int nbr, char *base)
 }
 ```
 
-Arquivo: [`ft_putnbr_base.c`](ft_putnbr_base.c)
+File: [`ft_putnbr_base.c`](ft_putnbr_base.c)
 
-## Raciocínio
+## Reasoning
 
-**1. Validar a base** (`ft_base_valida`): percorre a string. Para cada caractere, recusa `+` e `-` e procura repetições no resto da string. No fim, o índice `i` é o tamanho. Menos de 2 é inválido. A função devolve o tamanho, ou `0` se a base não serve: um valor só responde às duas perguntas.
+**1. Validating the base** (`ft_base_valida`): it goes through the string. For each character, it rejects `+` and `-` and looks for repeats in the rest of the string. At the end, the index `i` is the length. Less than 2 is invalid. The function returns the length, or `0` if the base is no good: a single value answers both questions.
 
-**2. Escrever** (`ft_escreve_base`): o mesmo raciocínio do `ft_putnbr`, trocando `10` pelo tamanho da base:
+**2. Writing** (`ft_escreve_base`): the same reasoning as `ft_putnbr`, with `10` replaced by the length of the base:
 
 ```
-255 na base "0123456789ABCDEF" (tamanho 16)
+255 in base "0123456789ABCDEF" (length 16)
 ft_escreve_base(255)
  ├─ ft_escreve_base(255 / 16 = 15)
- │    └─ escreve base[15 % 16] = 'F'
- └─ escreve base[255 % 16 = 15] = 'F'
+ │    └─ writes base[15 % 16] = 'F'
+ └─ writes base[255 % 16 = 15] = 'F'
 → "FF"
 ```
 
-O dígito não vira caractere com `+ '0'`: ele é um **índice** na string da base (`base[n % tamanho]`). Por isso qualquer conjunto de símbolos funciona.
+The digit doesn't become a character with `+ '0'`: it is an **index** into the base string (`base[n % length]`). That's why any set of symbols works.
 
-**3. Negativos e `INT_MIN`**: o número é copiado para um `long` antes de inverter o sinal. Assim `-(-2147483648)` cabe.
+**3. Negatives and `INT_MIN`**: the number is copied to a `long` before its sign is flipped. That way `-(-2147483648)` fits.
 
-## Erros comuns
+## Common mistakes
 
-- Imprimir algo (ou o sinal `-`) antes de validar a base.
-- Base com um caractere só: a divisão por 1 nunca chega a zero e a recursão não termina.
-- Esquecer de recusar `+` e `-` (eles confundiriam a leitura do sinal).
-- Inverter o sinal no próprio `int`: estoura com `INT_MIN`.
+- Printing something (or the `-` sign) before validating the base.
+- A base with only one character: dividing by 1 never reaches zero and the recursion doesn't end.
+- Forgetting to reject `+` and `-` (they would make the sign ambiguous).
+- Flipping the sign in the `int` itself: overflows with `INT_MIN`.
 
-## Casos extremos
+## Edge cases
 
-`0` (imprime o primeiro símbolo da base), `INT_MIN` e `INT_MAX` em várias bases, bases inválidas (`""`, `"0"`, `"0+1"`, `"01-"`, `"0120"`).
+`0` (prints the base's first symbol), `INT_MIN` and `INT_MAX` in several bases, invalid bases (`""`, `"0"`, `"0+1"`, `"01-"`, `"0120"`).
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_putnbr_base

@@ -1,6 +1,6 @@
-# Resposta — listas/ex01: ft_lista_add_inicio
+# Answer — lists/ex01: ft_lista_add_inicio
 
-## Solução
+## Solution
 
 ```c
 #include "lista.h"
@@ -14,28 +14,28 @@ void	ft_lista_add_inicio(t_no **lista, t_no *novo)
 }
 ```
 
-Arquivo: [`ft_lista_add_inicio.c`](ft_lista_add_inicio.c)
+File: [`ft_lista_add_inicio.c`](ft_lista_add_inicio.c)
 
-## Raciocínio
+## Reasoning
 
-1. Protege os dois ponteiros: com `lista == NULL`, `*lista` seria um segfault.
-2. `novo->prox = *lista;` liga o novo ao antigo primeiro (ou a `NULL`, se a lista estava vazia).
-3. `*lista = novo;` muda o ponteiro de quem chamou. É por isso que a função recebe `t_no **`.
+1. It guards both pointers: with `lista == NULL`, `*lista` would be a segfault.
+2. `novo->prox = *lista;` links the new node to the old first one (or to `NULL`, if the list was empty).
+3. `*lista = novo;` changes the caller's pointer. That's why the function receives `t_no **`.
 
-## Erros comuns
+## Common mistakes
 
-- Inverter os passos: `*lista = novo; novo->prox = *lista;` faz o nó apontar para ele mesmo, e o resto da lista se perde.
-- Receber `t_no *lista` e fazer `lista = novo;`: muda só a cópia local, e quem chamou não vê o nó novo.
+- Swapping the steps: `*lista = novo; novo->prox = *lista;` makes the node point to itself, and the rest of the list is lost.
+- Receiving `t_no *lista` and doing `lista = novo;`: only the local copy changes, and the caller doesn't see the new node.
 
-## Casos extremos
+## Edge cases
 
-- Lista vazia: `novo->prox` vira `NULL` e `*lista` vira `novo`. Funciona sem caso especial.
-- `novo == NULL` ou `lista == NULL`: não faz nada.
+- Empty list: `novo->prox` becomes `NULL` and `*lista` becomes `novo`. It works without a special case.
+- `novo == NULL` or `lista == NULL`: does nothing.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_lista_add_inicio
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

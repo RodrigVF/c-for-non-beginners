@@ -1,6 +1,6 @@
-# Resposta — básico/ex04: ft_putstr
+# Answer — basics/ex04: ft_putstr
 
-## Solução
+## Solution
 
 ```c
 #include <unistd.h>
@@ -18,17 +18,17 @@ void	ft_putstr(char *str)
 }
 ```
 
-Arquivo: [`ft_putstr.c`](ft_putstr.c)
+File: [`ft_putstr.c`](ft_putstr.c)
 
-## Raciocínio
+## Reasoning
 
-1. A string termina no `'\0'`; é o único jeito de saber o fim.
-2. `&str[i]` é o endereço do i-ésimo caractere (equivale a `str + i`).
-3. Escreve 1 byte por vez até achar o `'\0'` (que **não** é escrito).
+1. The string ends at `'\0'`; that's the only way to know where it ends.
+2. `&str[i]` is the address of the i-th character (the same as `str + i`).
+3. It writes 1 byte at a time until it finds the `'\0'` (which is **not** written).
 
-## Variação com um só `write`
+## Variation with a single `write`
 
-Mais eficiente (uma syscall em vez de N):
+More efficient (one syscall instead of N):
 
 ```c
 void	ft_putstr(char *str)
@@ -42,17 +42,17 @@ void	ft_putstr(char *str)
 }
 ```
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o `i++`: loop infinito imprimindo a primeira letra.
-- Condição `str[i] != '0'` (o caractere zero) em vez de `'\0'`: para no primeiro dígito `0` e passa do fim em strings sem ele.
+- Forgetting the `i++`: an infinite loop printing the first letter.
+- The condition `str[i] != '0'` (the character zero) instead of `'\0'`: it stops at the first digit `0` and runs past the end in strings without one.
 
-## Casos extremos
+## Edge cases
 
-- String vazia (`""`): o laço não roda, nada é impresso. Correto.
-- `NULL`: segfault. O enunciado não pede tratamento; a função padrão `puts` também quebraria. Se quiser se proteger, `if (str == NULL) return ;` no início.
+- Empty string (`""`): the loop doesn't run, nothing is printed. Correct.
+- `NULL`: segfault. The exercise doesn't ask you to handle it; the standard `puts` would crash too. If you want protection, put `if (str == NULL) return ;` at the start.
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_putstr

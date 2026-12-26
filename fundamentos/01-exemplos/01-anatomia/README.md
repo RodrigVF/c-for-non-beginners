@@ -1,16 +1,16 @@
-# Aula 01 — Anatomia de um programa em C
+# Lesson 01 — Anatomy of a C program
 
-⏱️ ~7 minutos · Arquivos: [`ola.c`](ola.c), [`saida.c`](saida.c)
+⏱️ ~7 minutes · Files: [`ola.c`](ola.c), [`saida.c`](saida.c)
 
-## A ideia central
+## The core idea
 
-Em Python ou JavaScript, você escreve o código e um programa (o interpretador) lê e executa linha por linha.
+In Python or JavaScript, you write the code and a program (the interpreter) reads and runs it line by line.
 
-Em C, **não existe ninguém lendo seu código na hora de rodar**. Um compilador traduz tudo para linguagem de máquina **antes**, e o que roda é esse arquivo binário. Por isso C é tão "formal": o compilador precisa saber tudo com antecedência.
+In C, **nobody reads your code at run time**. A compiler translates everything to machine language **beforehand**, and what runs is that binary file. That's why C is so "formal": the compiler needs to know everything in advance.
 
-> 💡 Analogia: Python é um intérprete simultâneo numa palestra. C é um tradutor que recebe o livro inteiro, traduz, e entrega o livro pronto. Se uma frase não faz sentido, ele devolve o livro sem traduzir nada.
+> 💡 Analogy: Python is a simultaneous interpreter at a talk. C is a translator who receives the whole book, translates it and hands over the finished book. If one sentence makes no sense, they return the book without translating anything.
 
-## O menor programa útil
+## The smallest useful program
 
 ```c
 #include <unistd.h>
@@ -22,68 +22,70 @@ int	main(void)
 }
 ```
 
-Vamos linha por linha.
+Let's go line by line.
 
 ### `#include <unistd.h>`
 
-Traz para o seu arquivo as **declarações** de funções do sistema, entre elas `write`.
-Sem isso, o compilador não sabe que `write` existe nem quais parâmetros recebe.
-(O `#` indica que é uma instrução para o **pré-processador**, que você vai ver na aula 02.)
+Brings into your file the **declarations** of system functions, `write` among them.
+Without it, the compiler doesn't know that `write` exists or which parameters it takes.
+(The `#` marks an instruction for the **preprocessor**, which you'll meet in lesson 02.)
 
 ### `int	main(void)`
 
-- `main` é **onde o programa começa**. Sempre. Não tem como escolher outro nome.
-- `int` antes do nome: a função **devolve um inteiro**. Em C, todo tipo é declarado.
-- `(void)`: a função **não recebe parâmetros**. Em C, `()` vazio tem um significado antigo e ambíguo; `(void)` deixa explícito.
-- Aquele espaço entre `int` e `main` é um **tab**. É exigência da convenção deste material, não da linguagem.
+- `main` is **where the program starts**. Always. You can't choose another name.
+- `int` before the name: the function **returns an integer**. In C, every type is declared.
+- `(void)`: the function **takes no parameters**. In C, an empty `()` has an old, ambiguous meaning; `(void)` makes it explicit.
+- That space between `int` and `main` is a **tab**. It's required by this material's style guide, not by the language.
 
-### `{ }` — o bloco
+### `{ }` — the block
 
-Chaves delimitam o corpo da função. Indentação em C **não tem significado** (diferente de Python). A convenção exige indentação só para legibilidade.
+Braces delimit the function body. Indentation in C **has no meaning** (unlike Python). The style guide requires it only for readability.
 
-### `;` — fim de instrução
+### `;` — end of statement
 
-Cada instrução termina com `;`. Por quê? Porque C ignora quebras de linha: para o compilador, o arquivo é uma sequência de símbolos. O `;` é o "ponto final" da frase.
+Every statement ends with `;`. Why? Because C ignores line breaks: to the compiler, the file is a sequence of symbols. The `;` is the "period" at the end of the sentence.
 
 ### `write(1, "Ola, mundo C!\n", 14);`
 
-`write` é uma chamada direta ao sistema operacional (uma *syscall*):
+`write` is a direct call to the operating system (a *syscall*):
 
-| Parâmetro | Significado |
+| Parameter | Meaning |
 |---|---|
-| `1` | onde escrever: `0` = entrada, `1` = saída padrão (stdout), `2` = saída de erro (stderr) |
-| `"Ola..."` | o endereço onde os bytes começam |
-| `14` | **quantos bytes** escrever |
+| `1` | where to write: `0` = input, `1` = standard output (stdout), `2` = error output (stderr) |
+| `"Ola..."` | the address where the bytes start |
+| `14` | **how many bytes** to write |
 
-Repare: você precisa dizer quantos bytes. `write` não sabe onde o texto termina. Isso é bem C: nada é automático.
+Notice: you have to say how many bytes. `write` doesn't know where the text ends. That's very C: nothing is automatic.
+
+(`Ola, mundo C!` is "Hello, C world!" in Portuguese. The example programs in this material print their messages in Portuguese.)
 
 ### `return (0);`
 
-O valor que `main` devolve vira o **código de saída** do programa. Por convenção:
-- `0` = deu tudo certo
-- qualquer outro valor = algo deu errado
+The value `main` returns becomes the program's **exit code**. By convention:
+- `0` = everything went fine
+- any other value = something went wrong
 
-Os parênteses em `return (0)` são exigência da convenção. Para a linguagem, `return 0;` também vale.
+The parentheses in `return (0)` are required by the style guide. For the language, `return 0;` is fine too.
 
-## Testando: compilar e rodar
+## Testing: compile and run
 
 ```bash
 cc -Wall -Wextra -Werror ola.c
 ./a.out
 ```
 
-- `cc` é o compilador. Sem `-o nome`, ele gera um arquivo chamado `a.out`.
-- `./a.out`: o `./` diz "o arquivo desta pasta". O shell não procura programas na pasta atual por segurança.
-- `-Wall -Wextra -Werror`: liga avisos e **transforma todo aviso em erro**. É assim que todos os exemplos e testes deste material compilam. Acostume-se desde já.
+- `cc` is the compiler. Without `-o name`, it creates a file called `a.out`.
+- `./a.out`: the `./` says "the file in this folder". For security, the shell doesn't look for programs in the current folder.
+- `-Wall -Wextra -Werror`: turns warnings on and **makes every warning an error**. That's how all the examples and tests here are compiled. Get used to it from the start.
 
-Para dar nome ao executável:
+To name the executable:
 
 ```bash
 cc -Wall -Wextra -Werror ola.c -o ola
 ./ola
 ```
 
-## O código de saída com `echo $?`
+## The exit code with `echo $?`
 
 ```bash
 cc -Wall -Wextra -Werror saida.c -o saida
@@ -91,67 +93,67 @@ cc -Wall -Wextra -Werror saida.c -o saida
 echo $?
 ```
 
-Saída:
+Output (the program says "I'll exit with code 42. Run: echo $?"):
 ```
 Vou sair com o codigo 42. Rode: echo $?
 42
 ```
 
-`$?` é uma variável do shell que guarda o código de saída do **último** comando. Se você rodar `echo $?` duas vezes, a segunda mostra `0` (o código do primeiro `echo`).
+`$?` is a shell variable that holds the exit code of the **last** command. If you run `echo $?` twice, the second one shows `0` (the exit code of the first `echo`).
 
-> 💡 Por que isso importa? Scripts e ferramentas de teste olham esse código. E quando seu programa quebra com *segmentation fault*, `echo $?` mostra `139`.
+> 💡 Why does this matter? Scripts and test tools look at this code. And when your program crashes with a *segmentation fault*, `echo $?` shows `139`.
 
-## Desenho: do arquivo ao processo
+## Drawing: from file to process
 
 ```
- ola.c (texto)          a.out (binário)          processo rodando
+ ola.c (text)           a.out (binary)           running process
 ┌──────────────┐  cc   ┌──────────────┐  ./a.out  ┌──────────────┐
-│ int main ... │ ────> │ 0101 1100... │ ───────>  │ main() roda  │
+│ int main ... │ ────> │ 0101 1100... │ ───────>  │ main() runs  │
 └──────────────┘       └──────────────┘           │ return (0)   │──> $? = 0
                                                   └──────────────┘
 ```
 
-## Um aviso sobre os trechos de código das aulas
+## A note about the code snippets in the lessons
 
-A partir da próxima aula, alguns trechos terão comentários `/* ... */` dentro das funções, para explicar o que cada linha faz. A convenção **proíbe** comentários dentro de funções: nos seus exercícios, não faça isso. Os arquivos `.c` das aulas seguem a regra.
+From the next lesson on, some snippets have `/* ... */` comments inside functions, to explain what each line does. The style guide **forbids** comments inside functions: don't do that in your exercises. The lessons' `.c` files follow the rule.
 
-## É normal estranhar
+## It's normal to find this odd
 
-- "Por que preciso contar os bytes no `write`?" Porque em C quase nada é automático. Isso vai ficar natural quando você escrever `ft_putstr`.
-- "Por que tantas regras de espaço e tab?" Metade é a linguagem, metade é a convenção deste material. Nas aulas, eu aviso qual é qual.
+- "Why do I have to count the bytes in `write`?" Because almost nothing is automatic in C. It will feel natural once you write `ft_putstr`.
+- "Why so many rules about spaces and tabs?" Half is the language, half is this material's style guide. In the lessons, I tell you which is which.
 
-## Mini-exercício
+## Mini exercise
 
-Escreva `meu_nome.c`, que imprime seu nome e uma quebra de linha e termina com código de saída `7`. Compile com as flags e confirme com `echo $?`.
+Write `meu_nome.c`, which prints your name and a line break and ends with exit code `7`. Compile with the flags and check with `echo $?`.
 
-## Perguntas de fixação
+## Check yourself
 
-1. O que acontece se você trocar o `14` do `write` por `5`?
-2. Por que `main` é declarada com `int` antes do nome?
-3. Qual a diferença entre `write(1, ...)` e `write(2, ...)`?
-4. Depois de rodar `./a.out` e depois `ls`, o que `echo $?` mostra?
-5. Por que precisamos de `./` antes de `a.out`?
+1. What happens if you change the `14` in `write` to `5`?
+2. Why is `main` declared with `int` before its name?
+3. What's the difference between `write(1, ...)` and `write(2, ...)`?
+4. After running `./a.out` and then `ls`, what does `echo $?` show?
+5. Why do we need `./` before `a.out`?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Só os 5 primeiros bytes são escritos: `Ola, ` (sem quebra de linha).
-2. Porque `main` devolve um inteiro (o código de saída) e, em C, o tipo de retorno de toda função precisa ser declarado.
-3. `1` é a saída padrão (stdout), `2` é a saída de erro (stderr). No terminal as duas aparecem, mas são canais diferentes: `./a.out > arquivo` só redireciona o `1`.
-4. O código de saída do `ls` (normalmente `0`), porque `$?` guarda o código do **último** comando.
-5. Porque o shell só procura programas nas pastas listadas em `$PATH`, e a pasta atual não está lá por segurança.
+1. Only the first 5 bytes are written: `Ola, ` (with no line break).
+2. Because `main` returns an integer (the exit code) and, in C, every function's return type must be declared.
+3. `1` is standard output (stdout), `2` is error output (stderr). Both show up in the terminal, but they are different channels: `./a.out > file` only redirects `1`.
+4. The exit code of `ls` (normally `0`), because `$?` holds the code of the **last** command.
+5. Because the shell only looks for programs in the folders listed in `$PATH`, and the current folder isn't there, for security.
 
-Mini-exercício:
+Mini exercise:
 ```c
 #include <unistd.h>
 
 int	main(void)
 {
-	write(1, "Seu Nome\n", 9);
+	write(1, "Your Name\n", 10);
 	return (7);
 }
 ```
 
-Conte os bytes: `Seu Nome` tem 8 caracteres, mais o `\n` dá 9. Depois de `./a.out`, `echo $?` mostra `7`.
+Count the bytes: `Your Name` has 9 characters, plus the `\n` makes 10. After `./a.out`, `echo $?` shows `7`.
 
 </details>

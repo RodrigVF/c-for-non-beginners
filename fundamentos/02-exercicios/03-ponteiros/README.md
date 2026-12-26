@@ -1,21 +1,21 @@
-# Ponteiros
+# Pointers
 
-> Antes: aulas [06](../../01-exemplos/06-funcoes/) e [08](../../01-exemplos/08-ponteiros/).
+> Before this: lessons [06](../../01-exemplos/06-funcoes/) and [08](../../01-exemplos/08-ponteiros/).
 
-Mesmas regras gerais do Básico. **Desenhe caixas e setas no papel** antes de codar.
+Same general rules as Basics. **Draw boxes and arrows on paper** before coding.
 
 ---
 
-## Exercício 00: ft_swap 🟢
+## Exercise 00: ft_swap 🟢
 
 ```
-Exercício 00: ft_swap
-Pasta              : ex00/
-Arquivo            : ft_swap.c
-Funções permitidas : nenhuma
+Exercise 00: ft_swap
+Folder             : ex00/
+File               : ft_swap.c
+Allowed functions  : none
 ```
 
-Escreva uma função que troque os valores de dois inteiros cujos endereços são passados como parâmetros.
+Write a function that swaps the values of two integers whose addresses are passed as parameters.
 
 ```c
 void	ft_swap(int *a, int *b);
@@ -24,28 +24,28 @@ void	ft_swap(int *a, int *b);
 ```
 x = 1; y = 2;
 ft_swap(&x, &y);
-→ x vale 2, y vale 1
+→ x is 2, y is 1
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Você precisa de uma variável temporária. E lembre: `a` é o endereço; `*a` é o valor.
+You need a temporary variable. And remember: `a` is the address; `*a` is the value.
 
 </details>
 
 ---
 
-## Exercício 01: ft_div_mod 🟡
+## Exercise 01: ft_div_mod 🟡
 
 ```
-Exercício 01: ft_div_mod
-Pasta              : ex01/
-Arquivo            : ft_div_mod.c
-Funções permitidas : nenhuma
+Exercise 01: ft_div_mod
+Folder             : ex01/
+File               : ft_div_mod.c
+Allowed functions  : none
 ```
 
-Escreva uma função que divida `a` por `b`, guarde o quociente no `int` apontado por `div` e o resto no `int` apontado por `mod`. Não é preciso tratar `b == 0`.
+Write a function that divides `a` by `b`, stores the quotient in the `int` pointed to by `div` and the remainder in the `int` pointed to by `mod`. You don't need to handle `b == 0`.
 
 ```c
 void	ft_div_mod(int a, int b, int *div, int *mod);
@@ -57,24 +57,24 @@ ft_div_mod(-7, 2, &d, &m)    →   d = -3, m = -1
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-É assim que uma função em C "devolve" dois valores: escrevendo nos endereços recebidos.
+This is how a C function "returns" two values: by writing to the addresses it receives.
 
 </details>
 
 ---
 
-## Exercício 02: ft_ultimate_div_mod 🟡
+## Exercise 02: ft_ultimate_div_mod 🟡
 
 ```
-Exercício 02: ft_ultimate_div_mod
-Pasta              : ex02/
-Arquivo            : ft_ultimate_div_mod.c
-Funções permitidas : nenhuma
+Exercise 02: ft_ultimate_div_mod
+Folder             : ex02/
+File               : ft_ultimate_div_mod.c
+Allowed functions  : none
 ```
 
-Escreva uma função que divida `*a` por `*b`. O quociente deve ser guardado em `*a` e o resto em `*b`. Não é preciso tratar `*b == 0`.
+Write a function that divides `*a` by `*b`. The quotient must be stored in `*a` and the remainder in `*b`. You don't need to handle `*b == 0`.
 
 ```c
 void	ft_ultimate_div_mod(int *a, int *b);
@@ -83,12 +83,12 @@ void	ft_ultimate_div_mod(int *a, int *b);
 ```
 a = 42; b = 10;
 ft_ultimate_div_mod(&a, &b);
-→ a vale 4, b vale 2
+→ a is 4, b is 2
 ```
 
 <details>
-<summary>Dica</summary>
+<summary>Hint</summary>
 
-Se você fizer `*a = *a / *b;` primeiro, o valor original de `*a` some antes de calcular o resto. Guarde os resultados em variáveis antes de escrever.
+If you do `*a = *a / *b;` first, the original value of `*a` is gone before you compute the remainder. Store the results in variables before writing.
 
 </details>

@@ -1,6 +1,6 @@
-# Resposta — árvores/ex06: ft_arvore_libera
+# Answer — trees/ex06: ft_arvore_libera
 
-## Solução
+## Solution
 
 ```c
 #include <stdlib.h>
@@ -17,28 +17,28 @@ void	ft_arvore_libera(t_arvore **raiz)
 }
 ```
 
-Arquivo: [`ft_arvore_libera.c`](ft_arvore_libera.c)
+File: [`ft_arvore_libera.c`](ft_arvore_libera.c)
 
-## Raciocínio
+## Reasoning
 
-1. Caso base: nada a liberar.
-2. Libera a esquerda e a direita **antes**: elas só são alcançáveis pelo nó atual.
-3. `free(*raiz)` e `*raiz = NULL`: cada pai também tem o campo do filho zerado no caminho, e quem chamou recebe `NULL`.
+1. Base case: nothing to free.
+2. It frees the left and the right **first**: they are only reachable through the current node.
+3. `free(*raiz)` and `*raiz = NULL`: along the way, each parent's child field is also set to `NULL`, and the caller gets `NULL`.
 
-## Erros comuns
+## Common mistakes
 
-- Dar `free` no pai primeiro e depois ler `esq`: leitura de memória liberada.
-- Esquecer `*raiz = NULL`: quem chamou fica com um ponteiro para memória liberada, e liberar de novo dá *double free*.
+- Calling `free` on the parent first and then reading `esq`: reading freed memory.
+- Forgetting `*raiz = NULL`: the caller is left with a pointer to freed memory, and freeing it again causes a *double free*.
 
-## Casos extremos
+## Edge cases
 
-- Árvore vazia → não faz nada.
-- `raiz == NULL` → não faz nada.
+- Empty tree → does nothing.
+- `raiz == NULL` → does nothing.
 
-## Testando
+## How to test
 
 ```bash
 ./run.sh ft_arvore_libera
 ```
 
-O `run.sh` compila com `-I include`, compara a saída e roda o `valgrind`.
+`run.sh` compiles with `-I include`, compares the output and runs `valgrind`.

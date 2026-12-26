@@ -6,9 +6,9 @@ Uso: python3 site/build.py
 Cada pasta da raiz que tem um trilha.json vira uma "trilha" (uma aba no site).
 O site nao tem backend: e HTML + CSS + JS, publicado pela Vercel.
 
-Idiomas: cada X.md e a pagina em portugues e X.en.md, ao lado, e a traducao. Os
+Idiomas: cada X.md e a pagina em ingles (o padrao) e X.pt-BR.md, ao lado, e a traducao. Os
 textos da interface ficam em site/locales/<idioma>.json (formato do i18next). Uma
-pagina sem traducao aparece em portugues, com um aviso aqui no build.
+pagina sem traducao aparece em ingles, com um aviso aqui no build.
 """
 import hashlib
 import json
@@ -21,7 +21,10 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(RAIZ, "site")
 SAIDA = os.path.join(RAIZ, "docs")
 REPO = "https://github.com/RodrigVF/c-for-non-beginners"
-IDIOMAS = ["pt", "en"]
+IDIOMAS = ["en", "pt"]   # o primeiro e o padrao
+PADRAO = IDIOMAS[0]
+SUFIXO = {"pt": "pt-BR"}  # README.pt-BR.md
+RE_TRADUCAO = re.compile(r"(.+)\.(%s)\.md$" % "|".join(SUFIXO.values()))
 IGNORAR = {".git", "docs", "site", ".vercel", "node_modules"}
 EXT_CODIGO = {".c": "c", ".h": "c", ".sh": "bash", ".py": "python",
               ".txt": "plaintext", ".json": "json"}
@@ -29,7 +32,7 @@ EXT_CODIGO = {".c": "c", ".h": "c", ".sh": "bash", ".py": "python",
 
 TEXTOS = {i: json.load(open(os.path.join(SITE, "locales", i + ".json"), encoding="utf-8"))
           for i in IDIOMAS}
-idioma = "pt"
+idioma = PADRAO
 
 
 def tr(chave, **valores):
@@ -50,10 +53,10 @@ def no_idioma(valor):
 
 
 def trilha_no_idioma(t):
-    """Aplica a traducao do trilha.json (chave com o nome do idioma, ex.: "en")."""
+    """Aplica a traducao do trilha.json (chave com o nome do idioma, ex.: "pt")."""
     nova = {k: v for k, v in t.items() if k not in IDIOMAS}
     dados = t.get(idioma)
-    if idioma == "pt":
+    if idioma == PADRAO:
         return nova
     if not dados:
         print("  aviso: %s/trilha.json sem a chave \"%s\"" % (t["id"], idioma))
@@ -97,11 +100,11 @@ def carregar():
             continue
         texto = open(os.path.join(RAIZ, rel), encoding="utf-8").read()
         if ext == ".md":
-            m = re.match(r"(.+)\.(%s)\.md$" % "|".join(IDIOMAS[1:]), rel)
+            m = RE_TRADUCAO.match(rel)
             if m:
-                paginas[m.group(2)][m.group(1) + ".md"] = texto
+                paginas[[i for i in SUFIXO if SUFIXO[i] == m.group(2)][0]][m.group(1) + ".md"] = texto
             else:
-                paginas["pt"][rel] = texto
+                paginas[PADRAO][rel] = texto
         elif ext in EXT_CODIGO and os.path.basename(rel) != "trilha.json":
             codigos[rel] = {"lang": EXT_CODIGO[ext], "texto": texto}
         elif os.path.basename(rel) == "Makefile":
@@ -347,7 +350,7 @@ def montar(paginas, codigos, trilhas):
             return link
         alvo = link.partition("#")[0]
         p = os.path.normpath(os.path.join(os.path.dirname(md_rel), alvo))
-        p = re.sub(r"\.(%s)\.md$" % "|".join(IDIOMAS[1:]), ".md", p)
+        p = RE_TRADUCAO.sub(r"\1.md", p)
         if p == ".":
             p = ""
         if p in paginas:
@@ -426,13 +429,13 @@ def main():
 
     dados = {"arquivos.js": js("ARQUIVOS", codigos)}
     for idioma in IDIOMAS:
-        faltam = sorted(set(paginas["pt"]) - set(paginas[idioma]))
+        faltam = sorted(set(paginas[PADRAO]) - set(paginas[idioma]))
         if faltam:
             print("  aviso: %d pagina(s) sem traducao (%s): %s" % (len(faltam), idioma, ", ".join(faltam)))
-        sobram = sorted(set(paginas[idioma]) - set(paginas["pt"]))
+        sobram = sorted(set(paginas[idioma]) - set(paginas[PADRAO]))
         if sobram:
-            print("  aviso: traducao sem o original em portugues: " + ", ".join(sobram))
-        textos = {rel: paginas[idioma].get(rel, texto) for rel, texto in paginas["pt"].items()}
+            print("  aviso: traducao sem o original em ingles: " + ", ".join(sobram))
+        textos = {rel: paginas[idioma].get(rel, texto) for rel, texto in paginas[PADRAO].items()}
         dados["conteudo.%s.js" % idioma] = js("CONTEUDO", montar(textos, codigos, trilhas))
 
     h = hashlib.sha1("".join(dados.values()).encode())
@@ -456,7 +459,7 @@ def main():
             shutil.copy(os.path.join(SITE, n), os.path.join(SAIDA, n))
     open(os.path.join(SAIDA, ".nojekyll"), "w").close()
     print("site gerado em docs/ (versao %s): %d trilha(s), %d paginas em %d idiomas, %d arquivos de codigo"
-          % (versao, len(trilhas), len(paginas["pt"]), len(IDIOMAS), len(codigos)))
+          % (versao, len(trilhas), len(paginas[PADRAO]), len(IDIOMAS), len(codigos)))
 
 
 if __name__ == "__main__":

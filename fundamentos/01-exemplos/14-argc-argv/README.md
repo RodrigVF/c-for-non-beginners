@@ -1,32 +1,32 @@
-# Aula 14 — Programas com argumentos: `argc` e `argv`
+# Lesson 14 — Programs with arguments: `argc` and `argv`
 
-⏱️ ~8 minutos · Arquivos: [`mostra_args.c`](mostra_args.c), [`eco.c`](eco.c)
+⏱️ ~8 minutes · Files: [`mostra_args.c`](mostra_args.c), [`eco.c`](eco.c)
 
-## A ideia central
+## The core idea
 
-Até aqui, quase todo exercício era uma **função**: você escrevia `ft_strlen.c`, e o teste usava uma `main` própria.
+So far, almost every exercise was a **function**: you wrote `ft_strlen.c`, and the test used its own `main`.
 
-Também existem exercícios de **programa**: o arquivo tem **a sua `main`**, e ele é executado no terminal com argumentos, assim:
+There are also **program** exercises: the file has **its own `main`**, and it is run in the terminal with arguments, like this:
 
 ```bash
 ./ft_show_args Ola "Abc 123"
 ```
 
-Para receber esses argumentos, a `main` ganha dois parâmetros:
+To receive those arguments, `main` gets two parameters:
 
 ```c
 int	main(int argc, char **argv)
 ```
 
-> 💡 Você já usou isso em outras linguagens: é o `sys.argv` do Python ou o `process.argv` do Node. A diferença é que em C chega tudo "cru": um número e uma lista de ponteiros.
+> 💡 You've already used this in other languages: it's Python's `sys.argv` or Node's `process.argv`. The difference is that in C everything arrives "raw": a number and a list of pointers.
 
-## O que são `argc` e `argv`
+## What `argc` and `argv` are
 
-- `argc` (*argument count*): **quantos** argumentos existem, **contando o nome do programa**.
-- `argv` (*argument vector*): um array de strings. `argv[0]` é o nome do programa, `argv[1]` é o primeiro argumento de verdade, e assim por diante.
-- `argv[argc]` é sempre `NULL`: a lista termina com um ponteiro nulo.
+- `argc` (*argument count*): **how many** arguments there are, **counting the program's name**.
+- `argv` (*argument vector*): an array of strings. `argv[0]` is the program's name, `argv[1]` is the first real argument, and so on.
+- `argv[argc]` is always `NULL`: the list ends with a null pointer.
 
-Para `./mostra_args ola "dois tres"`:
+For `./mostra_args ola "dois tres"`:
 
 ```
 argc = 3
@@ -38,9 +38,9 @@ argv ──> [ ptr ][ ptr ][ ptr ][ NULL ]
            └────────────────> "./mostra_args\0"
 ```
 
-Por que `char **`? Cada argumento é uma string (`char *`), e `argv` aponta para o primeiro elemento de um array dessas strings: um ponteiro para ponteiro de `char` (aula 08).
+Why `char **`? Each argument is a string (`char *`), and `argv` points to the first element of an array of those strings: a pointer to a pointer to `char` (lesson 08).
 
-Rode o exemplo:
+Run the example:
 
 ```bash
 cc -Wall -Wextra -Werror mostra_args.c ../util/ft_util.c -o mostra_args
@@ -55,22 +55,24 @@ argv[2] = "dois tres"
 argv[argc] = NULL (fim da lista)
 ```
 
-## Quem separa os argumentos é o shell
+(`mostra_args` = "show args"; `fim da lista` = "end of the list".)
 
-Seu programa não recebe a linha digitada: ele recebe o que o **shell** já separou.
+## The shell is the one that splits the arguments
 
-| Você digita | O programa recebe |
+Your program doesn't receive the line you typed: it receives what the **shell** has already split.
+
+| You type | The program receives |
 |---|---|
 | `./prog a b c` | `argc = 4`: `"a"`, `"b"`, `"c"` |
-| `./prog "a b" c` | `argc = 3`: `"a b"`, `"c"` (as aspas juntam) |
-| `./prog ""` | `argc = 2`: uma string vazia |
-| `./prog *.c` | os **nomes dos arquivos** `.c` da pasta (o shell expande o `*`) |
+| `./prog "a b" c` | `argc = 3`: `"a b"`, `"c"` (the quotes join them) |
+| `./prog ""` | `argc = 2`: an empty string |
+| `./prog *.c` | the **names of the** `.c` **files** in the folder (the shell expands the `*`) |
 
-> ⚠️ O último caso pega muita gente: o `*` nunca chega ao seu programa. Se quiser passar o caractere `*`, use aspas: `./prog "*"`.
+> ⚠️ The last case catches many people: the `*` never reaches your program. If you want to pass the `*` character, use quotes: `./prog "*"`.
 
-## Percorrendo os argumentos
+## Walking through the arguments
 
-O padrão é sempre o mesmo: começar em `1` (para pular o nome do programa) e ir até `argc - 1`.
+The pattern is always the same: start at `1` (to skip the program's name) and go up to `argc - 1`.
 
 ```c
 i = 1;
@@ -81,7 +83,7 @@ while (i < argc)
 }
 ```
 
-O exemplo [`eco.c`](eco.c) imita o comando `echo`. Ele também mostra a convenção de **código de saída**: quando falta argumento, o programa explica o uso e devolve `1` (erro), como na aula 01.
+The example [`eco.c`](eco.c) imitates the `echo` command. It also shows the **exit code** convention: when an argument is missing, the program explains its usage and returns `1` (error), as in lesson 01.
 
 ```bash
 cc -Wall -Wextra -Werror eco.c ../util/ft_util.c -o eco
@@ -95,70 +97,72 @@ uso: ./eco palavra [outras palavras...]
 codigo: 1
 ```
 
-## Armadilha: parâmetro não usado
+(`uso` = "usage"; `palavra [outras palavras...]` = "word [other words...]".)
 
-Se o seu programa só usa `argv`, o `-Wextra` reclama do `argc` parado, e com `-Werror` isso vira erro:
+## Pitfall: unused parameter
+
+If your program only uses `argv`, `-Wextra` complains about the idle `argc`, and with `-Werror` that becomes an error:
 
 ```
 error: unused parameter 'argc' [-Werror=unused-parameter]
 ```
 
-Duas saídas:
-- Usar o parâmetro de verdade (por exemplo, no `while (i < argc)`).
-- Avisar ao compilador que é de propósito, com `(void)argc;` no começo da função.
+Two ways out:
+- Really use the parameter (for example, in `while (i < argc)`).
+- Tell the compiler it's on purpose, with `(void)argc;` at the start of the function.
 
-E se o programa não usa nenhum dos dois, declare `int	main(void)`, como nas aulas anteriores.
+And if the program uses neither, declare `int	main(void)`, as in the previous lessons.
 
-## Pode mexer no `argv`?
+## Can you modify `argv`?
 
-Pode. As strings e o array de ponteiros de `argv` pertencem ao seu programa. Trocar a **ordem dos ponteiros** é um jeito simples de ordenar os argumentos sem copiar nenhuma string: é o que a resposta do `ft_sort_args` faz.
+Yes. The strings and the array of pointers in `argv` belong to your program. Swapping the **order of the pointers** is a simple way to sort the arguments without copying any string: that's what the `ft_sort_args` answer does.
 
 ```
-antes:  argv ──> [./prog][ "b" ][ "a" ]
-depois: argv ──> [./prog][ "a" ][ "b" ]   ← só os ponteiros trocaram de lugar
+before: argv ──> [./prog][ "b" ][ "a" ]
+after:  argv ──> [./prog][ "a" ][ "b" ]   ← only the pointers swapped places
 ```
 
-## Função ou programa? Leia o enunciado
+## Function or program? Read the exercise
 
-| | Exercício de **função** | Exercício de **programa** |
+| | **Function** exercise | **Program** exercise |
 |---|---|---|
-| O que você escreve | só a função (`ft_strlen.c`) | um `.c` **com `main`** |
-| Quem chama | a `main` da correção | o terminal, com argumentos |
-| Como testar | escreva um `main.c` à parte | compile sozinho e rode com argumentos |
+| What you write | only the function (`ft_strlen.c`) | a `.c` **with a `main`** |
+| Who calls it | the test's `main` | the terminal, with arguments |
+| How to test | write a separate `main.c` | compile it alone and run it with arguments |
 
-Pôr `main` num exercício de função quebra o teste (aula 02). **Não** pôr `main` num exercício de programa também quebra. O enunciado sempre diz qual é o caso.
+Putting a `main` in a function exercise breaks the test (lesson 02). **Not** putting a `main` in a program exercise breaks it too. The exercise always says which one it is.
 
-## É normal estranhar
+## It's normal to find this odd
 
-`char **argv` assusta no começo. Leia como "lista de strings", que é exatamente o que ele é. Com o desenho das setas acima, `argv[2][0]` deixa de ser mistério: é a primeira letra do segundo argumento.
+`char **argv` is scary at first. Read it as "list of strings", which is exactly what it is. With the arrow drawing above, `argv[2][0]` stops being a mystery: it's the first letter of the second argument.
 
-## Mini-exercício
+## Mini exercise
 
-Escreva um programa `conta.c` que imprime quantos argumentos recebeu, **sem contar o nome do programa**, seguido de `\n`. Use `ft_putnbr` de [`../util/`](../util/ft_util.c).
+Write a program `conta.c` that prints how many arguments it received, **not counting the program's name**, followed by `\n`. Use `ft_putnbr` from [`../util/`](../util/ft_util.c).
 
 ```bash
 ./conta            → 0
 ./conta a "b c" d  → 3
 ```
 
-## Perguntas de fixação
+## Check yourself
 
-1. Em `./prog um dois`, quanto vale `argc`? E `argv[0]`?
-2. O que vale `argv[argc]`?
-3. Quantos argumentos o programa recebe em `./prog "a b" c`?
-4. Por que `./prog *` pode receber dezenas de argumentos?
-5. Como evitar o erro `unused parameter 'argc'` quando só `argv` é usado?
+1. In `./prog um dois`, what is `argc`? And `argv[0]`?
+2. What is `argv[argc]`?
+3. How many arguments does the program receive in `./prog "a b" c`?
+4. Why can `./prog *` receive dozens of arguments?
+5. How do you avoid the error `unused parameter 'argc'` when only `argv` is used?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. `argc` vale `3`. `argv[0]` é `"./prog"`, o nome usado para chamar o programa.
-2. `NULL`. A lista de argumentos sempre termina com um ponteiro nulo.
-3. Dois (`argc` vale 3): `"a b"` e `"c"`. As aspas juntam as palavras num argumento só.
-4. Porque o shell troca o `*` pelos nomes de todos os arquivos da pasta antes de chamar o programa.
-5. Usando `argc` (por exemplo, no laço) ou escrevendo `(void)argc;` no início da `main`.
+1. `argc` is `3`. `argv[0]` is `"./prog"`, the name used to call the program.
+2. `NULL`. The argument list always ends with a null pointer.
+3. Two (`argc` is 3): `"a b"` and `"c"`. The quotes join the words into a single argument.
+4. Because the shell replaces the `*` with the names of all the files in the folder before calling the program.
+5. By using `argc` (for example, in the loop) or writing `(void)argc;` at the start of `main`.
 
-Mini-exercício:
+Mini exercise:
 
 ```c
 #include "../util/ft_util.h"

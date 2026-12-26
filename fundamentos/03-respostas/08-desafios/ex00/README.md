@@ -1,6 +1,6 @@
-# Resposta — desafios/ex00: ft_strncmp
+# Answer — challenges/ex00: ft_strncmp
 
-## Solução
+## Solution
 
 ```c
 int	ft_strncmp(char *s1, char *s2, unsigned int n)
@@ -16,32 +16,32 @@ int	ft_strncmp(char *s1, char *s2, unsigned int n)
 }
 ```
 
-Arquivo: [`ft_strncmp.c`](ft_strncmp.c)
+File: [`ft_strncmp.c`](ft_strncmp.c)
 
-## Raciocínio
+## Reasoning
 
-1. É o `ft_strcmp` com um limite: o laço também para quando chega ao último caractere permitido (`i < n - 1`).
-2. Por que `n - 1` e não `n`? O laço avança **enquanto** os caracteres são iguais. Parando em `n - 1`, a comparação final (`s1[i] - s2[i]`) ainda olha o `n`-ésimo caractere. Com `i < n`, a função compararia um caractere a mais.
-3. `n == 0` é tratado antes: sem isso, `n - 1` com `n` sem sinal valeria `4294967295`, e a função compararia a string inteira.
+1. It's `ft_strcmp` with a limit: the loop also stops when it reaches the last allowed character (`i < n - 1`).
+2. Why `n - 1` and not `n`? The loop moves forward **while** the characters are equal. By stopping at `n - 1`, the final comparison (`s1[i] - s2[i]`) still looks at the `n`-th character. With `i < n`, the function would compare one character too many.
+3. `n == 0` is handled first: without that, `n - 1` with an unsigned `n` would be `4294967295`, and the function would compare the whole string.
 
 ```
 ft_strncmp("abc", "abd", 2)
-i=0: 'a' == 'a', i < 1 → avança
-i=1: para (i < n - 1 é falso)
-compara s1[1] - s2[1] = 'b' - 'b' = 0
+i=0: 'a' == 'a', i < 1 → moves on
+i=1: stops (i < n - 1 is false)
+compares s1[1] - s2[1] = 'b' - 'b' = 0
 ```
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o caso `n == 0` (o `unsigned int` "dá a volta").
-- Usar `int` no contador e comparar com `unsigned int`: o `-Wextra` acusa `comparison of integer expressions of different signedness`.
-- Comparar `n` caracteres a mais ou a menos (teste com `n` igual ao ponto em que as strings diferem).
+- Forgetting the `n == 0` case (the `unsigned int` "wraps around").
+- Using `int` for the counter and comparing it with `unsigned int`: `-Wextra` reports `comparison of integer expressions of different signedness`.
+- Comparing one character more or less than `n` (test with `n` equal to the point where the strings differ).
 
-## Casos extremos
+## Edge cases
 
-`n` maior que as strings (para no `'\0'`), strings vazias, caracteres acima de 127 (por isso o `unsigned char`).
+`n` larger than the strings (stops at the `'\0'`), empty strings, characters above 127 (hence the `unsigned char`).
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_strncmp

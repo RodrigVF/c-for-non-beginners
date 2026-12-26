@@ -1,14 +1,14 @@
-# Aula 15 — Depurando com `gdb -tui`
+# Lesson 15 — Debugging with `gdb -tui`
 
-⏱️ ~12 minutos · Arquivos: [`soma.c`](soma.c), [`conta.c`](conta.c)
+⏱️ ~12 minutes · Files: [`soma.c`](soma.c), [`conta.c`](conta.c)
 
-> Antes: a aula [13](../13-erros/) (erros e segfault) e a [14](../14-argc-argv/) (`argc` e `argv`).
+> Before this: lessons [13](../13-erros/) (errors and segfaults) and [14](../14-argc-argv/) (`argc` and `argv`).
 
-## A ideia central
+## The core idea
 
-Encher o código de `printf` para ver o valor das variáveis funciona, mas é lento: muda o código, recompila, roda, apaga tudo depois. O **`gdb`** (GNU Debugger) faz isso sem mexer no código. Ele roda o seu programa **devagar**: para numa linha que você escolhe, deixa você olhar qualquer variável e avançar uma linha por vez.
+Filling your code with `printf` to see variable values works, but it's slow: change the code, recompile, run, delete everything afterwards. **`gdb`** (GNU Debugger) does this without touching the code. It runs your program **slowly**: it stops at a line you choose, lets you look at any variable and move forward one line at a time.
 
-Com **`-tui`** (*text user interface*), o `gdb` divide o terminal em duas partes: o código-fonte em cima, com a linha atual marcada, e os comandos embaixo.
+With **`-tui`** (*text user interface*), `gdb` splits the terminal in two: the source code on top, with the current line marked, and the commands below.
 
 ```
 ┌─soma.c─────────────────────────────────────────┐
@@ -16,54 +16,56 @@ Com **`-tui`** (*text user interface*), o `gdb` divide o terminal em duas partes
 │    9        soma = 0;                           │
 │   10        while (i < n)                       │
 │   11        {                                   │
-│B+>12            soma = soma + i;                │  ← > é a próxima linha a rodar
-│   13            i++;                            │    B+ é um breakpoint
+│B+>12            soma = soma + i;                │  ← > is the next line to run
+│   13            i++;                            │    B+ is a breakpoint
 │   14        }                                   │
 └────────────────────────────────────────────────┘
-(gdb) print i                                        ← você digita aqui
+(gdb) print i                                        ← you type here
 $1 = 1
 ```
 
-> 💡 Analogia: o programa normal é um filme. O `gdb` é o controle remoto: pausa, avança quadro a quadro e dá zoom em qualquer variável.
+(`soma` = "sum".)
 
-## Passo 0: compilar com `-g`
+> 💡 Analogy: a normal program is a movie. `gdb` is the remote control: it pauses, moves frame by frame and zooms in on any variable.
+
+## Step 0: compile with `-g`
 
 ```bash
 cc -Wall -Wextra -Werror -g soma.c ../util/ft_util.c -o soma
 ```
 
-O `-g` guarda no executável a ligação entre o código de máquina e as **linhas** e **nomes** do seu `.c`. Sem ele, o `gdb` não sabe que linha está rodando nem como a variável `i` se chama. Não use otimização (`-O2`) enquanto depura: ela reordena e apaga variáveis.
+`-g` stores in the executable the link between the machine code and the **lines** and **names** in your `.c`. Without it, `gdb` doesn't know which line is running or that the variable is called `i`. Don't use optimization (`-O2`) while debugging: it reorders and removes variables.
 
-Se o `gdb` não estiver instalado: `sudo apt install gdb` (Ubuntu e WSL).
+If `gdb` isn't installed: `sudo apt install gdb` (Ubuntu and WSL).
 
-## Os comandos que você vai usar sempre
+## The commands you'll always use
 
-| Comando | Atalho | O que faz |
+| Command | Shortcut | What it does |
 |---|---|---|
-| `break ft_soma_ate` | `b` | põe um **breakpoint**: o programa para ao entrar na função |
-| `break soma.c:12` | `b` | para numa linha |
-| `run` | `r` | começa a rodar (até o primeiro breakpoint) |
-| `run banana` | `r banana` | roda passando argumentos (o `argv`) |
-| `start` | | põe um breakpoint no `main` e roda |
-| `next` | `n` | roda a linha atual **sem entrar** nas funções chamadas nela |
-| `step` | `s` | roda a linha atual **entrando** na função chamada |
-| `finish` | `fin` | roda até a função atual terminar e mostra o que ela devolveu |
-| `continue` | `c` | segue até o próximo breakpoint (ou o fim) |
-| `until 16` | `u 16` | segue até chegar na linha 16 (bom para sair de um laço) |
-| `print i` | `p i` | mostra o valor de uma expressão: `p i`, `p str[2]`, `p *ptr`, `p soma + 1` |
-| `display i` | | mostra `i` automaticamente a cada passo |
-| `info locals` | `i lo` | mostra todas as variáveis locais |
-| `watch i` | | para toda vez que `i` **muda** de valor |
-| `backtrace` | `bt` | mostra a pilha de chamadas: quem chamou quem |
-| `frame 1` | `f 1` | sobe para a função que chamou (para olhar as variáveis dela) |
-| `info breakpoints` | `i b` | lista os breakpoints; `delete 1` apaga o número 1 |
-| `quit` | `q` | sai |
+| `break ft_soma_ate` | `b` | sets a **breakpoint**: the program stops when it enters the function |
+| `break soma.c:12` | `b` | stops at a line |
+| `run` | `r` | starts running (until the first breakpoint) |
+| `run banana` | `r banana` | runs with arguments (the `argv`) |
+| `start` | | sets a breakpoint at `main` and runs |
+| `next` | `n` | runs the current line **without entering** the functions it calls |
+| `step` | `s` | runs the current line **entering** the called function |
+| `finish` | `fin` | runs until the current function ends and shows what it returned |
+| `continue` | `c` | goes on until the next breakpoint (or the end) |
+| `until 16` | `u 16` | goes on until line 16 (good for leaving a loop) |
+| `print i` | `p i` | shows the value of an expression: `p i`, `p str[2]`, `p *ptr`, `p soma + 1` |
+| `display i` | | shows `i` automatically at every step |
+| `info locals` | `i lo` | shows all the local variables |
+| `watch i` | | stops every time `i` **changes** value |
+| `backtrace` | `bt` | shows the call stack: who called whom |
+| `frame 1` | `f 1` | goes up to the calling function (to look at its variables) |
+| `info breakpoints` | `i b` | lists the breakpoints; `delete 1` removes number 1 |
+| `quit` | `q` | quits |
 
-Apertar **Enter** sem digitar nada repete o último comando: depois de um `next`, é só ir apertando Enter.
+Pressing **Enter** without typing anything repeats the last command: after one `next`, just keep pressing Enter.
 
-## Exemplo 1: um resultado errado
+## Example 1: a wrong result
 
-O [`soma.c`](soma.c) deveria somar de 1 até 5 e mostrar 15:
+[`soma.c`](soma.c) should add from 1 to 5 and show 15:
 
 ```bash
 ./soma
@@ -73,13 +75,13 @@ O [`soma.c`](soma.c) deveria somar de 1 até 5 e mostrar 15:
 1 + 2 + 3 + 4 + 5 = 10
 ```
 
-Abra no `gdb` com a interface de texto:
+Open it in `gdb` with the text interface:
 
 ```bash
 gdb -tui ./soma
 ```
 
-Agora, na linha `(gdb)`, siga estes comandos:
+Now, at the `(gdb)` prompt, follow these commands:
 
 ```
 (gdb) break ft_soma_ate
@@ -91,9 +93,9 @@ Breakpoint 1, ft_soma_ate (n=5) at soma.c:8
 (gdb) next
 ```
 
-A seta `>` do quadro de cima anda junto. Repare que o `gdb` mostra a linha que **vai** rodar, e não a que acabou de rodar. Por isso, logo no breakpoint (linha 8, antes de `i = 1` rodar), `i` pode mostrar um valor qualquer: é o lixo da [aula 03](../03-tipos/).
+The `>` arrow in the top panel moves along. Notice that `gdb` shows the line that **will** run, not the one that just ran. That's why, right at the breakpoint (line 8, before `i = 1` runs), `i` may show any value: it's the garbage from [lesson 03](../03-tipos/).
 
-Em vez de apertar `next` até o fim, peça para ele parar sempre que `i` mudar:
+Instead of pressing `next` until the end, ask it to stop whenever `i` changes:
 
 ```
 (gdb) watch i
@@ -118,11 +120,11 @@ Watchpoint 2 deleted because the program has left the block in
 which its expression is valid.
 ```
 
-Pronto, achamos o bug: quando `i` chega a 5, o `while (i < n)` já é falso, e o 5 nunca é somado. A condição certa é `i <= n`. O `gdb` não corrige nada: ele mostra **o que realmente acontece**, e é você que compara com o que deveria acontecer.
+There it is, we found the bug: when `i` reaches 5, `while (i < n)` is already false, and 5 is never added. The right condition is `i <= n`. `gdb` doesn't fix anything: it shows **what really happens**, and you compare it with what should happen.
 
-## Exemplo 2: um segmentation fault
+## Example 2: a segmentation fault
 
-O [`conta.c`](conta.c) conta quantas letras `a` tem o primeiro argumento:
+[`conta.c`](conta.c) counts how many letters `a` the first argument has:
 
 ```bash
 cc -Wall -Wextra -Werror -g conta.c ../util/ft_util.c -o conta
@@ -135,7 +137,7 @@ letras 'a': 3
 letras 'a': Segmentation fault
 ```
 
-Sem argumento, ele quebra. Rode no `gdb` sem nenhum breakpoint: ele para sozinho no crash.
+Without an argument, it crashes. Run it in `gdb` with no breakpoints: it stops by itself at the crash.
 
 ```
 $ gdb -tui ./conta
@@ -144,7 +146,7 @@ Program received signal SIGSEGV, Segmentation fault.
 0x00005555555551b4 in ft_conta_letra (str=0x0, letra=97 'a') at conta.c:10
 ```
 
-Já temos a **linha** (10, o `while (str[i] != '\0')`) e uma pista: `str=0x0`, ou seja, `str` é `NULL`. Mas quem passou `NULL`? O `backtrace` mostra a pilha:
+We already have the **line** (10, the `while (str[i] != '\0')`) and a clue: `str=0x0`, that is, `str` is `NULL`. But who passed `NULL`? `backtrace` shows the stack:
 
 ```
 (gdb) bt
@@ -156,9 +158,9 @@ Já temos a **linha** (10, o `while (str[i] != '\0')`) e uma pista: `str=0x0`, o
 $1 = 0x0
 ```
 
-Com `argc = 1`, `argv[1]` é `NULL` (aula 14), e a função tentou ler `NULL[0]`. A correção fica no `main`: conferir `argc` antes de usar `argv[1]`.
+With `argc = 1`, `argv[1]` is `NULL` (lesson 14), and the function tried to read `NULL[0]`. The fix goes in `main`: check `argc` before using `argv[1]`.
 
-Para depurar o caso que funciona, passe o argumento no `run`:
+To debug the case that works, pass the argument to `run`:
 
 ```
 (gdb) break ft_conta_letra
@@ -171,56 +173,56 @@ $1 = 97 'a'
 $2 = 3
 ```
 
-`print` entende C: `str[1]`, `*str`, `total + 1` e `argv[1]` funcionam do jeito que você escreveria no código. Um `char` aparece como número **e** como letra (`97 'a'`).
+`print` understands C: `str[1]`, `*str`, `total + 1` and `argv[1]` work the way you'd write them in code. A `char` shows up as a number **and** as a letter (`97 'a'`).
 
-## O modo `-tui` por dentro
+## Inside `-tui` mode
 
-| Tecla ou comando | O que faz |
+| Key or command | What it does |
 |---|---|
-| `Ctrl+X` e depois `A` | liga e desliga o modo tui (também dá para entrar com `gdb ./soma` e ligar depois) |
-| `Ctrl+L` | redesenha a tela, quando a saída do programa bagunçar o quadro |
-| `layout src` | só o código (o padrão) |
-| `layout split` | código **e** assembly |
-| `layout regs` | mostra também os registradores (não precisa por enquanto) |
-| `focus cmd` / `focus src` | escolhe qual quadro recebe as setas do teclado |
-| `↑` e `↓` | com foco no código, rolam o código; com foco no comando, voltam aos comandos anteriores |
+| `Ctrl+X` then `A` | turns tui mode on and off (you can also start with `gdb ./soma` and turn it on later) |
+| `Ctrl+L` | redraws the screen, when the program's output messes up the panel |
+| `layout src` | only the code (the default) |
+| `layout split` | code **and** assembly |
+| `layout regs` | also shows the registers (you don't need it for now) |
+| `focus cmd` / `focus src` | chooses which panel gets the arrow keys |
+| `↑` and `↓` | with focus on the code, scroll the code; with focus on the commands, go through previous commands |
 
-> ⚠️ A saída do seu programa (o `write`) aparece **por cima** do quadro e pode bagunçar a tela. Não é problema seu nem do programa: aperte `Ctrl+L`.
+> ⚠️ Your program's output (the `write`) shows up **on top of** the panel and may mess up the screen. It's not your fault or the program's: press `Ctrl+L`.
 
-## Dicas
+## Tips
 
-- Coloque o breakpoint **antes** do ponto suspeito e avance com `next`. Use `step` só quando quiser entrar numa função sua.
-- Se entrou sem querer numa função (um `step` a mais), `finish` sai dela.
-- Recompilou? Não precisa sair do `gdb`: um novo `run` carrega o executável novo.
-- Na primeira vez, o `gdb` do Ubuntu pergunta sobre *debuginfod*. Responda `n`. Para não perguntar mais:
+- Set the breakpoint **before** the suspicious spot and move forward with `next`. Use `step` only when you want to enter one of your functions.
+- If you entered a function by accident (one `step` too many), `finish` leaves it.
+- Recompiled? You don't need to quit `gdb`: a new `run` loads the new executable.
+- The first time, Ubuntu's `gdb` asks about *debuginfod*. Answer `n`. To stop it from asking:
   ```bash
   echo "set debuginfod enabled off" >> ~/.gdbinit
   ```
-- O `gdb` e o `valgrind` se completam: o `gdb` mostra **onde** e **por que** o programa quebra; o `valgrind` acha leaks e acessos inválidos que nem sempre quebram.
+- `gdb` and `valgrind` complement each other: `gdb` shows **where** and **why** the program crashes; `valgrind` finds leaks and invalid accesses that don't always crash.
 
-## Mini-exercício
+## Mini exercise
 
-Corrija o `soma.c` e confira no `gdb`: ponha `watch soma`, rode e veja `soma` passar por 1, 3, 6, 10 e 15. Depois, use `finish` dentro de `ft_soma_ate` e veja o valor devolvido (`Value returned is $1 = 15`).
+Fix `soma.c` and check it in `gdb`: set `watch soma`, run it and see `soma` go through 1, 3, 6, 10 and 15. Then use `finish` inside `ft_soma_ate` and look at the returned value (`Value returned is $1 = 15`).
 
-## Perguntas de fixação
+## Check yourself
 
-1. Para que serve o `-g` na compilação?
-2. Qual a diferença entre `next` e `step`?
-3. Como fazer o programa parar toda vez que uma variável muda?
-4. O programa deu segfault dentro de uma função. Como descobrir quem chamou essa função, e com que valores?
-5. Como passar argumentos para o programa dentro do `gdb`?
-6. A tela do `gdb -tui` ficou bagunçada. O que fazer?
+1. What is `-g` for when compiling?
+2. What's the difference between `next` and `step`?
+3. How do you make the program stop every time a variable changes?
+4. The program segfaulted inside a function. How do you find out who called that function, and with which values?
+5. How do you pass arguments to the program inside `gdb`?
+6. The `gdb -tui` screen got messed up. What do you do?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Guarda no executável as linhas e os nomes do código-fonte. Sem ele, o `gdb` não mostra o código nem as variáveis pelo nome.
-2. `next` roda a linha inteira, sem entrar nas funções chamadas nela; `step` entra na função chamada.
-3. Com `watch variavel`, e depois `continue`.
-4. Com `bt` (backtrace), que mostra a pilha de chamadas com os argumentos de cada uma. `frame 1` sobe para quem chamou, e aí `print` mostra as variáveis de lá.
-5. No `run`: `run banana`.
-6. `Ctrl+L` redesenha a tela.
+1. It stores the source code's lines and names in the executable. Without it, `gdb` can't show the code or the variables by name.
+2. `next` runs the whole line, without entering the functions it calls; `step` enters the called function.
+3. With `watch variable`, and then `continue`.
+4. With `bt` (backtrace), which shows the call stack with each call's arguments. `frame 1` goes up to the caller, and then `print` shows the variables there.
+5. In `run`: `run banana`.
+6. `Ctrl+L` redraws the screen.
 
-Mini-exercício: a correção é trocar `while (i < n)` por `while (i <= n)`. Com `watch soma`, cada `continue` mostra `Old value` e `New value`: 0 → 1, 1 → 3, 3 → 6, 6 → 10 e 10 → 15.
+Mini exercise: the fix is to change `while (i < n)` to `while (i <= n)`. With `watch soma`, each `continue` shows `Old value` and `New value`: 0 → 1, 1 → 3, 3 → 6, 6 → 10 and 10 → 15.
 
 </details>

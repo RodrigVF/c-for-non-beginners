@@ -1,12 +1,12 @@
-# 05 — Árvores binárias de busca
+# 05 — Binary search trees
 
-⏱️ ~15 minutos · Arquivos: [`arvore.h`](exemplo/arvore.h), [`arvore.c`](exemplo/arvore.c), [`main.c`](exemplo/main.c)
+⏱️ ~15 minutes · Files: [`arvore.h`](exemplo/arvore.h), [`arvore.c`](exemplo/arvore.c), [`main.c`](exemplo/main.c)
 
-> Antes: a aula de [listas ligadas](../04-listas-ligadas/) e a de [recursão](../../../fundamentos/01-exemplos/10-recursao/) da trilha Fundamentos de C.
+> Before this: the [linked lists](../04-listas-ligadas/) lesson and the [recursion](../../../fundamentos/01-exemplos/10-recursao/) lesson from the C Fundamentals track.
 
-## A ideia central
+## The core idea
 
-Numa lista, cada nó aponta para **um** próximo. Numa **árvore binária**, cada nó aponta para até **dois**: um filho à esquerda e um à direita.
+In a list, each node points to **one** next node. In a **binary tree**, each node points to up to **two**: a left child and a right child.
 
 ```c
 typedef struct s_arvore
@@ -17,6 +17,8 @@ typedef struct s_arvore
 }	t_arvore;
 ```
 
+(`arvore` = "tree"; `valor` = "value"; `esq`, short for *esquerda* = "left"; `dir`, short for *direita* = "right"; `raiz` = "root".)
+
 ```
                  ┌────┐
        raiz ───> │ 50 │
@@ -26,31 +28,31 @@ typedef struct s_arvore
           │ 30 │        │ 70 │
           └────┘        └────┘
           ╱    ╲        ╱    ╲
-       [20]   [40]   [60]   [80]      ← folhas: esq e dir valem NULL
+       [20]   [40]   [60]   [80]      ← leaves: esq and dir are NULL
 ```
 
-| Palavra | Significado |
+| Word | Meaning |
 |---|---|
-| raiz | o nó de cima, o ponto de entrada (`raiz` é um `t_arvore *`) |
-| filho | o nó apontado por `esq` ou por `dir` |
-| folha | nó sem filhos (`esq == NULL` e `dir == NULL`) |
-| subárvore | um filho e tudo o que está abaixo dele: também é uma árvore |
-| altura | quantos nós há no caminho mais longo da raiz até uma folha |
+| root | the top node, the entry point (`raiz` is a `t_arvore *`) |
+| child | the node pointed to by `esq` or `dir` |
+| leaf | a node with no children (`esq == NULL` and `dir == NULL`) |
+| subtree | a child and everything below it: it's a tree too |
+| height | how many nodes there are on the longest path from the root to a leaf |
 
-## A regra da árvore de **busca**
+## The rule of a **search** tree
 
-Uma árvore binária de busca (em inglês, *binary search tree* ou BST) segue uma regra em **todo** nó:
+A binary search tree (BST) follows one rule at **every** node:
 
-- tudo o que está à **esquerda** é **menor** que ele;
-- tudo o que está à **direita** é **maior** que ele.
+- everything on the **left** is **smaller** than it;
+- everything on the **right** is **larger** than it.
 
-Na figura: 20 e 40 (à esquerda do 30) são menores que 50, e 60 e 80 são maiores. Neste material, valores repetidos não entram.
+In the picture: 20 and 40 (in the subtree of 30) are smaller than 50, and 60 and 80 are larger. In this material, repeated values aren't inserted.
 
-> 💡 Analogia: adivinhar um número de 1 a 100 com "maior" ou "menor". Cada pergunta descarta metade. Numa árvore equilibrada, cada passo para baixo também descarta metade dos nós.
+> 💡 Analogy: guessing a number from 1 to 100 with "higher" or "lower". Each question rules out half. In a balanced tree, each step down also rules out half of the nodes.
 
-## Buscar: um caminho só
+## Searching: a single path
 
-Para saber se o 40 está na árvore: 40 < 50, vai para a esquerda; 40 > 30, vai para a direita; achou. Só três nós visitados, em vez de percorrer tudo.
+To find out whether 40 is in the tree: 40 < 50, go left; 40 > 30, go right; found. Only three nodes visited, instead of going through everything.
 
 ```c
 int	ft_contem(t_arvore *raiz, int valor)
@@ -68,11 +70,11 @@ int	ft_contem(t_arvore *raiz, int valor)
 }
 ```
 
-Chegar a `NULL` quer dizer que o valor não está lá: seria naquele lugar que ele ficaria.
+Reaching `NULL` means the value isn't there: that's exactly where it would be.
 
-## Inserir: descer até um `NULL`
+## Inserting: go down to a `NULL`
 
-Inserir é buscar até achar o `NULL` onde o valor deveria estar e pôr um nó novo ali. Como o `NULL` que vai mudar é um campo (`esq` ou `dir`) ou a própria `raiz` de quem chamou, a função recebe um **ponteiro para ponteiro**, igual ao `ft_add_inicio` da aula de listas.
+Inserting means searching until you find the `NULL` where the value should be and putting a new node there. Since the `NULL` that will change is a field (`esq` or `dir`) or the caller's own `raiz`, the function receives a **pointer to a pointer**, just like `ft_add_inicio` in the lists lesson.
 
 ```c
 void	ft_insere(t_arvore **raiz, int valor)
@@ -93,9 +95,9 @@ void	ft_insere(t_arvore **raiz, int valor)
 }
 ```
 
-`&(*raiz)->esq` é "o endereço do campo `esq` do nó atual". Quando a recursão chega num `NULL`, ela escreve o nó novo **direto nesse campo**, e ele já fica ligado ao pai.
+`&(*raiz)->esq` is "the address of the current node's `esq` field". When the recursion reaches a `NULL`, it writes the new node **directly into that field**, and it's already linked to its parent.
 
-A **ordem** de inserção decide o formato da árvore. Inserindo 1, 2, 3, 4 nessa ordem, cada um vai para a direita do anterior, e a árvore vira uma "lista torta", com altura 4:
+The insertion **order** decides the shape of the tree. Inserting 1, 2, 3, 4 in that order, each one goes to the right of the previous one, and the tree becomes a "crooked list", with height 4:
 
 ```
 1
@@ -107,30 +109,30 @@ A **ordem** de inserção decide o formato da árvore. Inserindo 1, 2, 3, 4 ness
       4
 ```
 
-## Percorrer: a recursão faz o trabalho
+## Traversing: recursion does the work
 
-Quase toda função de árvore tem o mesmo formato: "se for `NULL`, caso base; senão, faça algo com o nó e chame a função para os dois filhos".
+Almost every tree function has the same shape: "if it's `NULL`, base case; otherwise, do something with the node and call the function on both children".
 
 ```c
 void	ft_mostra_em_ordem(t_arvore *raiz)
 {
 	if (raiz == NULL)
 		return ;
-	ft_mostra_em_ordem(raiz->esq);   /* 1. tudo o que é menor */
-	printf("%d ", raiz->valor);      /* 2. o próprio nó */
-	ft_mostra_em_ordem(raiz->dir);   /* 3. tudo o que é maior */
+	ft_mostra_em_ordem(raiz->esq);   /* 1. everything smaller */
+	printf("%d ", raiz->valor);      /* 2. the node itself */
+	ft_mostra_em_ordem(raiz->dir);   /* 3. everything larger */
 }
 ```
 
-Esse percurso se chama **em ordem** (*in-order*). Numa árvore de busca, ele mostra os valores **ordenados**: primeiro os menores, depois o nó, depois os maiores, em todo nó.
+This traversal is called **in-order**. In a search tree, it shows the values **sorted**: first the smaller ones, then the node, then the larger ones, at every node.
 
-| Percurso | Ordem | Serve para |
+| Traversal | Order | Useful for |
 |---|---|---|
-| pré-ordem | nó, esquerda, direita | copiar a árvore, desenhar |
-| em ordem | esquerda, nó, direita | listar ordenado |
-| pós-ordem | esquerda, direita, nó | **liberar** (os filhos antes do pai) |
+| pre-order | node, left, right | copying the tree, drawing it |
+| in-order | left, node, right | listing in sorted order |
+| post-order | left, right, node | **freeing** (the children before the parent) |
 
-## Liberar: os filhos primeiro
+## Freeing: children first
 
 ```c
 void	ft_libera(t_arvore **raiz)
@@ -144,9 +146,9 @@ void	ft_libera(t_arvore **raiz)
 }
 ```
 
-É uma pós-ordem: se o pai fosse liberado primeiro, não daria mais para ler `esq` e `dir`, e os filhos vazariam.
+It's a post-order traversal: if the parent were freed first, you could no longer read `esq` and `dir`, and the children would leak.
 
-## Rodando o exemplo
+## Running the example
 
 ```bash
 cd exemplo
@@ -161,41 +163,41 @@ tem 40? 1  tem 45? 0
 depois de liberar: raiz == NULL
 ```
 
-Os valores entraram na ordem 50, 30, 70, 20, 40, 60, 80 e saíram ordenados. Rode também com `valgrind ./a.out`.
+The values went in as 50, 30, 70, 20, 40, 60, 80 and came out sorted. (`em ordem` = "in order"; `tem 40?` = "has 40?"; `depois de liberar` = "after freeing".) Also run it with `valgrind ./a.out`.
 
-## Erros comuns
+## Common mistakes
 
-| Erro | O que acontece |
+| Mistake | What happens |
 |---|---|
-| Esquecer `esq = NULL` e `dir = NULL` no nó novo | a recursão segue lixo: segmentation fault |
-| `ft_insere(t_arvore *raiz, ...)` (um `*` só) | o nó novo é ligado numa cópia e se perde (leak) |
-| Liberar o pai antes dos filhos | leitura de memória liberada e leak dos filhos |
-| Esquecer o caso `NULL` na recursão | `raiz->esq` com `raiz == NULL`: segmentation fault |
+| Forgetting `esq = NULL` and `dir = NULL` in the new node | the recursion follows garbage: segmentation fault |
+| `ft_insere(t_arvore *raiz, ...)` (a single `*`) | the new node is linked to a copy and gets lost (leak) |
+| Freeing the parent before the children | reading freed memory, and the children leak |
+| Forgetting the `NULL` case in the recursion | `raiz->esq` with `raiz == NULL`: segmentation fault |
 
-## Mini-exercício
+## Mini exercise
 
-Escreva `int	ft_menor(t_arvore *raiz)`, que devolve o menor valor de uma árvore de busca **não vazia**. Dica: onde fica o menor? Teste com a árvore do exemplo: deve dar 20.
+Write `int	ft_menor(t_arvore *raiz)`, which returns the smallest value of a **non-empty** search tree. Hint: where is the smallest? Test it with the example's tree: it should give 20.
 
-## Perguntas de fixação
+## Check yourself
 
-1. Qual é a regra de uma árvore binária de **busca**?
-2. Por que buscar numa árvore equilibrada é mais rápido que numa lista?
-3. Por que `ft_insere` recebe `t_arvore **`?
-4. Qual percurso mostra os valores ordenados?
-5. Por que liberar usa pós-ordem?
-6. Inserindo 1, 2, 3, 4, 5 nessa ordem, qual é a altura da árvore?
+1. What is the rule of a binary **search** tree?
+2. Why is searching a balanced tree faster than searching a list?
+3. Why does `ft_insere` receive `t_arvore **`?
+4. Which traversal shows the values sorted?
+5. Why does freeing use post-order?
+6. Inserting 1, 2, 3, 4, 5 in that order, what is the height of the tree?
 
 <details>
-<summary>Respostas</summary>
+<summary>Answers</summary>
 
-1. Em todo nó, o que está à esquerda é menor e o que está à direita é maior.
-2. Porque cada passo para baixo descarta uma subárvore inteira. Numa árvore equilibrada com 1000 nós, são uns 10 passos; numa lista, até 1000.
-3. Porque o `NULL` que vira nó novo pertence a quem chamou (a `raiz` ou o campo `esq`/`dir` do pai), e a função precisa escrever nele.
-4. Em ordem: esquerda, nó, direita.
-5. Porque, depois do `free` do pai, não dá mais para ler `esq` e `dir`. Os filhos têm que ser liberados antes.
-6. 5: cada valor vai para a direita do anterior, e a árvore vira uma lista.
+1. At every node, what's on the left is smaller and what's on the right is larger.
+2. Because each step down rules out a whole subtree. In a balanced tree with 1000 nodes, it takes about 10 steps; in a list, up to 1000.
+3. Because the `NULL` that becomes a new node belongs to the caller (the `raiz` or the parent's `esq`/`dir` field), and the function needs to write to it.
+4. In-order: left, node, right.
+5. Because, after the parent's `free`, you can no longer read `esq` and `dir`. The children have to be freed first.
+6. 5: each value goes to the right of the previous one, and the tree becomes a list.
 
-Mini-exercício:
+Mini exercise:
 
 ```c
 int	ft_menor(t_arvore *raiz)
@@ -206,8 +208,8 @@ int	ft_menor(t_arvore *raiz)
 }
 ```
 
-O menor valor é o que está mais à esquerda: basta descer pela esquerda até não dar mais.
+The smallest value is the leftmost one: just keep going left until you can't anymore.
 
 </details>
 
-Para praticar: [exercícios de árvores binárias](../../02-exercicios/02-arvores/).
+To practice: [binary tree exercises](../../02-exercicios/02-arvores/).

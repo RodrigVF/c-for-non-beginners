@@ -1,6 +1,6 @@
-# Resposta — strings/ex04: ft_strcat
+# Answer — strings/ex04: ft_strcat
 
-## Solução
+## Solution
 
 ```c
 char	*ft_strcat(char *dest, char *src)
@@ -22,13 +22,13 @@ char	*ft_strcat(char *dest, char *src)
 }
 ```
 
-Arquivo: [`ft_strcat.c`](ft_strcat.c)
+File: [`ft_strcat.c`](ft_strcat.c)
 
-## Raciocínio
+## Reasoning
 
-1. `i` anda até o `'\0'` de `dest`: é ali que `src` deve começar.
-2. Copia `src` a partir de `dest[i]`, usando `j` para `src` e `i + j` para `dest`.
-3. Termina com `'\0'` e devolve `dest`.
+1. `i` walks to the `'\0'` of `dest`: that's where `src` must begin.
+2. It copies `src` starting at `dest[i]`, using `j` for `src` and `i + j` for `dest`.
+3. It finishes with `'\0'` and returns `dest`.
 
 ```
 dest: [O][l][a][,][ ][\0][ ][ ]...
@@ -36,18 +36,18 @@ dest: [O][l][a][,][ ][\0][ ][ ]...
 dest: [O][l][a][,][ ][M][e][m][o][r][i][a][\0]
 ```
 
-## Erros comuns
+## Common mistakes
 
-- Esquecer o `'\0'` final.
-- Começar a copiar em `i + 1` (pula o `'\0'` e deixa ele no meio, então a string "acaba" antes).
-- Usar só `i` e escrever `dest[i] = src[i]`: copia na posição errada.
+- Forgetting the final `'\0'`.
+- Starting to copy at `i + 1` (it skips the `'\0'` and leaves it in the middle, so the string "ends" early).
+- Using only `i` and writing `dest[i] = src[i]`: copies to the wrong position.
 
-## Casos extremos
+## Edge cases
 
-- `src` vazio: `dest` não muda. `dest` vazio: vira cópia de `src`.
-- `dest` sem espaço: estouro de buffer. A função não tem como saber (existe `strlcat` para isso).
+- Empty `src`: `dest` doesn't change. Empty `dest`: becomes a copy of `src`.
+- `dest` without enough room: buffer overflow. The function has no way to know (`strlcat` exists for that).
 
-## Como testar
+## How to test
 
 ```bash
 ./run.sh ft_strcat
