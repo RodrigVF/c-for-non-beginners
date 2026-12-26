@@ -1,9 +1,10 @@
-const CACHE = "cfnb-8d2f04276a";
+const CACHE = "cfnb-365af256bd";
 const BASE = [
-  "./", "index.html", "style.css?v=8d2f04276a", "app.js?v=8d2f04276a",
-  "conteudo.js?v=8d2f04276a", "icon.svg", "manifest.webmanifest",
+  "./", "index.html", "style.css?v=365af256bd", "app.js?v=365af256bd",
+  "arquivos.js?v=365af256bd", "conteudo.pt.js?v=365af256bd", "conteudo.en.js?v=365af256bd", "icon.svg", "manifest.webmanifest",
   "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+  "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/i18next/23.16.8/i18next.min.js"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));

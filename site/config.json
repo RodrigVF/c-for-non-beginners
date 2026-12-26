@@ -1,8 +1,13 @@
 {
   "apoio": {
-    "link": "https://github.com/RodrigVF/c-for-non-beginners#apoie-o-projeto",
-    "rotulo_link": "Apoie o projeto",
-    "texto": "Este material é gratuito e open-source. Se ele te ajudou, veja no GitHub como apoiar."
+    "link": {
+      "pt": "https://github.com/RodrigVF/c-for-non-beginners#apoie-o-projeto",
+      "en": "https://github.com/RodrigVF/c-for-non-beginners/blob/main/README.en.md#support-the-project"
+    },
+    "rotulo_link": {"pt": "Apoie o projeto", "en": "Support the project"}
   },
-  "licenca": "Código sob licença MIT e textos sob CC BY 4.0."
+  "licenca": {
+    "pt": "Código sob licença MIT e textos sob CC BY 4.0.",
+    "en": "Code under the MIT license and text under CC BY 4.0."
+  }
 }

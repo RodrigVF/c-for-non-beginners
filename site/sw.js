@@ -1,9 +1,10 @@
 const CACHE = "cfnb-__VERSAO__";
 const BASE = [
   "./", "index.html", "style.css?v=__VERSAO__", "app.js?v=__VERSAO__",
-  "conteudo.js?v=__VERSAO__", "icon.svg", "manifest.webmanifest",
+  "arquivos.js?v=__VERSAO__", "conteudo.pt.js?v=__VERSAO__", "conteudo.en.js?v=__VERSAO__", "icon.svg", "manifest.webmanifest",
   "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+  "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/i18next/23.16.8/i18next.min.js"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));

@@ -74,7 +74,7 @@ collect2: error: ld returned 1 exit status
 Causas:
 - Esqueceu de passar o arquivo `.c` da função no comando `cc`.
 - Nome diferente entre o protótipo e a definição.
-- `undefined reference to 'main'`: você compilou um arquivo de função **sozinho**, sem um `main.c`. convençãol nos exercícios: compile junto com o seu teste.
+- `undefined reference to 'main'`: você compilou um arquivo de função **sozinho**, sem um `main.c`. Isso é normal nos exercícios: compile junto com o seu teste.
 
 O inverso também acontece: `multiple definition of 'main'` (ou de outra função) = a mesma função existe em dois arquivos.
 

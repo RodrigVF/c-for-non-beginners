@@ -33,7 +33,7 @@ Arquivo: [`ft_strcat.c`](ft_strcat.c)
 ```
 dest: [O][l][a][,][ ][\0][ ][ ]...
                      ↑ i = 5
-dest: [O][l][a][,][ ][P][i][s][c][i][n][e][\0]
+dest: [O][l][a][,][ ][M][e][m][o][r][i][a][\0]
 ```
 
 ## Erros comuns

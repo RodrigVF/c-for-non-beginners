@@ -35,10 +35,10 @@ Arquivo: [`ft_strrev.c`](ft_strrev.c)
 
 ```
  i           j
-[P][i][s][c][i][n][e]
- e ↔ P  →  i++, j--
+[M][e][m][o][r][i][a]
+ a ↔ M  →  i++, j--
     i     j
-[e][i][s][c][i][n][P]
+[a][e][m][o][r][i][M]
 ...até i >= j
 ```
 

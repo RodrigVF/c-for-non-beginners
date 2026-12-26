@@ -90,7 +90,7 @@ Para `size <= 0`, devolve `0`; o `malloc` aloca 1 byte e a função devolve `""`
 ```
 res
  ↓
-[O][l][a][,][ ][P][i][s][c][i][n][e][\0]
+[O][l][a][,][ ][M][e][m][o][r][i][a][\0]
           ↑ fim depois de "Ola"
                 ↑ fim depois de ", "
                                      ↑ fim no final → *fim = '\0'

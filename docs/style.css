@@ -757,3 +757,6 @@ body { line-height: 1.68; }
 }
 @media (min-width: 1000px) { #arvore > details.grupo:first-child:not(:only-child) { display: none; } }
 .rodape-site .so-largo { margin-left: 0.3em; }
+
+/* troca de idioma, no cabeçalho */
+.idioma { text-decoration: none; font-size: 13px; font-weight: 650; letter-spacing: 0.02em; }

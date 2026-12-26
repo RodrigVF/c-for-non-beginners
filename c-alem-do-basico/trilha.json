@@ -6,29 +6,23 @@
   "etapas": [
     {
       "titulo": "Organizando o código",
-      "aulas": [
-        "01",
-        "02",
-        "03"
-      ]
+      "aulas": ["01", "02", "03"]
     },
     {
       "titulo": "Listas ligadas",
-      "aulas": [
-        "04"
-      ],
-      "exercicios": [
-        "01-listas"
-      ]
+      "aulas": ["04"],
+      "exercicios": ["01-listas"]
     },
     {
       "titulo": "Árvores binárias",
-      "aulas": [
-        "05"
-      ],
-      "exercicios": [
-        "02-arvores"
-      ]
+      "aulas": ["05"],
+      "exercicios": ["02-arvores"]
     }
-  ]
+  ],
+  "en": {
+    "titulo": "C Beyond the Basics",
+    "curto": "Beyond the Basics",
+    "descricao": "Multiple files, struct, Makefile, linked lists and binary trees: 5 lessons and 14 tested exercises.",
+    "etapas": ["Organizing the code", "Linked lists", "Binary trees"]
+  }
 }

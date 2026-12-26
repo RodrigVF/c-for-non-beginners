@@ -10,11 +10,12 @@ Este projeto é **open-source** e aceita contribuições: correções de texto, 
    cd fundamentos && ./testes/rodar_todos.sh --resposta
    cd ../c-alem-do-basico && ./testes/rodar_todos.sh --resposta
    ```
-3. **Site:** gere de novo e inclua a pasta `docs/` no commit:
+3. **Tradução:** cada `README.md` tem uma versão em inglês ao lado, `README.en.md`. Se mudar um, mude o outro. Os textos da interface ficam em `site/locales/`.
+4. **Site:** gere de novo e inclua a pasta `docs/` no commit:
    ```bash
    python3 site/build.py
    ```
-4. **Conteúdo próprio.** Escreva exercícios e textos seus; não copie material de cursos ou livros sem permissão.
+5. **Conteúdo próprio.** Escreva exercícios e textos seus; não copie material de cursos ou livros sem permissão.
 
 ## Estrutura do repositório
 
@@ -44,12 +45,18 @@ Cada trilha segue o mesmo formato: `01-exemplos/` (aulas), `02-exercicios/` (enu
   "guia": ["ambiente"],
   "etapas": [
     {"titulo": "Ponteiros para função", "aulas": ["01", "02"], "exercicios": ["01-funcoes"]}
-  ]
+  ],
+  "en": {
+    "titulo": "Advanced pointers",
+    "curto": "Pointers",
+    "descricao": "One sentence about the track.",
+    "etapas": ["Function pointers"]
+  }
 }
 ```
 
-2. `etapas` monta o menu por assunto: as aulas (`01-exemplos/01-...`) e, logo depois, os módulos de exercício (`02-exercicios/01-funcoes/`). `guia` lista páginas `.md` da raiz da trilha que aparecem no começo do menu. Sem `etapas`, o menu lista as pastas em ordem alfabética.
-3. Num módulo de exercícios, cada exercício começa com `## Exercício 00: nome`. A resposta em `03-respostas/<módulo>/ex00/README.md` aparece embutida, escondida, logo abaixo do enunciado.
+2. `etapas` monta o menu por assunto: as aulas (`01-exemplos/01-...`) e, logo depois, os módulos de exercício (`02-exercicios/01-funcoes/`). `guia` lista páginas `.md` da raiz da trilha que aparecem no começo do menu. Sem `etapas`, o menu lista as pastas em ordem alfabética. `en` guarda os títulos em inglês, com os assuntos na mesma ordem.
+3. Num módulo de exercícios, cada exercício começa com `## Exercício 00: nome` (`## Exercise 00: name` em inglês). A resposta em `03-respostas/<módulo>/ex00/README.md` aparece embutida, escondida, logo abaixo do enunciado.
 4. Num README, o que estiver entre `<!-- so-github -->` e `<!-- /so-github -->` aparece só no GitHub (no site, o menu e a lista de assuntos já fazem esse papel).
 
 ## O site

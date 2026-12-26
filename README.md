@@ -2,6 +2,10 @@
 
 Material de estudo de C (e shell) para quem **já programa** em outra linguagem. O foco é o que é específico de C: a sintaxe, por que ela é assim e como a memória funciona. Lógica de programação não é explicada.
 
+<!-- so-github -->
+**Idioma:** Português · [English](README.en.md)
+<!-- /so-github -->
+
 **Site:** https://c-for-non-beginners.vercel.app
 
 ## Por onde começar
